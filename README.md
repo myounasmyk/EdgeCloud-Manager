@@ -6,6 +6,30 @@ AI-based adaptive workload placement in a Cloud–Edge continuum for smart agric
 
 EdgeCloud Manager monitors one Edge node and one Cloud worker, then recommends whether a smart-agriculture workload should run on the Edge or the Cloud. The operator selects the strategy. The model is decision support.
 
+## Quick start
+
+You do not need to create a virtual environment, install packages by hand, or edit `.env` for a first laptop demo.
+
+1. Install **Python 3.12 or 3.14**. Python 3.11 and 3.13 also work. Python 3.15 is too new for one required package. On Windows, tick **Add python.exe to PATH**.
+2. Start the project:
+   - **Windows:** double-click `start.bat`
+   - **macOS:** double-click `start.command`
+   - **Linux:** run `./start.sh`
+3. Wait while the first start creates a private environment, installs packages and opens the farmer app at [http://127.0.0.1:8000](http://127.0.0.1:8000).
+4. On the farmer app, click **Open demo farm**, or create an account. The operator dashboard is at [http://127.0.0.1:8000/operator](http://127.0.0.1:8000/operator).
+5. Leave the start window open. Press **Ctrl+C** or close that window to stop both services.
+
+The first start needs the internet. Later starts work offline. Farmer and operator instructions are in [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
+
+Local demo accounts, created on first start:
+
+- Demo farmer: username `demo`, password `demo-farm`. The **Open demo farm** button uses this account.
+- Demo operator: username `operator`, password `operator-demo`.
+
+These are local demonstration accounts, not production secrets. Change them before other people can reach the machine.
+
+If Python is missing, a port is busy, or the first download cannot reach the internet, the start window explains the problem in plain English.
+
 ## What is included
 
 | Path | Role |
@@ -17,7 +41,8 @@ EdgeCloud Manager monitors one Edge node and one Cloud worker, then recommends w
 | `data/` | CSV datasets, experiment tables and graphs |
 | `ml/models/` | Trained classifiers and metrics |
 | `tests/` | Unit, API and live integration tests |
-| `docs/` | SRS, use cases, diagrams, test plan, backlog and traceability |
+| `docs/` | User guide, SRS, use cases, diagrams, test plan, backlog and traceability |
+| `start.bat`, `start.sh`, `start.command` | One-click local start for Windows, Linux and macOS |
 
 Workloads use shipped public samples. A seed chooses a real record or image. It does not invent the farm data.
 
@@ -43,6 +68,22 @@ Placement strategies:
 - pip
 - A modern browser
 - Graphviz only if you want to rebuild the diagram PNGs
+
+## Let other people reach the app
+
+The one-click start binds to this computer only. To let phones or other computers on the same network open the farmer app:
+
+1. Start the project once so `.env` exists.
+2. Edit `.env` and set `EDGE_HOST=0.0.0.0` and `CLOUD_HOST=0.0.0.0`. Keep `CLOUD_URL=http://127.0.0.1:8001` if both services stay on this machine.
+3. Restart with the start file.
+4. On another device, open `http://<this-computer-ip>:8000`.
+5. Create real farmer accounts. Do not share the demo passwords or the `.env` token on a public network.
+
+For a Cloud VM, also set a private `EDGECLOUD_API_TOKEN`, keep the operator view behind the operator account, and put the site behind HTTPS if it is on the public internet. The Edge service still talks to the Cloud worker with that token.
+
+## Manual setup (optional)
+
+The one-click start files above are enough for a laptop demo. Use the commands below only if you want to manage the virtual environment yourself.
 
 ## Local setup
 
@@ -260,7 +301,7 @@ tests/            unit, API and integration tests
 
 ## Documentation
 
-Further documentation is in [`docs/`](docs/).
+Further documentation is in [`docs/`](docs/). Start with [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) if you are presenting the dashboard.
 
 The PlantDoc evaluation images are not bundled. The recorded result is in `data/results/disease_model_eval.json`.
 

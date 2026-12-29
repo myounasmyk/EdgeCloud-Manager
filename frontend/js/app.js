@@ -441,6 +441,7 @@ async function submitWorkload(extra = {}) {
       ? "Recommendation ready. Confirm or override before execution."
       : `Executed on ${result.execution.location} in ${result.execution.completion_ms} ms.`;
     await refresh();
+    return result;
   } finally {
     setBusy(false);
   }
@@ -486,6 +487,7 @@ async function compareStrategies() {
       )
       .join("");
     $("form-message").textContent = "Four-strategy snapshot ready. No workload was executed.";
+    return rows;
   } finally {
     setBusy(false);
   }
@@ -516,11 +518,16 @@ async function init() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: $("token-input").value }),
+        body: JSON.stringify({
+          token: $("token-input").value || null,
+          username: $("username-input") ? $("username-input").value : null,
+          password: $("password-input") ? $("password-input").value : null,
+        }),
       });
       if (!response.ok) throw new Error("Invalid token");
       $("login-message").textContent = "";
       await startDashboard();
+      if (window.EdgeCloudGuide) window.EdgeCloudGuide.onDashboardReady();
     } catch (err) {
       $("login-message").textContent = err.message;
     }
@@ -615,6 +622,22 @@ async function init() {
     }
   });
   $("refresh-btn").addEventListener("click", () => refresh().catch(console.error));
+  if ($("operator-password-btn")) {
+    $("operator-password-btn").addEventListener("click", async () => {
+      const current = window.prompt("Current operator password");
+      const next = window.prompt("New operator password, at least 8 characters");
+      if (!current || !next) return;
+      try {
+        await api("/api/operator/password", {
+          method: "POST",
+          body: JSON.stringify({ current_password: current, new_password: next }),
+        });
+        window.alert("Password changed.");
+      } catch (err) {
+        window.alert(err.message);
+      }
+    });
+  }
   $("strategy-cards").addEventListener("click", async (event) => {
     const card = event.target.closest(".strategy-card");
     if (!card) return;
@@ -668,11 +691,12 @@ async function init() {
   }, 1000);
 
   const session = await fetch("/api/session", { credentials: "same-origin" }).then((response) => response.json());
-  if (!session.authenticated) {
-    showLogin("");
+  if (!session.authenticated || (session.role && session.role === "farmer")) {
+    showLogin(session.role === "farmer" ? "This view is for operators. Open the farmer app instead." : "");
     return;
   }
   await startDashboard();
+  if (window.EdgeCloudGuide) window.EdgeCloudGuide.onDashboardReady();
   setInterval(() => refresh().catch(() => {
     $("health-pill").textContent = "Edge service offline";
     $("health-pill").classList.add("bad");

@@ -22,6 +22,7 @@ RUNTIME_DIR = DATA_DIR / "runtime"
 UPLOADS_DIR = RUNTIME_DIR / "uploads"
 MODELS_DIR = ML_DIR / "models"
 DISEASE_MODEL_DIR = MODELS_DIR / "disease"
+LEAF_GATE_DIR = MODELS_DIR / "leaf_gate"
 DB_PATH = DATA_DIR / "edgecloud.db"
 NETWORK_PROFILE_PATH = RUNTIME_DIR / "network_profile.json"
 LOAD_PROFILE_PATH = RUNTIME_DIR / "load_profile.json"
@@ -30,10 +31,20 @@ EXPERIMENT_CSV_PATH = DATASETS_DIR / "experiment_results.csv"
 ENV_PATH = ROOT_DIR / ".env"
 
 
+def _read_env_text(path: Path) -> str:
+    raw = path.read_bytes()
+    for encoding in ("utf-8-sig", "utf-8", "utf-16"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
 def _load_dotenv(path: Path) -> None:
     if not path.exists():
         return
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    for raw in _read_env_text(path).splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

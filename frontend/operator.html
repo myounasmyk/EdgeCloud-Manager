@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdgeCloud Manager · Operator view</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="/static/js/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Smart agriculture · Edge–Cloud continuum</p>
+      <h1>EdgeCloud Manager</h1>
+      <p class="subtitle">Explainable Edge or Cloud placement. The operator keeps the final choice.</p>
+    </div>
+    <div class="topbar-meta">
+      <div class="meta-stack">
+        <span id="clock">--:--:--</span>
+        <span id="strategy-pill" class="pill ghost">Strategy: ML-based</span>
+        <span id="mode-pill" class="pill ghost">Mode: --</span>
+      </div>
+      <span id="health-pill" class="pill">Connecting…</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <a class="ghost-link" href="/">Farmer view</a>
+    <div class="toolbar-actions">
+      <button type="button" id="start-demo-btn" class="primary">Start guided demo</button>
+      <button type="button" id="operator-password-btn">Change password</button>
+    </div>
+  </div>
+
+  <section id="login-card" class="card login-card hidden">
+    <h2>Operator sign in</h2>
+    <p class="muted">Use the operator account, or the API token from this machine’s <code>.env</code> file. Farmer accounts cannot open this view.</p>
+    <form id="login-form" class="login-form">
+      <label class="field">Username
+        <input id="username-input" type="text" autocomplete="username" />
+      </label>
+      <label class="field">Password
+        <input id="password-input" type="password" autocomplete="current-password" />
+      </label>
+      <label class="field">Or API token
+        <input id="token-input" type="password" autocomplete="off" />
+      </label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p id="login-message" class="status-msg"></p>
+  </section>
+
+  <main id="app" class="hidden">
+    <section id="demo-panel" class="card demo-panel hidden" aria-live="polite">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Guided demo</p>
+          <h2 id="demo-title">Ready to present</h2>
+          <p class="muted" id="demo-progress">Step 0 of 0</p>
+        </div>
+        <button type="button" id="demo-close-btn">Close demo</button>
+      </div>
+      <p id="demo-intro"></p>
+      <p id="demo-result" class="demo-result">Press Run this step. The explanation will describe what actually happened.</p>
+      <div class="actions">
+        <button type="button" id="demo-back-btn">Back</button>
+        <button type="button" id="demo-next-btn" class="primary">Run this step</button>
+      </div>
+    </section>
+    <section class="grid cards">
+      <article class="card node-card">
+        <div class="card-head">
+          <div>
+            <h2>Edge node</h2>
+            <p class="muted">Farm-side service</p>
+          </div>
+          <span class="tag">EDGE</span>
+        </div>
+        <div class="rings">
+          <div class="ring-wrap">
+            <div class="ring" id="edge-cpu-ring" style="--p:0"><span id="edge-cpu">--%</span></div>
+            <small>CPU</small>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring ram" id="edge-ram-ring" style="--p:0"><span id="edge-ram">--%</span></div>
+            <small>RAM</small>
+          </div>
+        </div>
+        <p class="status-line" id="edge-status">Waiting for metrics</p>
+      </article>
+
+      <article class="card node-card">
+        <div class="card-head">
+          <div>
+            <h2>Cloud worker</h2>
+            <p class="muted">Remote execution service</p>
+          </div>
+          <span class="tag cloud">CLOUD</span>
+        </div>
+        <div class="rings">
+          <div class="ring-wrap">
+            <div class="ring cloud" id="cloud-cpu-ring" style="--p:0"><span id="cloud-cpu">--%</span></div>
+            <small>CPU</small>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring ram" id="cloud-ram-ring" style="--p:0"><span id="cloud-ram">--%</span></div>
+            <small>RAM</small>
+          </div>
+        </div>
+        <p class="status-line" id="cloud-status">Waiting for metrics</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Network</h2>
+            <p class="muted">Measured probe, plus the selected scenario</p>
+          </div>
+        </div>
+        <dl class="kv">
+          <div><dt>Latency</dt><dd id="net-latency">-- ms</dd></div>
+          <div><dt>Bandwidth</dt><dd id="net-bw">-- Mbps</dd></div>
+          <div><dt>Measured RTT</dt><dd id="net-rtt">--</dd></div>
+          <div><dt>Link</dt><dd id="net-link">--</dd></div>
+        </dl>
+        <label class="field">
+          Demo scenario
+          <select id="network-preset">
+            <option value="normal">Good broadband</option>
+            <option value="fiveg">5G</option>
+            <option value="fourg">4G</option>
+            <option value="rural">Rural cellular</option>
+            <option value="poor">Poor rural link</option>
+            <option value="high_latency">High latency</option>
+            <option value="low_bandwidth">Low bandwidth</option>
+            <option value="disconnected">Disconnected</option>
+          </select>
+        </label>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Placement strategies</h2>
+          <p class="muted">Select a strategy, then submit a workload. Confirmation and override stay with the operator.</p>
+        </div>
+      </div>
+      <div class="strategy-grid" id="strategy-cards">
+        <button type="button" class="strategy-card" data-strategy="ml_based">
+          <strong>ML-based</strong>
+          <span>The trained classifier recommends EDGE or CLOUD and explains this decision.</span>
+        </button>
+        <button type="button" class="strategy-card" data-strategy="rule_based">
+          <strong>Rule-based</strong>
+          <span>Documented thresholds for size, deadline, CPU and latency.</span>
+        </button>
+        <button type="button" class="strategy-card" data-strategy="cloud_only">
+          <strong>Cloud-only</strong>
+          <span>Send reachable workloads to Cloud; fall back to Edge if the link is down.</span>
+        </button>
+        <button type="button" class="strategy-card" data-strategy="edge_only">
+          <strong>Edge-only</strong>
+          <span>Keep every workload on the Edge node.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Farm datasets</h2>
+          <p class="muted">Browse the shipped real samples, pick one, or upload a CSV or leaf/UAV image.</p>
+        </div>
+      </div>
+      <div class="table-wrap always">
+        <table>
+          <thead>
+            <tr><th>Dataset</th><th>Used by</th><th>Licence</th><th>Status</th></tr>
+          </thead>
+          <tbody id="dataset-rows">
+            <tr><td colspan="4">Loading datasets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="form-grid dataset-controls">
+        <label class="field">Real sample
+          <select id="sample-id"></select>
+        </label>
+        <label class="field">Upload CSV or image
+          <input id="upload-file" type="file" accept=".csv,image/*" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" id="upload-btn">Use uploaded file</button>
+        <button type="button" id="replay-btn">Replay real records</button>
+      </div>
+      <p id="dataset-message" class="status-msg"></p>
+      <p class="muted" id="sample-caption">Select a workload to list its real samples.</p>
+      <img id="sample-preview" class="sample-preview hidden" alt="Selected farm sample" />
+    </section>
+
+    <section class="grid split">
+      <article class="card">
+        <h2>Operator control</h2>
+        <p class="muted">Choose a workload, then recommend or execute the selected strategy.</p>
+        <div class="preset-row">
+          <button type="button" id="preset-w2" class="ghost">W2 urgent alert</button>
+          <button type="button" id="preset-w6" class="ghost">W6 large UAV job</button>
+        </div>
+        <div class="form-grid">
+          <label class="field">Strategy
+            <select id="strategy"></select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="require-confirmation" />
+            Require confirmation before dispatch
+          </label>
+          <label class="field">Workload
+            <select id="workload-type"></select>
+          </label>
+          <label class="field">Size
+            <select id="size-class"></select>
+          </label>
+          <label class="field">Urgency
+            <select id="urgency"></select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="submit-btn" class="primary">Recommend and run</button>
+          <button id="decide-btn">Recommend only</button>
+          <button id="compare-btn">Compare 4 strategies</button>
+          <button id="sample-mix-btn">Run W1–W6 mix</button>
+        </div>
+        <p id="form-message" class="status-msg"></p>
+      </article>
+
+      <article class="card recommendation">
+        <h2>Latest recommendation</h2>
+        <p class="location" id="rec-location">No decision yet</p>
+        <p id="rec-explanation" class="explanation">Submit a workload to see an explanation of this decision.</p>
+        <dl class="kv compact">
+          <div><dt>Confidence</dt><dd id="rec-confidence">--</dd></div>
+          <div><dt>Decision overhead</dt><dd id="rec-overhead">--</dd></div>
+          <div><dt>Executed on</dt><dd id="rec-executed">--</dd></div>
+          <div><dt>Completion</dt><dd id="rec-completion">--</dd></div>
+        </dl>
+        <div id="pending-box" class="pending hidden"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Workload output</h2>
+          <p class="muted">The result comes from the real sample or upload that was just processed.</p>
+        </div>
+      </div>
+      <div class="output-grid">
+        <img id="result-preview" class="sample-preview hidden" alt="Processed farm image" />
+        <pre id="workload-output" class="workload-output">Run a workload to see the sensor summary, irrigation advice, prediction or analytics.</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Four-strategy snapshot</h2>
+          <p class="muted">Same live features, four policies. This comparison does not execute the workload.</p>
+        </div>
+      </div>
+      <div class="table-wrap always">
+        <table class="snapshot-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Recommended</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="compare-rows">
+            <tr><td colspan="3">Click Compare 4 strategies during the demo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Recent placement decisions</h2>
+          <p class="muted">Each row keeps the explanation that was shown for that decision.</p>
+        </div>
+        <button id="refresh-btn">Refresh</button>
+      </div>
+      <div id="decision-cards" class="decision-cards"></div>
+      <div class="table-wrap">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Workload</th>
+              <th>Strategy</th>
+              <th>Recommended</th>
+              <th>Executed</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="decision-rows">
+            <tr><td colspan="6">No decisions recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid split">
+      <article class="card">
+        <h2>Live resource trend</h2>
+        <div class="chart-box"><canvas id="resource-chart"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Placement split</h2>
+        <div class="chart-box"><canvas id="placement-chart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Four-strategy comparison</h2>
+          <p class="muted" id="compare-note">Run python scripts/reproduce.py to populate the comparison charts.</p>
+        </div>
+      </div>
+      <div class="legend-row">
+        <span><i class="swatch ml"></i> ML-based</span>
+        <span><i class="swatch rule"></i> Rule-based</span>
+        <span><i class="swatch cloud"></i> Cloud-only</span>
+        <span><i class="swatch edge"></i> Edge-only</span>
+      </div>
+      <div class="grid compare-grid">
+        <div>
+          <h3>Average completion time (ms)</h3>
+          <div class="chart-box"><canvas id="compare-latency-chart"></canvas></div>
+        </div>
+        <div>
+          <h3>Average processing time (ms)</h3>
+          <div class="chart-box"><canvas id="compare-processing-chart"></canvas></div>
+        </div>
+        <div>
+          <h3>Network data transfer (KB)</h3>
+          <div class="chart-box"><canvas id="compare-transfer-chart"></canvas></div>
+        </div>
+        <div>
+          <h3>Decision accuracy (%)</h3>
+          <div class="chart-box"><canvas id="compare-accuracy-chart"></canvas></div>
+        </div>
+        <div>
+          <h3>Average Edge CPU (%)</h3>
+          <div class="chart-box"><canvas id="compare-cpu-chart"></canvas></div>
+        </div>
+      </div>
+      <div class="table-wrap always">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Runs</th>
+              <th>Completion ms</th>
+              <th>Processing ms</th>
+              <th>Transfer KB</th>
+              <th>Edge CPU</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="compare-summary-rows">
+            <tr><td colspan="7">No experiment summary yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Model report</h2>
+      <p class="muted">Hold-out accuracy, precision, recall and F1. Precision and recall use CLOUD as the positive class.</p>
+      <div id="model-report" class="model-report">Training metrics appear after the models are trained.</div>
+    </section>
+
+    <section class="card about">
+      <h2>About</h2>
+      <p class="muted">EdgeCloud Manager recommends whether a smart-agriculture workload should run on the Edge or the Cloud, using live resource, network and workload features.</p>
+      <div class="about-grid">
+        <div>
+          <h3>Developers</h3>
+          <ul>
+            <li>Sajid Hussain</li>
+            <li>Muhammad Salman</li>
+            <li>Younas Khan</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operation</h3>
+          <p>The model recommends a location. Strategy selection and confirmation stay with the operator.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/guide.js"></script>
+</body>
+</html>

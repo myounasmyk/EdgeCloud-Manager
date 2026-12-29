@@ -20,6 +20,7 @@ from backend.auth import (
     maybe_auto_login,
     public_auth_state,
     require_dashboard_auth,
+    require_signed_in,
     require_token,
     tokens_match,
 )
@@ -50,6 +51,7 @@ from backend.monitor import ResourceMonitor
 from backend.network import load_profile as load_network_profile
 from backend.network import probe_cloud, save_profile as save_network_profile
 from backend.datasets import image_path_for_sample, list_datasets, list_samples, load_upload, save_upload
+from backend.farmer_advice import advice_from_result
 from backend.workloads import SIZE_CLASSES, URGENCY_LEVELS, build_workload_spec, public_spec
 from ml.engine import ENGINE
 from ml.inference import load_metrics
@@ -112,7 +114,9 @@ class ConfirmRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    token: str
+    token: str | None = None
+    username: str | None = None
+    password: str | None = None
 
 
 class ReplayRequest(BaseModel):
@@ -121,6 +125,11 @@ class ReplayRequest(BaseModel):
     urgency: str | None = None
     count: int = Field(default=4, ge=1, le=8)
     strategy: str | None = None
+
+
+class FarmerAdviceRequest(BaseModel):
+    workload_type: str
+    result: dict[str, Any] | None = None
 
 
 def fetch_cloud_metrics() -> dict[str, Any]:
@@ -220,12 +229,47 @@ def session_state(request: Request) -> dict[str, Any]:
 
 
 @app.post("/api/login")
-def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
-    if not tokens_match(payload.token):
-        raise HTTPException(status_code=401, detail="Invalid token")
-    session_id = create_session()
-    response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="lax", max_age=12 * 60 * 60)
-    return {"authenticated": True}
+def login(payload: LoginRequest, request: Request, response: Response) -> dict[str, Any]:
+    if payload.token:
+        if not tokens_match(payload.token):
+            raise HTTPException(status_code=401, detail="Invalid token")
+        session_id = create_session(None, "operator")
+        response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="lax", max_age=12 * 60 * 60)
+        return {"authenticated": True, "role": "operator"}
+    if payload.username and payload.password:
+        from backend.accounts import authenticate
+
+        from backend.auth import demo_accounts_allowed
+
+        if payload.username.strip().lower() == "operator" and not demo_accounts_allowed(request):
+            raise HTTPException(status_code=403, detail="The demo operator account is only available on this computer.")
+        user = authenticate(payload.username, payload.password)
+        if not user or user["role"] not in {"operator", "admin"}:
+            raise HTTPException(status_code=401, detail="Operator username or password is not correct.")
+        session_id = create_session(int(user["id"]), user["role"])
+        response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="lax", max_age=12 * 60 * 60)
+        return {"authenticated": True, "role": user["role"], "user": user}
+    raise HTTPException(status_code=401, detail="Invalid token")
+
+
+class OperatorPasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+@app.post("/api/operator/password")
+def operator_password(payload: OperatorPasswordRequest, request: Request, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
+    from backend.accounts import change_password
+    from backend.auth import current_session
+
+    session = current_session(request)
+    if not session or not session.get("user_id"):
+        raise HTTPException(status_code=400, detail="Sign in with the operator username to change the password.")
+    try:
+        change_password(int(session["user_id"]), payload.current_password, payload.new_password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"changed": True}
 
 
 @app.post("/api/logout")
@@ -371,8 +415,7 @@ def benchmark(payload: WorkloadRequest, _: None = Depends(require_dashboard_auth
     }
 
 
-@app.post("/api/workloads")
-def submit_workload(payload: WorkloadRequest, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
+def place_workload(payload: WorkloadRequest) -> dict[str, Any]:
     spec = prepare_spec(payload)
     db.insert_workload(public_spec(spec))
 
@@ -423,6 +466,11 @@ def submit_workload(payload: WorkloadRequest, _: None = Depends(require_dashboar
     }
 
 
+@app.post("/api/workloads")
+def submit_workload(payload: WorkloadRequest, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
+    return place_workload(payload)
+
+
 @app.post("/api/decisions/{decision_id}/confirm")
 def confirm_decision(decision_id: int, payload: ConfirmRequest, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
     decision = db.get_decision(decision_id)
@@ -470,7 +518,7 @@ def samples(workload_type: str | None = None, _: None = Depends(require_dashboar
 
 
 @app.get("/api/samples/{sample_id}/preview")
-def sample_preview(sample_id: str, _: None = Depends(require_dashboard_auth)) -> FileResponse:
+def sample_preview(sample_id: str, _: None = Depends(require_signed_in)) -> FileResponse:
     if sample_id.startswith("uav-mosaic-"):
         from backend.workloads import mosaic_preview_path
 
@@ -502,6 +550,15 @@ async def upload_sample(
         raise HTTPException(status_code=400, detail="Uploaded file is empty")
     if len(content) > 8 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="Upload is larger than 8 MB")
+    if workload_type in {"W3", "W4"}:
+        from backend.leaf_gate import require_leaf_workload
+        from backend.uploads import validate_image
+
+        try:
+            validate_image(content)
+            require_leaf_workload(workload_type, content)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
     record = save_upload(file.filename or "upload.bin", content, workload_type)
     preview = None
     if workload_type in {"W3", "W4", "W6"}:
@@ -510,7 +567,7 @@ async def upload_sample(
 
 
 @app.get("/api/uploads/{upload_id}/preview")
-def upload_preview(upload_id: str, _: None = Depends(require_dashboard_auth)) -> FileResponse:
+def upload_preview(upload_id: str, _: None = Depends(require_signed_in)) -> FileResponse:
     try:
         record, _content = load_upload(upload_id)
     except FileNotFoundError as exc:
@@ -543,14 +600,40 @@ def ml_metrics(_: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
     return load_metrics()
 
 
+@app.post("/api/farmer-advice")
+def farmer_advice(payload: FarmerAdviceRequest, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
+    if payload.workload_type not in WORKLOAD_TYPES:
+        raise HTTPException(status_code=400, detail="Unknown workload type")
+    return advice_from_result(payload.workload_type, payload.result)
+
+
+def _page_with_login(request: Request, filename: str) -> Response:
+    return FileResponse(FRONTEND_DIR / filename)
+
+
+@app.get("/manifest.json")
+def manifest() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "manifest.json", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "sw.js", media_type="application/javascript")
+
+
 @app.get("/")
 def dashboard(request: Request) -> Response:
-    auto = maybe_auto_login(request)
-    page = FileResponse(FRONTEND_DIR / "index.html")
-    if auto:
-        page.set_cookie(SESSION_COOKIE, auto, httponly=True, samesite="lax", max_age=12 * 60 * 60)
-    return page
+    return _page_with_login(request, "index.html")
 
+
+@app.get("/operator")
+def operator_dashboard(request: Request) -> Response:
+    return _page_with_login(request, "operator.html")
+
+
+from backend.farm_routes import register_farm_routes
+
+register_farm_routes(app, place_workload, WorkloadRequest)
 
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

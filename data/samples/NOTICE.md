@@ -9,3 +9,5 @@ These files are redistributed subsets of public datasets. Full citations are in 
 - Hawaii rural network extracts: CC BY 4.0. Wang et al., SIGMETRICS 2026.
 
 The pretrained model in `ml/models/disease/` is the MIT-licensed ONNX export from `imaflower/plantvillage-mobilenetv3`.
+
+The leaf-photo checker in `ml/models/leaf_gate/` uses the MobileNetV2 ONNX feature extractor from the ONNX Model Zoo, with a linear probe trained for this project. Test fixtures in `tests/fixtures/leaf_gate/` are Wikimedia Commons photographs used only to check that non-leaf uploads are rejected.

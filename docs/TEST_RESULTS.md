@@ -14,6 +14,16 @@ Result on 2026-12-29, after the continuum redesign:
 26 passed, 3 warnings in 6.55s
 ```
 
+Result on 2026-12-29, after the farmer product and product-quality pass:
+
+```text
+47 passed
+```
+
+The later suite adds farmer accounts, private field access, sensor tokens, unit conversion, demo-account limits, launcher checks, and the leaf-photo gate.
+
+Leaf-photo hold-out rates are in `docs/DATASETS.md` and `data/results/leaf_gate_eval.json`.
+
 The warnings are the existing Starlette TestClient deprecation and the FastAPI `on_event` deprecation. They did not fail a test.
 
 | ID | Test | Result |
@@ -45,7 +55,7 @@ The warnings are the existing Starlette TestClient deprecation and the FastAPI `
 | TC-I01 | `test_live_cloud_receives_payload_and_edge_places_workload` | Pass |
 | TC-I02 | `test_confirmation_holds_execution_until_operator_confirms` | Pass |
 
-26 automated tests passed. 0 failed.
+The original 26 automated tests passed. After the farmer product work, 47 automated tests passed and 0 failed.
 
 ## Model evaluation
 
