@@ -4,11 +4,71 @@ from __future__ import annotations
 
 import csv
 import io
+import json
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from backend.db import get_conn, utc_now
 from backend.passwords import hash_token
 from backend.units import public_reading, validate_reading
+
+WATER_ALERT_CODES = ("moisture_low", "water_yes")
+WEATHER_ALERT_CODES = ("temp_high", "humidity_high", "weather_alert")
+LEAF_ALERT_CODES = ("disease_problem_suggestion",)
+ACTIONABLE_ALERT_CODES = WATER_ALERT_CODES + WEATHER_ALERT_CODES + LEAF_ALERT_CODES
+ALERT_KIND = {
+    "moisture_low": "water",
+    "water_yes": "water",
+    "temp_high": "weather",
+    "humidity_high": "weather",
+    "weather_alert": "weather",
+    "disease_problem_suggestion": "leaf",
+}
+KIND_CODES = {
+    "water": WATER_ALERT_CODES,
+    "weather": WEATHER_ALERT_CODES,
+    "leaf": LEAF_ALERT_CODES,
+}
+LEAF_CROP_FAMILIES = {
+    "tomato": "Tomato",
+    "tomatoes": "Tomato",
+    "tamatar": "Tomato",
+    "ٹماٹر": "Tomato",
+    "potato": "Potato",
+    "potatoes": "Potato",
+    "aloo": "Potato",
+    "آلو": "Potato",
+    "pepper": "Pepper",
+    "peppers": "Pepper",
+    "bell pepper": "Pepper",
+    "chilli": "Pepper",
+    "chili": "Pepper",
+    "capsicum": "Pepper",
+    "mirch": "Pepper",
+    "مرچ": "Pepper",
+}
+LEAF_UNAVAILABLE = "The leaf check is only available for pepper, potato and tomato."
+
+
+def leaf_crop_family(crop: str | None) -> str | None:
+    text = (crop or "").strip().lower()
+    if not text:
+        return None
+    if text in LEAF_CROP_FAMILIES:
+        return LEAF_CROP_FAMILIES[text]
+    for name, family in LEAF_CROP_FAMILIES.items():
+        if name in text:
+            return family
+    return None
+
+
+def _demo_reading_times() -> tuple[str, str]:
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    earlier = (now - timedelta(days=1)).replace(hour=8, minute=0, second=0)
+    later = now.replace(hour=8, minute=0, second=0)
+    if later >= now:
+        later = now - timedelta(hours=1)
+    return earlier.isoformat(), later.isoformat()
 
 DEFAULT_THRESHOLDS = {
     "moisture_min": 0.18,
@@ -22,43 +82,72 @@ def _row(row: Any) -> dict[str, Any]:
     return dict(row) if row else {}
 
 
+def refresh_demo_reading_dates(user_id: int) -> None:
+    earlier, later = _demo_reading_times()
+    with get_conn() as conn:
+        farm = conn.execute("SELECT id, is_sample FROM farms WHERE user_id=?", (user_id,)).fetchone()
+        if not farm or not farm["is_sample"]:
+            return
+        fields = conn.execute("SELECT id FROM fields WHERE farm_id=? ORDER BY id", (farm["id"],)).fetchall()
+        for field in fields:
+            rows = conn.execute(
+                """
+                SELECT id FROM readings
+                WHERE user_id=? AND field_id=? AND is_sample=1
+                ORDER BY id
+                """,
+                (user_id, field["id"]),
+            ).fetchall()
+            stamps = [earlier, later]
+            for index, row in enumerate(rows):
+                conn.execute(
+                    "UPDATE readings SET ts=? WHERE id=?",
+                    (stamps[min(index, len(stamps) - 1)], row["id"]),
+                )
+
+
 def ensure_demo_farm(user_id: int) -> None:
     with get_conn() as conn:
         existing = conn.execute("SELECT id FROM farms WHERE user_id=?", (user_id,)).fetchone()
         if existing:
-            return
-        cursor = conn.execute(
-            "INSERT INTO farms(user_id, name, location, is_sample, created_at) VALUES (?, ?, ?, 1, ?)",
-            (user_id, "Demo farm", "Sample location, not a real farm", utc_now()),
-        )
-        farm_id = int(cursor.lastrowid)
-        fields = [("North plot", "wheat"), ("South plot", "tomato")]
-        field_ids = []
-        for name, crop in fields:
-            field_cursor = conn.execute(
-                "INSERT INTO fields(farm_id, name, crop, area_note, created_at) VALUES (?, ?, ?, ?, ?)",
-                (farm_id, name, crop, "Sample field", utc_now()),
+            refresh_needed = True
+        else:
+            refresh_needed = False
+            cursor = conn.execute(
+                "INSERT INTO farms(user_id, name, location, is_sample, created_at) VALUES (?, ?, ?, 1, ?)",
+                (user_id, "Demo farm", "Sample location, not a real farm", utc_now()),
             )
-            field_id = int(field_cursor.lastrowid)
-            field_ids.append(field_id)
-            conn.execute(
-                "INSERT INTO field_thresholds(field_id, moisture_min, temp_max, humidity_max) VALUES (?, 0.18, 35, 90)",
-                (field_id,),
-            )
-        sample_rows = [
-            (field_ids[0], "2026-04-01T08:00:00+00:00", 0.16, 29.4, 58.0, 0.0),
-            (field_ids[0], "2026-04-02T08:00:00+00:00", 0.15, 30.1, 60.0, 0.0),
-            (field_ids[1], "2026-04-01T08:00:00+00:00", 0.22, 28.2, 64.0, 1.2),
-            (field_ids[1], "2026-04-02T08:00:00+00:00", 0.21, 27.8, 66.0, 0.4),
-        ]
-        for field_id, ts, moisture, temperature, humidity, rainfall in sample_rows:
-            conn.execute(
-                """
-                INSERT INTO readings(user_id, field_id, ts, moisture, temperature, humidity, rainfall, source, is_sample)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 'sample', 1)
-                """,
-                (user_id, field_id, ts, moisture, temperature, humidity, rainfall),
-            )
+            farm_id = int(cursor.lastrowid)
+            fields = [("North plot", "wheat"), ("South plot", "tomato")]
+            field_ids = []
+            for name, crop in fields:
+                field_cursor = conn.execute(
+                    "INSERT INTO fields(farm_id, name, crop, area_note, created_at) VALUES (?, ?, ?, ?, ?)",
+                    (farm_id, name, crop, "Sample field", utc_now()),
+                )
+                field_id = int(field_cursor.lastrowid)
+                field_ids.append(field_id)
+                conn.execute(
+                    "INSERT INTO field_thresholds(field_id, moisture_min, temp_max, humidity_max) VALUES (?, 0.18, 35, 90)",
+                    (field_id,),
+                )
+            earlier, later = _demo_reading_times()
+            sample_rows = [
+                (field_ids[0], earlier, 0.16, 29.4, 58.0, 0.0),
+                (field_ids[0], later, 0.15, 30.1, 60.0, 0.0),
+                (field_ids[1], earlier, 0.22, 28.2, 64.0, 1.2),
+                (field_ids[1], later, 0.21, 27.8, 66.0, 0.4),
+            ]
+            for field_id, ts, moisture, temperature, humidity, rainfall in sample_rows:
+                conn.execute(
+                    """
+                    INSERT INTO readings(user_id, field_id, ts, moisture, temperature, humidity, rainfall, source, is_sample)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 'sample', 1)
+                    """,
+                    (user_id, field_id, ts, moisture, temperature, humidity, rainfall),
+                )
+    if refresh_needed:
+        refresh_demo_reading_dates(user_id)
 
 
 def get_farm_for_user(user_id: int) -> dict[str, Any] | None:
@@ -293,20 +382,49 @@ def readings_as_csv(user_id: int, field_id: int, kind: str, latest_only: bool = 
     return buffer.getvalue().encode("utf-8")
 
 
+def resolve_alerts(user_id: int, field_id: int | None, codes: tuple[str, ...] | list[str]) -> None:
+    if not codes:
+        return
+    placeholders = ",".join("?" for _ in codes)
+    with get_conn() as conn:
+        conn.execute(
+            f"""
+            UPDATE farm_alerts SET handled=1
+            WHERE user_id=? AND field_id IS ? AND handled=0 AND code IN ({placeholders})
+            """,
+            (user_id, field_id, *codes),
+        )
+
+
+def resolve_kind(user_id: int, field_id: int | None, kind: str) -> None:
+    resolve_alerts(user_id, field_id, KIND_CODES.get(kind, ()))
+
+
 def add_alert(user_id: int, field_id: int | None, level: str, code: str, message: str, check_id: int | None = None) -> None:
+    if code not in ACTIONABLE_ALERT_CODES:
+        return
+    kind = ALERT_KIND[code]
     with get_conn() as conn:
         existing = conn.execute(
-            """
+            f"""
             SELECT id FROM farm_alerts
-            WHERE user_id=? AND field_id IS ? AND code=? AND handled=0
+            WHERE user_id=? AND field_id IS ? AND handled=0 AND code IN ({",".join("?" for _ in KIND_CODES[kind])})
+            ORDER BY id DESC
             """,
-            (user_id, field_id, code),
-        ).fetchone()
+            (user_id, field_id, *KIND_CODES[kind]),
+        ).fetchall()
         if existing:
+            keep_id = int(existing[0]["id"])
             conn.execute(
-                "UPDATE farm_alerts SET ts=?, level=?, message=?, check_id=? WHERE id=?",
-                (utc_now(), level, message, check_id, existing["id"]),
+                "UPDATE farm_alerts SET ts=?, level=?, code=?, message=?, check_id=? WHERE id=?",
+                (utc_now(), level, code, message, check_id, keep_id),
             )
+            extra_ids = [int(row["id"]) for row in existing[1:]]
+            if extra_ids:
+                conn.execute(
+                    f"UPDATE farm_alerts SET handled=1 WHERE id IN ({','.join('?' for _ in extra_ids)})",
+                    extra_ids,
+                )
             return
         conn.execute(
             """
@@ -318,39 +436,116 @@ def add_alert(user_id: int, field_id: int | None, level: str, code: str, message
 
 
 def evaluate_reading_alerts(user_id: int, reading: dict[str, Any]) -> None:
-    thresholds = get_thresholds(user_id, int(reading["field_id"]))
-    field = get_field(user_id, int(reading["field_id"]))
+    field_id = int(reading["field_id"])
+    thresholds = get_thresholds(user_id, field_id)
+    field = get_field(user_id, field_id)
     field_name = field["name"] if field else "Field"
     if reading.get("moisture") is not None and float(reading["moisture"]) >= float(thresholds["moisture_min"]):
-        with get_conn() as conn:
-            conn.execute(
-                "UPDATE farm_alerts SET handled=1 WHERE user_id=? AND field_id=? AND code='moisture_low' AND handled=0",
-                (user_id, int(reading["field_id"])),
-            )
+        resolve_kind(user_id, field_id, "water")
     if reading.get("moisture") is not None and float(reading["moisture"]) < float(thresholds["moisture_min"]):
         add_alert(
             user_id,
-            int(reading["field_id"]),
+            field_id,
             "act",
             "moisture_low",
-                f"{field_name}: soil moisture is below the watering line set for this field.",
+            f"{field_name}: The soil is drier than the limit set for this field.",
         )
-    if reading.get("temperature") is not None and float(reading["temperature"]) > float(thresholds["temp_max"]):
+    temp_ok = reading.get("temperature") is None or float(reading["temperature"]) <= float(thresholds["temp_max"])
+    humidity_ok = reading.get("humidity") is None or float(reading["humidity"]) <= float(thresholds["humidity_max"])
+    if reading.get("temperature") is not None and temp_ok:
+        resolve_alerts(user_id, field_id, ("temp_high",))
+    if reading.get("humidity") is not None and humidity_ok:
+        resolve_alerts(user_id, field_id, ("humidity_high",))
+    if temp_ok and humidity_ok and (reading.get("temperature") is not None or reading.get("humidity") is not None):
+        resolve_alerts(user_id, field_id, ("weather_alert",))
+    if reading.get("temperature") is not None and not temp_ok:
         add_alert(
             user_id,
-            int(reading["field_id"]),
+            field_id,
             "watch",
             "temp_high",
-            f"{field_name}: temperature {reading['temperature']} is above the set line {thresholds['temp_max']}.",
+            f"{field_name}: The temperature is higher than the limit set for this field.",
         )
-    if reading.get("humidity") is not None and float(reading["humidity"]) > float(thresholds["humidity_max"]):
+    if reading.get("humidity") is not None and not humidity_ok:
         add_alert(
             user_id,
-            int(reading["field_id"]),
+            field_id,
             "watch",
             "humidity_high",
-            f"{field_name}: humidity {reading['humidity']} is above the set line {thresholds['humidity_max']}.",
+            f"{field_name}: The humidity is higher than the limit set for this field.",
         )
+
+
+def apply_check_alerts(user_id: int, field: dict[str, Any], advice: dict[str, Any], check_id: int | None = None) -> None:
+    field_id = int(field["id"])
+    field_name = field["name"]
+    code = advice.get("code")
+    if code in {"water_no"}:
+        resolve_kind(user_id, field_id, "water")
+        return
+    if code in {"weather_ok"}:
+        resolve_kind(user_id, field_id, "weather")
+        return
+    if code in {"disease_healthy_suggestion", "leaf_unavailable"}:
+        resolve_kind(user_id, field_id, "leaf")
+        return
+    if code == "water_yes":
+        add_alert(user_id, field_id, "act", "water_yes", f"{field_name}: The soil looks dry. This field may need water.", check_id)
+        return
+    if code == "weather_alert":
+        add_alert(
+            user_id,
+            field_id,
+            advice.get("level") or "watch",
+            "weather_alert",
+            f"{field_name}: The weather reading is hotter or more humid than the limit set for this field.",
+            check_id,
+        )
+        return
+    if code == "disease_problem_suggestion" and leaf_crop_family(field.get("crop")):
+        add_alert(
+            user_id,
+            field_id,
+            "watch",
+            "disease_problem_suggestion",
+            f"{field_name}: The photo check suggests a possible leaf problem. This is not a diagnosis.",
+            check_id,
+        )
+
+
+def reconcile_alerts(user_id: int) -> None:
+    farm = get_farm_for_user(user_id)
+    with get_conn() as conn:
+        conn.execute(
+            f"""
+            UPDATE farm_alerts SET handled=1
+            WHERE user_id=? AND handled=0 AND code NOT IN ({",".join("?" for _ in ACTIONABLE_ALERT_CODES)})
+            """,
+            (user_id, *ACTIONABLE_ALERT_CODES),
+        )
+    if not farm:
+        return
+    for field in farm["fields"]:
+        field_id = int(field["id"])
+        if not leaf_crop_family(field.get("crop")):
+            resolve_kind(user_id, field_id, "leaf")
+        latest = latest_reading(user_id, field_id)
+        if latest:
+            evaluate_reading_alerts(user_id, latest)
+        checks = list_checks(user_id, field_id, 20)
+        seen_questions: set[str] = set()
+        for check in checks:
+            question = check.get("question") or ""
+            if question in seen_questions:
+                continue
+            seen_questions.add(question)
+            try:
+                advice = json.loads(check.get("advice_json") or "{}")
+            except ValueError:
+                advice = {}
+            if latest and question in {"water", "weather"} and str(check.get("ts") or "") < str(latest.get("ts") or ""):
+                continue
+            apply_check_alerts(user_id, field, advice, check.get("id"))
 
 
 def list_alerts(user_id: int, include_handled: bool = False) -> list[dict[str, Any]]:
@@ -446,6 +641,10 @@ def device_from_token(token: str) -> dict[str, Any] | None:
 
 def home_overview(user_id: int) -> dict[str, Any]:
     farm = get_farm_for_user(user_id)
+    if farm and farm.get("is_sample"):
+        refresh_demo_reading_dates(user_id)
+        farm = get_farm_for_user(user_id)
+    reconcile_alerts(user_id)
     alerts = list_alerts(user_id)
     fields = []
     if farm:

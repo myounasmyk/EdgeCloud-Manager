@@ -114,6 +114,75 @@ def test_sensor_token_can_write_only_its_field():
     assert rejected.status_code == 401
 
 
+def test_newer_reading_resolves_stale_water_alert():
+    client = TestClient(app)
+    _signup(client, "farmer_alert")
+    client.post("/api/farm", json={"name": "Alert farm", "location": "Town"})
+    field = client.post("/api/farm/fields", json={"name": "North plot", "crop": "wheat"}).json()
+    dry = client.post("/api/farm/readings", json={"field_id": field["id"], "moisture": 12, "temperature": 29})
+    assert dry.status_code == 200
+    home = client.get("/api/farm/home").json()
+    water_alerts = [item for item in home["alerts"] if item["field_id"] == field["id"] and item["code"] in {"moisture_low", "water_yes"}]
+    assert len(water_alerts) == 1
+    wet = client.post("/api/farm/readings", json={"field_id": field["id"], "moisture": 35, "temperature": 29})
+    assert wet.status_code == 200
+    check = client.post("/api/farm/checks", json={"field_id": field["id"], "question": "water", "latest_only": True})
+    assert check.status_code == 200, check.text
+    assert check.json()["advice"]["code"] == "water_no"
+    home = client.get("/api/farm/home").json()
+    open_water = [item for item in home["alerts"] if item["field_id"] == field["id"] and item["code"] in {"moisture_low", "water_yes"}]
+    assert open_water == []
+    north = next(item for item in home["fields"] if item["id"] == field["id"])
+    assert north["latest"]["moisture_percent"] == 35
+
+
+def test_farm_summary_does_not_create_an_alert():
+    client = TestClient(app)
+    _signup(client, "farmer_summary")
+    client.post("/api/farm", json={"name": "Summary farm", "location": "Town"})
+    field = client.post("/api/farm/fields", json={"name": "Canal field", "crop": "wheat"}).json()
+    client.post("/api/farm/readings", json={"field_id": field["id"], "moisture": 35, "temperature": 28, "humidity": 60, "rainfall": 0})
+    check = client.post("/api/farm/checks", json={"field_id": field["id"], "question": "farm"})
+    assert check.status_code == 200, check.text
+    assert check.json()["advice"]["code"] == "farm_summary"
+    home = client.get("/api/farm/home").json()
+    assert all(item["code"] != "farm_summary" for item in home["alerts"])
+    assert "summary of the readings" not in " ".join(item["message"] for item in home["alerts"]).lower()
+
+
+def test_leaf_check_rejects_unsupported_crop_and_matches_samples():
+    client = TestClient(app)
+    _signup(client, "farmer_leaf")
+    client.post("/api/farm", json={"name": "Leaf farm", "location": "Town"})
+    wheat = client.post("/api/farm/fields", json={"name": "North plot", "crop": "wheat"}).json()
+    tomato = client.post("/api/farm/fields", json={"name": "South plot", "crop": "tomato"}).json()
+    blocked = client.post("/api/farm/checks", json={"field_id": wheat["id"], "question": "sick", "use_sample": True})
+    assert blocked.status_code == 400
+    assert "pepper, potato and tomato" in blocked.json()["detail"]
+    wheat_samples = client.get(f"/api/farm/samples?question=sick&field_id={wheat['id']}").json()
+    assert wheat_samples["samples"] == []
+    assert wheat_samples["leaf_available"] is False
+    tomato_samples = client.get(f"/api/farm/samples?question=sick&field_id={tomato['id']}").json()
+    assert tomato_samples["samples"]
+    assert all(str(item["label"]).startswith("Tomato") for item in tomato_samples["samples"])
+    home = client.get("/api/farm/home").json()
+    assert all(item["code"] != "disease_problem_suggestion" or item["field_id"] != wheat["id"] for item in home["alerts"])
+
+
+def test_demo_readings_use_recent_dates():
+    client = TestClient(app)
+    assert client.post("/api/auth/demo").status_code == 200
+    home = client.get("/api/farm/home").json()
+    south = next(item for item in home["fields"] if item["name"] == "South plot")
+    stamp = south["latest"]["ts"]
+    assert "2026-04-02" not in stamp
+    from datetime import datetime, timezone
+
+    latest = datetime.fromisoformat(stamp)
+    age_days = (datetime.now(timezone.utc) - latest).total_seconds() / 86400
+    assert 0 <= age_days <= 3
+
+
 def test_pages_and_template_are_available():
     client = TestClient(app)
     home = client.get("/")

@@ -82,6 +82,9 @@ const I18N = {
     device_help: "A sensor can send readings with the token created here.",
     create_device: "Create a sensor token",
     disease_crops: "The leaf check covers pepper, potato and tomato only. It is a suggestion, not a diagnosis.",
+    leaf_unavailable: "The leaf check is only available for pepper, potato and tomato.",
+    today: "Today",
+    yesterday: "Yesterday",
     above_help: "Use a field photo from above. This is a picture summary, not a field visit.",
     pick_sample: "Choose one sample photo first.",
     need_reading: "Enter the reading first.",
@@ -194,6 +197,9 @@ const I18N = {
     device_help: "سینسر یہاں بنائے گئے ٹوکن سے ریڈنگ بھیج سکتا ہے۔",
     create_device: "سینسر ٹوکن بنائیں",
     disease_crops: "پتے کی جانچ صرف مرچ، آلو اور ٹماٹر کے لیے ہے۔ یہ مشورہ ہے، تشخیص نہیں۔",
+    leaf_unavailable: "پتے کی جانچ صرف مرچ، آلو اور ٹماٹر کے لیے دستیاب ہے۔",
+    today: "آج",
+    yesterday: "کل",
     above_help: "اوپر سے کھیت کی تصویر استعمال کریں۔ یہ تصویر کا خلاصہ ہے، کھیت کا دورہ نہیں۔",
     pick_sample: "پہلے ایک نمونہ تصویر چنیں۔",
     need_reading: "پہلے ریڈنگ لکھیں۔",
@@ -253,6 +259,7 @@ const ERRORS = {
     "Add a reading for this field first.": "پہلے اس قطعے کی ریڈنگ لکھیں۔",
     "Take or choose a photo first, or use sample photos for a demonstration.": "پہلے تصویر لیں یا چنیں، یا نمونہ تصویر استعمال کریں۔",
     "The demo farm is only available on this computer.": "نمونہ کھیت صرف اسی کمپیوٹر پر کھل سکتا ہے۔",
+    "The leaf check is only available for pepper, potato and tomato.": "پتے کی جانچ صرف مرچ، آلو اور ٹماٹر کے لیے دستیاب ہے۔",
     "Sign in required": "پہلے داخل ہوں۔",
   },
 };
@@ -295,7 +302,26 @@ function friendlyTime(value) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString(state.lang === "ur" ? "ur-PK" : "en-GB");
+  const locale = state.lang === "ur" ? "ur-PK" : "en-GB";
+  const time = date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const startOfDay = (item) => new Date(item.getFullYear(), item.getMonth(), item.getDate()).getTime();
+  const today = startOfDay(new Date());
+  const day = startOfDay(date);
+  const oneDay = 24 * 60 * 60 * 1000;
+  if (day === today) return `${t("today")}, ${time}`;
+  if (day === today - oneDay) return `${t("yesterday")}, ${time}`;
+  return `${date.toLocaleDateString(locale, { day: "numeric", month: "short" })}, ${time}`;
+}
+
+function selectedField() {
+  const fieldId = state.fieldId;
+  return ((state.home && state.home.fields) || []).find((field) => String(field.id) === String(fieldId)) || null;
+}
+
+function leafCheckAvailable(field) {
+  const crop = ((field && field.crop) || "").trim().toLowerCase();
+  if (!crop) return false;
+  return ["tomato", "potato", "pepper", "chilli", "chili", "capsicum", "ٹماٹر", "آلو", "مرچ"].some((name) => crop.includes(name));
 }
 
 function friendlyPrediction(value) {
@@ -349,9 +375,20 @@ function latestText(reading) {
 }
 
 function fieldStatus(field) {
-  const alerts = ((state.home && state.home.alerts) || []).filter((item) => !item.handled && item.field_id === field.id);
+  const latest = field.latest;
+  const thresholds = field.thresholds || {};
+  const waterCodes = new Set(["moisture_low", "water_yes"]);
+  const alerts = ((state.home && state.home.alerts) || []).filter((item) => {
+    if (item.handled || item.field_id !== field.id) return false;
+    if (waterCodes.has(item.code) && latest && latest.moisture != null && Number(latest.moisture) >= Number(thresholds.moisture_min || 0.18)) {
+      return false;
+    }
+    if (item.code === "disease_problem_suggestion" && !leafCheckAvailable(field)) return false;
+    return true;
+  });
   if (alerts.some((item) => item.level === "act")) return "act";
   if (alerts.length) return "watch";
+  if (latest && latest.moisture != null && Number(latest.moisture) < Number(thresholds.moisture_min || 0.18)) return "act";
   return "good";
 }
 
@@ -473,6 +510,8 @@ function renderCheck() {
     return;
   }
   const photo = ["sick", "above"].includes(state.question);
+  const field = selectedField();
+  const leafBlocked = state.question === "sick" && !leafCheckAvailable(field);
   const methods = photo
     ? [["photo", "take_photo"], ["sample", "sample_photo"]]
     : [["last", "last_reading"], ["type", "type_reading"], ["csv", "import_csv"]];
@@ -481,36 +520,43 @@ function renderCheck() {
     <div class="farm-card stack">
       <button type="button" class="secondary" id="back-question">${questionLabel(state.question)}</button>
       <label>${t("choose_field")}<select id="check-field">${fieldOptions(state.fieldId)}</select></label>
-      <p class="farm-help">${t("choose_method")}</p>
+      ${leafBlocked ? `<p class="farm-help">${t("leaf_unavailable")}</p>` : `<p class="farm-help">${t("choose_method")}</p>
       <div class="method-grid">
         ${methods.map(([id, key]) => `<button type="button" class="method-btn ${state.method === id ? "active" : ""}" data-method="${id}">${t(key)}</button>`).join("")}
-      </div>
-      ${photo && state.method === "photo" ? `
+      </div>`}
+      ${!leafBlocked && photo && state.method === "photo" ? `
         <p class="farm-help">${state.question === "sick" ? t("disease_crops") : t("above_help")}</p>
         <label class="big-btn file-btn">${t("take_photo")}<input id="camera-input" type="file" accept="image/*" capture="environment" /></label>
         <label class="big-btn secondary file-btn">${t("choose_photo")}<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" /></label>
         <img id="check-preview" class="preview hidden" alt="" />
       ` : ""}
-      ${photo && state.method === "sample" ? `<div id="sample-photos" class="method-grid"></div><p class="farm-help">${state.question === "sick" ? t("disease_crops") : t("above_help")}</p>` : ""}
-      ${!photo && state.method === "type" ? neededInputs().map((key) => {
+      ${!leafBlocked && photo && state.method === "sample" ? `<div id="sample-photos" class="method-grid"></div><p class="farm-help">${state.question === "sick" ? t("disease_crops") : t("above_help")}</p>` : ""}
+      ${!leafBlocked && !photo && state.method === "type" ? neededInputs().map((key) => {
         const unit = key === "moisture" || key === "humidity" ? "%" : key === "temperature" ? (units() === "imperial" ? "°F" : "°C") : (units() === "imperial" ? "in" : "mm");
         return `<label>${t(key === "rainfall" ? "rainfall" : key)} (${unit})<input id="in-${key}" type="number" step="0.1" /></label>`;
       }).join("") : ""}
-      ${!photo && state.method === "csv" ? `
+      ${!leafBlocked && !photo && state.method === "csv" ? `
         <a href="/api/farm/csv-template">${t("download_template")}</a>
         <label class="big-btn secondary file-btn">${t("import_csv")}<input id="csv-input" type="file" accept=".csv,text/csv" /></label>
       ` : ""}
-      <button type="button" id="run-check-btn" class="big-btn">${t("get_answer")}</button>
+      ${leafBlocked ? "" : `<button type="button" id="run-check-btn" class="big-btn">${t("get_answer")}</button>`}
       <div id="answer-box"></div>
     </div>`;
-  if (photo && state.method === "sample") loadSamplePhotos();
+  if (!leafBlocked && photo && state.method === "sample") loadSamplePhotos();
   if (state.lastAnswer) showAnswer(state.lastAnswer);
 }
 
 async function loadSamplePhotos() {
-  const body = await api(`/api/farm/samples?question=${encodeURIComponent(state.question)}`);
+  const fieldId = $("check-field") ? $("check-field").value : state.fieldId;
+  const params = new URLSearchParams({ question: state.question });
+  if (fieldId) params.set("field_id", fieldId);
+  const body = await api(`/api/farm/samples?${params.toString()}`);
   const box = $("sample-photos");
   if (!box) return;
+  if (body.leaf_available === false) {
+    box.innerHTML = `<p class="farm-help">${t("leaf_unavailable")}</p>`;
+    return;
+  }
   box.innerHTML = (body.samples || []).map((sample) => `
     <button type="button" class="method-btn" data-sample="${sample.id}">
       ${sample.preview_url ? `<img class="preview" src="${sample.preview_url}" alt="" />` : ""}
@@ -689,6 +735,15 @@ function bind() {
       await api("/api/farm/fields", { method: "POST", body: JSON.stringify({ name: $("setup-field-name").value, crop: $("setup-crop").value }) });
       await enterApp({ user: state.user, needs_setup: false });
     } catch (err) { $("setup-message").textContent = err.message; }
+  });
+  document.body.addEventListener("change", (event) => {
+    if (event.target.id === "check-field") {
+      state.fieldId = Number(event.target.value);
+      state.sampleId = null;
+      state.photoUploadId = null;
+      state.lastAnswer = null;
+      renderCheck();
+    }
   });
   document.body.addEventListener("click", async (event) => {
     const viewBtn = event.target.closest("[data-view]");

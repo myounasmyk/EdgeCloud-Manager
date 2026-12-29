@@ -247,12 +247,24 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/api/farm/samples")
-    def farm_samples(question: str, user: dict[str, Any] = Depends(require_farmer)) -> dict[str, Any]:
+    def farm_samples(
+        question: str,
+        field_id: int | None = None,
+        user: dict[str, Any] = Depends(require_farmer),
+    ) -> dict[str, Any]:
         workload = QUESTION_WORKLOAD.get(question)
         if workload not in {"W3", "W4", "W6"}:
             return {"samples": []}
-        samples = list_samples(workload)[:8]
-        return {"samples": samples}
+        samples = list_samples(workload)
+        if workload in {"W3", "W4"} and field_id is not None:
+            field = farm_store.get_field(int(user["id"]), field_id)
+            if not field:
+                raise HTTPException(status_code=404, detail="Field not found.")
+            family = farm_store.leaf_crop_family(field.get("crop"))
+            if not family:
+                return {"samples": [], "leaf_available": False, "detail": farm_store.LEAF_UNAVAILABLE}
+            samples = [item for item in samples if str(item.get("label") or "").startswith(family)]
+        return {"samples": samples[:8], "leaf_available": True}
 
     @app.get("/api/farm/csv-template")
     def csv_template(_: dict[str, Any] = Depends(require_farmer)) -> PlainTextResponse:
@@ -302,11 +314,14 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         file: UploadFile = File(...),
         user: dict[str, Any] = Depends(require_farmer),
     ) -> dict[str, Any]:
-        if not farm_store.get_field(int(user["id"]), field_id):
+        field = farm_store.get_field(int(user["id"]), field_id)
+        if not field:
             raise HTTPException(status_code=404, detail="Field not found.")
         workload = QUESTION_WORKLOAD.get(question)
         if workload not in {"W3", "W4", "W6"}:
             raise HTTPException(status_code=400, detail="Photos are used for leaf and field pictures.")
+        if question in {"sick", "photo"} and not farm_store.leaf_crop_family(field.get("crop")):
+            raise HTTPException(status_code=400, detail=farm_store.LEAF_UNAVAILABLE)
         content = await file.read()
         try:
             validate_image(content)
@@ -323,6 +338,14 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         workload = QUESTION_WORKLOAD.get(payload.question)
         if not workload:
             raise HTTPException(status_code=400, detail="Unknown farm question.")
+        if payload.question in {"sick", "photo"} and not farm_store.leaf_crop_family(field.get("crop")):
+            farm_store.resolve_kind(int(user["id"]), payload.field_id, "leaf")
+            raise HTTPException(status_code=400, detail=farm_store.LEAF_UNAVAILABLE)
+        if payload.question in {"sick", "photo"} and payload.sample_id:
+            family = farm_store.leaf_crop_family(field.get("crop"))
+            sample = next((item for item in list_samples(workload) if item["id"] == payload.sample_id), None)
+            if family and sample and not str(sample.get("label") or "").startswith(family):
+                raise HTTPException(status_code=400, detail="Choose a sample photo that matches this field's crop.")
         sample_data = bool(payload.use_sample or field.get("farm_is_sample"))
         upload_id = payload.upload_id
         if workload in {"W1", "W2", "W5"} and not upload_id and not payload.use_sample:
@@ -365,15 +388,7 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
                 "decision_id": placed.get("decision_id"),
             }
         )
-        if advice["level"] == "act" or advice["code"] in {"weather_alert", "disease_problem_suggestion"}:
-            farm_store.add_alert(
-                int(user["id"]),
-                payload.field_id,
-                advice["level"],
-                advice["code"],
-                f"{field['name']}: check result",
-                check["id"],
-            )
+        farm_store.apply_check_alerts(int(user["id"]), field, advice, check["id"])
         return {
             "check": check,
             "advice": advice,

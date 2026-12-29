@@ -45,7 +45,7 @@ Readings use farmer units: soil moisture and humidity in %, temperature in °C, 
 
 Every check still goes through the existing Edge/Cloud placement engine. The farmer app uses the ML strategy automatically. The answer uses only the workload result. Disease results are suggestions, not diagnoses, and the leaf model covers pepper, potato and tomato only. Ask an agriculture expert before acting on a leaf result.
 
-If you tick **Use sample data**, the app uses the shipped public samples and labels them as sample data.
+Sample photos are labelled as sample data. The leaf check is only available for pepper, potato and tomato. For any other crop, the app explains that the leaf check is not available.
 
 ### History and report
 
@@ -64,10 +64,10 @@ POST /api/sensor/readings
 X-Device-Token: <token>
 Content-Type: application/json
 
-{"moisture": 0.17, "temperature": 29.5, "humidity": 60, "rainfall": 0}
+{"moisture": 17, "temperature": 29.5, "humidity": 60, "rainfall": 0}
 ```
 
-The token is shown once. A device can write only to its own field.
+Moisture is a percent, matching the farmer screens. The API also accepts a fraction such as `0.17` and treats it as 17%. Temperature is °C, humidity is %, and rain is mm. The token is shown once. A device can write only to its own field.
 
 ## Operator dashboard
 
