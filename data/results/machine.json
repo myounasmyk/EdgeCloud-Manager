@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-12-29T15:25:33.638316+00:00",
+  "hostname": "cursor",
+  "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_count": 4,
+  "memory_total_mb": 16003.3,
+  "processor": "x86_64",
+  "network_mode": "software",
+  "metrics_mode": "process",
+  "edge_cpu_affinity": "0",
+  "edge_compute_passes": "1",
+  "edge_slowdown_factor": "3.803030303030303",
+  "notes": "Edge and Cloud ran as two local processes unless CLOUD_URL pointed at another host. NETWORK_MODE=software means HTTP transfer was real and the selected continuum preset latency and upload cap were added. EDGE_SLOWDOWN_FACTOR repeats Edge work to the published Raspberry Pi 4 / workstation ratio. NETWORK_MODE=measured means only the live probe was used."
+}

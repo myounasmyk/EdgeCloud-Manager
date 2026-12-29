@@ -1,0 +1,76 @@
+{
+  "locked_before_rerun": true,
+  "design_note": "docs/EXPERIMENT_DESIGN.md",
+  "bandwidth_direction": "upload, because Cloud execution sends the farm payload from the Edge node",
+  "sources": {
+    "broadband_and_cellular": "FCC 24-136, Opensignal 2023 United States means; FCC residential fixed median upstream 20 Mbps",
+    "rural": "NUWiNS Hawaii road test, August 2024, AT&T rural rows, CC BY 4.0"
+  },
+  "measured_from_trace": {
+    "rural_rtt_ms_p50": 126.0,
+    "rural_rtt_ms_p90": 423.0,
+    "rural_uplink_mbps_p10_positive": 1.049,
+    "rural_uplink_mbps_p50_positive": 8.389,
+    "rural_ping_rows": 3254,
+    "rural_positive_uplink_rows": 3904
+  },
+  "presets": {
+    "normal": {
+      "latency_ms": 20.6,
+      "bandwidth_mbps": 20.0,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "FCC 24-136 US 2023 mean fixed latency 20.6 ms and residential median upstream 20 Mbps"
+    },
+    "fiveg": {
+      "latency_ms": 32.6,
+      "bandwidth_mbps": 22.6,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "FCC 24-136 US 2023 5G-NR mean latency 32.6 ms and mean upload 22.6 Mbps"
+    },
+    "fourg": {
+      "latency_ms": 45.3,
+      "bandwidth_mbps": 8.8,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "FCC 24-136 US 2023 4G LTE mean latency 45.3 ms and mean upload 8.8 Mbps"
+    },
+    "rural": {
+      "latency_ms": 126.0,
+      "bandwidth_mbps": 8.389,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "AT&T rural RTT median and positive uplink median"
+    },
+    "poor": {
+      "latency_ms": 423.0,
+      "bandwidth_mbps": 1.049,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "AT&T rural RTT p90 and positive uplink p10"
+    },
+    "high_latency": {
+      "latency_ms": 423.0,
+      "bandwidth_mbps": 8.389,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "AT&T rural RTT p90 with positive uplink median"
+    },
+    "low_bandwidth": {
+      "latency_ms": 126.0,
+      "bandwidth_mbps": 1.049,
+      "connected": true,
+      "packet_loss": 0.0,
+      "basis": "AT&T rural RTT median with positive uplink p10"
+    },
+    "disconnected": {
+      "latency_ms": 0.0,
+      "bandwidth_mbps": 0.0,
+      "connected": false,
+      "packet_loss": 1.0,
+      "basis": "operator scenario, not a trace percentile"
+    }
+  },
+  "emulation_note": "These presets are applied only in NETWORK_MODE=software, after a real HTTP probe. Packet loss is not replayed."
+}

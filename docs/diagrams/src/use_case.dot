@@ -1,0 +1,34 @@
+digraph usecase {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", labelloc="t", label="Use cases"];
+  node [fontname="DejaVu Sans"];
+  operator [shape=box, label="Operator"];
+  generator [shape=box, label="Workload generator"];
+  edgeNode [shape=box, label="Edge service"];
+  cloud [shape=box, label="Cloud worker"];
+  engine [shape=box, label="ML decision engine"];
+
+  node [shape=ellipse, style=filled, fillcolor="#eef6ef", color="#2f6f4e"];
+  monitor [label="Monitor resources\nand network"];
+  submit [label="Submit workload"];
+  recommend [label="Recommend placement"];
+  explain [label="Explain decision"];
+  confirm [label="Confirm or override"];
+  execute [label="Execute workload"];
+  compare [label="Compare four strategies"];
+  train [label="Train and evaluate models"];
+
+  operator -> monitor;
+  operator -> submit;
+  operator -> confirm;
+  operator -> compare;
+  generator -> submit;
+  submit -> recommend;
+  recommend -> explain [style=dashed, label="include"];
+  confirm -> recommend [style=dashed, label="extend"];
+  recommend -> execute;
+  engine -> recommend;
+  edgeNode -> execute;
+  cloud -> execute;
+  operator -> train;
+}

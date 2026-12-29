@@ -1,0 +1,46 @@
+@startuml sequence_browse_and_replay
+title Browse real samples and replay a record stream
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 180
+hide footbox
+
+actor Operator
+participant "Dashboard" as Dashboard
+participant "Edge API" as Edge
+participant "Sample catalog" as Catalog
+participant "Cloud worker" as Cloud
+
+Operator -> Dashboard : Open farm datasets
+Dashboard -> Edge : GET /api/datasets
+Edge -> Catalog : List shipped sources
+Catalog --> Edge : Titles, licences, workloads
+Edge --> Dashboard : Dataset table
+
+Operator -> Dashboard : Select workload and sample
+Dashboard -> Edge : GET /api/samples
+Edge -> Catalog : Samples for that workload
+Catalog --> Edge : Sample ids and labels
+Edge --> Dashboard : Sample list
+Dashboard -> Edge : GET /api/samples/{id}/preview
+Edge --> Dashboard : Leaf or UAV image
+
+opt operator uploads a file
+  Operator -> Dashboard : Upload CSV or image
+  Dashboard -> Edge : POST /api/uploads
+  Edge --> Dashboard : Upload id and preview
+end
+
+Operator -> Dashboard : Replay real records
+Dashboard -> Edge : POST /api/replay
+loop each selected real sample
+  Edge -> Edge : Build payload and recommend
+  Edge -> Cloud : Execute on the chosen node\nif the recommendation is CLOUD
+  Cloud --> Edge : Measured result
+end
+Edge --> Dashboard : Last workload output
+Dashboard --> Operator : Prediction or sensor summary
+@enduml
