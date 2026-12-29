@@ -15,7 +15,7 @@ The farmer app is the default page.
 
 ### Sign in
 
-- **Open demo farm** signs in the local demo farmer and loads sample fields. Sample data is marked on screen.
+- **Open the demo farm** signs in the local demo farmer and loads sample fields. This button appears only when the app is running on the same computer. Sample data is marked once on the home screen.
 - **Create account** makes a private farm for that username.
 - **Sign in** opens an existing farmer account.
 
@@ -39,7 +39,9 @@ Choose a field, then ask a farm question:
 - How is my field from above?
 - How is my farm doing?
 
-You can type readings, import a CSV, or take/upload a photo. A template CSV is available from the check screen. Common names such as `temp`, `rh` and `rain` are accepted.
+Choose one way to check: use the last saved reading, type a new reading, import a CSV, or take a photo. Then press **Get the answer**.
+
+Readings use farmer units: soil moisture and humidity in %, temperature in °C, rain in mm. The blank CSV uses the same units. Common names such as `temp`, `rh` and `rain` are accepted.
 
 Every check still goes through the existing Edge/Cloud placement engine. The farmer app uses the ML strategy automatically. The answer uses only the workload result. Disease results are suggestions, not diagnoses, and the leaf model covers pepper, potato and tomato only. Ask an agriculture expert before acting on a leaf result.
 
@@ -71,7 +73,7 @@ The token is shown once. A device can write only to its own field.
 
 Open [http://127.0.0.1:8000/operator](http://127.0.0.1:8000/operator).
 
-Sign in with the operator account (`operator` / `operator-demo` on a local demo) or with the API token from `.env`. Farmer accounts cannot open this view.
+Sign in with the operator account (`operator` / `operator-demo` on a local demo) or with the API token from `.env`. Farmer accounts cannot open this view. After signing in with the operator username, use **Change password** to set a private password. Demo accounts stop working when the app is opened beyond this computer, unless `ALLOW_DEMO_ACCOUNTS=1` is set.
 
 The operator dashboard keeps strategy selection, confirmation, dataset tools, charts and the guided demo for the defence panel.
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 from typing import Any
 
 from fastapi import Header, HTTPException, Request, status
@@ -50,6 +51,17 @@ def drop_session(session_id: str | None) -> None:
 def client_is_loopback(request: Request) -> bool:
     host = request.client.host if request.client else ""
     return host in {"127.0.0.1", "::1", "localhost", "testclient"}
+
+
+def demo_accounts_allowed(request: Request) -> bool:
+    """Demo buttons and fixed demo passwords work only on a local computer."""
+    from backend.config import EDGE_HOST
+
+    if os.getenv("ALLOW_DEMO_ACCOUNTS", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return True
+    if EDGE_HOST not in {"127.0.0.1", "localhost", "::1"}:
+        return False
+    return client_is_loopback(request)
 
 
 def extract_bearer(authorization: str | None) -> str | None:

@@ -89,10 +89,10 @@ def test_farmer_and_operator_pages_exist():
     operator = (ROOT / "frontend" / "operator.html").read_text(encoding="utf-8")
     guide = (ROOT / "frontend" / "js" / "guide.js").read_text(encoding="utf-8")
     farmer_js = (ROOT / "frontend" / "js" / "farmer.js").read_text(encoding="utf-8")
-    assert "Open demo farm" in farmer
+    assert "Open the demo farm" in farmer
     assert "اردو" in farmer
-    assert "Do I need to water my field?" in farmer_js
-    assert "کیا میرے کھیت کو پانی چاہیے؟" in farmer_js
+    assert "Do I need to water?" in farmer_js
+    assert "کیا پانی دینا ہے؟" in farmer_js
     assert "Operator sign in" in operator
     assert "Start guided demo" in operator
     assert "actually happened" in guide

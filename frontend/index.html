@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2f6f4e" />
+  <meta name="theme-color" content="#1f6b45" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
   <title>My Farm</title>
@@ -11,73 +11,96 @@
 </head>
 <body>
   <div id="app-shell">
-    <header class="farm-top">
-      <div>
-        <p class="farm-kicker" data-i18n="app_kicker">Farm helper</p>
-        <h1 id="page-title" data-i18n="app_title">My farm</h1>
+    <aside id="sidebar" class="sidebar hidden">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <p class="brand-kicker" data-i18n="app_kicker">My Farm</p>
+          <strong data-i18n="app_title">Farm care</strong>
+        </div>
       </div>
-      <div class="farm-top-actions">
+      <nav class="side-nav" aria-label="Farm">
+        <button type="button" data-view="home" class="active"><span class="nav-icon" data-icon="home"></span><span data-i18n="nav_home">Home</span></button>
+        <button type="button" data-view="fields"><span class="nav-icon" data-icon="fields"></span><span data-i18n="nav_fields">Fields</span></button>
+        <button type="button" data-view="check"><span class="nav-icon" data-icon="check"></span><span data-i18n="nav_check">Check</span></button>
+        <button type="button" data-view="history"><span class="nav-icon" data-icon="history"></span><span data-i18n="nav_history">History</span></button>
+        <button type="button" data-view="settings"><span class="nav-icon" data-icon="settings"></span><span data-i18n="nav_settings">Settings</span></button>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="farm-top">
+        <div class="brand compact">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <p class="brand-kicker" data-i18n="app_kicker">My Farm</p>
+            <h1 id="page-title" data-i18n="app_title">Farm care</h1>
+          </div>
+        </div>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" id="lang-en" class="active">English</button>
           <button type="button" id="lang-ur">اردو</button>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <p id="banner" class="banner hidden" role="status"></p>
-    <p id="loading" class="banner hidden" data-i18n="loading">Loading…</p>
+      <p id="banner" class="banner hidden" role="status"></p>
+      <p id="loading" class="banner hidden" data-i18n="loading">Loading…</p>
 
-    <section id="auth-screen" class="farm-card">
-      <h2 data-i18n="welcome">Welcome</h2>
-      <p class="farm-help" data-i18n="welcome_help">Sign in to your farm, create an account, or open the demo farm for a presentation.</p>
-      <div class="stack">
-        <button type="button" id="demo-btn" class="big-btn" data-i18n="demo_btn">Open demo farm</button>
-        <button type="button" id="show-login-btn" class="big-btn secondary" data-i18n="sign_in">Sign in</button>
-        <button type="button" id="show-signup-btn" class="big-btn secondary" data-i18n="sign_up">Create account</button>
-      </div>
-      <form id="login-form" class="stack hidden">
-        <label><span data-i18n="username">Username</span><input id="login-username" autocomplete="username" /></label>
-        <label><span data-i18n="password">Password</span><input id="login-password" type="password" autocomplete="current-password" /></label>
-        <button class="big-btn" type="submit" data-i18n="sign_in">Sign in</button>
-      </form>
-      <form id="signup-form" class="stack hidden">
-        <label><span data-i18n="your_name">Your name</span><input id="signup-name" autocomplete="name" /></label>
-        <label><span data-i18n="username">Username</span><input id="signup-username" autocomplete="username" /></label>
-        <label><span data-i18n="password">Password</span><input id="signup-password" type="password" autocomplete="new-password" /></label>
-        <p class="farm-help" data-i18n="password_help">Use at least 8 characters.</p>
-        <button class="big-btn" type="submit" data-i18n="sign_up">Create account</button>
-      </form>
-      <p id="auth-message" class="farm-status" role="alert"></p>
-      <p class="farm-help"><a href="/operator" data-i18n="operator_link">Operator view</a></p>
-    </section>
+      <section id="auth-screen" class="auth-screen">
+        <div class="auth-hero">
+          <span class="logo large" aria-hidden="true"></span>
+          <h2 data-i18n="welcome">Welcome to My Farm</h2>
+          <p data-i18n="welcome_help">Check water, weather and crop photos in plain language. Your farm records stay private to your account.</p>
+        </div>
+        <div class="farm-card stack">
+          <button type="button" id="demo-btn" class="big-btn" data-i18n="demo_btn">Open the demo farm</button>
+          <button type="button" id="show-login-btn" class="big-btn secondary" data-i18n="sign_in">Sign in</button>
+          <button type="button" id="show-signup-btn" class="big-btn secondary" data-i18n="sign_up">Create an account</button>
+          <form id="login-form" class="stack hidden">
+            <label><span data-i18n="username">Username</span><input id="login-username" autocomplete="username" /></label>
+            <label><span data-i18n="password">Password</span><input id="login-password" type="password" autocomplete="current-password" /></label>
+            <button class="big-btn" type="submit" data-i18n="sign_in">Sign in</button>
+          </form>
+          <form id="signup-form" class="stack hidden">
+            <label><span data-i18n="your_name">Your name</span><input id="signup-name" autocomplete="name" /></label>
+            <label><span data-i18n="username">Username</span><input id="signup-username" autocomplete="username" /></label>
+            <label><span data-i18n="password">Password</span><input id="signup-password" type="password" autocomplete="new-password" /></label>
+            <p class="farm-help" data-i18n="password_help">Use at least 8 characters.</p>
+            <button class="big-btn" type="submit" data-i18n="sign_up">Create an account</button>
+          </form>
+          <p id="auth-message" class="farm-status" role="alert"></p>
+          <p class="farm-help"><a href="/operator" data-i18n="operator_link">Operator view</a></p>
+        </div>
+      </section>
 
-    <section id="setup-screen" class="farm-card hidden">
-      <h2 data-i18n="setup_title">Set up your farm</h2>
-      <p class="farm-help" data-i18n="setup_help">Add the farm, then add at least one field and crop.</p>
-      <form id="setup-form" class="stack">
-        <label><span data-i18n="farm_name">Farm name</span><input id="setup-farm-name" required /></label>
-        <label><span data-i18n="farm_location">Location</span><input id="setup-farm-location" /></label>
-        <label><span data-i18n="field_name">First field name</span><input id="setup-field-name" required /></label>
-        <label><span data-i18n="crop">Crop</span><input id="setup-crop" /></label>
-        <button class="big-btn" type="submit" data-i18n="save_farm">Save and continue</button>
-      </form>
-      <p id="setup-message" class="farm-status" role="alert"></p>
-    </section>
+      <section id="setup-screen" class="farm-card hidden">
+        <h2 data-i18n="setup_title">Set up your farm</h2>
+        <p class="farm-help" data-i18n="setup_help">Add the farm, then add at least one field and crop.</p>
+        <form id="setup-form" class="stack">
+          <label><span data-i18n="farm_name">Farm name</span><input id="setup-farm-name" required /></label>
+          <label><span data-i18n="farm_location">Place</span><input id="setup-farm-location" /></label>
+          <label><span data-i18n="field_name">First field</span><input id="setup-field-name" required /></label>
+          <label><span data-i18n="crop">Crop</span><input id="setup-crop" /></label>
+          <button class="big-btn" type="submit" data-i18n="save_farm">Save and continue</button>
+        </form>
+        <p id="setup-message" class="farm-status" role="alert"></p>
+      </section>
 
-    <main id="main-screen" class="hidden">
-      <section id="view-home" class="view"></section>
-      <section id="view-fields" class="view hidden"></section>
-      <section id="view-check" class="view hidden"></section>
-      <section id="view-history" class="view hidden"></section>
-      <section id="view-settings" class="view hidden"></section>
-    </main>
+      <main id="main-screen" class="hidden">
+        <section id="view-home" class="view"></section>
+        <section id="view-fields" class="view hidden"></section>
+        <section id="view-check" class="view hidden"></section>
+        <section id="view-history" class="view hidden"></section>
+        <section id="view-settings" class="view hidden"></section>
+      </main>
+    </div>
 
     <nav id="tabbar" class="tabbar hidden" aria-label="Farm">
-      <button type="button" data-view="home" class="active" data-i18n="nav_home">Home</button>
-      <button type="button" data-view="fields" data-i18n="nav_fields">Fields</button>
-      <button type="button" data-view="check" data-i18n="nav_check">Check</button>
-      <button type="button" data-view="history" data-i18n="nav_history">History</button>
-      <button type="button" data-view="settings" data-i18n="nav_settings">Settings</button>
+      <button type="button" data-view="home" class="active"><span class="nav-icon" data-icon="home"></span><span data-i18n="nav_home">Home</span></button>
+      <button type="button" data-view="fields"><span class="nav-icon" data-icon="fields"></span><span data-i18n="nav_fields">Fields</span></button>
+      <button type="button" data-view="check"><span class="nav-icon" data-icon="check"></span><span data-i18n="nav_check">Check</span></button>
+      <button type="button" data-view="history"><span class="nav-icon" data-icon="history"></span><span data-i18n="nav_history">History</span></button>
+      <button type="button" data-view="settings"><span class="nav-icon" data-icon="settings"></span><span data-i18n="nav_settings">Settings</span></button>
     </nav>
   </div>
   <script src="/static/js/farmer.js"></script>

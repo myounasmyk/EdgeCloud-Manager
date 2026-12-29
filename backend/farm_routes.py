@@ -12,12 +12,14 @@ from pydantic import BaseModel, Field
 from backend.accounts import (
     DEMO_FARMER_USERNAME,
     authenticate,
+    change_password,
     create_session,
     create_user,
     new_device_token,
     update_profile,
 )
-from backend.auth import SESSION_COOKIE, drop_session, require_farmer
+from backend.auth import SESSION_COOKIE, demo_accounts_allowed, drop_session, require_farmer
+from backend.datasets import list_samples
 from backend.csv_import import TEMPLATE_CSV, parse_readings_csv
 from backend.datasets import save_upload
 from backend.farmer_advice import advice_from_result
@@ -43,6 +45,11 @@ class SignupRequest(BaseModel):
 class AccountLoginRequest(BaseModel):
     username: str
     password: str
+
+
+class PasswordChangeRequest(BaseModel):
+    current_password: str
+    new_password: str
 
 
 class ProfileRequest(BaseModel):
@@ -82,7 +89,9 @@ class CheckRequest(BaseModel):
     field_id: int
     question: str
     upload_id: str | None = None
+    sample_id: str | None = None
     use_sample: bool = False
+    latest_only: bool = False
 
 
 class DeviceRequest(BaseModel):
@@ -114,8 +123,14 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         _set_session(response, user)
         return {"user": user, "needs_setup": True}
 
+    @app.get("/api/auth/options")
+    def auth_options(request: Request) -> dict[str, Any]:
+        return {"demo_available": demo_accounts_allowed(request)}
+
     @app.post("/api/auth/login")
-    def account_login(payload: AccountLoginRequest, response: Response) -> dict[str, Any]:
+    def account_login(payload: AccountLoginRequest, request: Request, response: Response) -> dict[str, Any]:
+        if payload.username.strip().lower() in {"demo", "operator"} and not demo_accounts_allowed(request):
+            raise HTTPException(status_code=403, detail="Demo accounts are only available on this computer.")
         user = authenticate(payload.username, payload.password)
         if not user:
             raise HTTPException(status_code=401, detail="Username or password is not correct.")
@@ -124,12 +139,22 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         return {"user": user, "needs_setup": user["role"] == "farmer" and (farm is None or not farm["fields"])}
 
     @app.post("/api/auth/demo")
-    def demo_login(response: Response) -> dict[str, Any]:
+    def demo_login(request: Request, response: Response) -> dict[str, Any]:
+        if not demo_accounts_allowed(request):
+            raise HTTPException(status_code=403, detail="The demo farm is only available on this computer.")
         user = authenticate(DEMO_FARMER_USERNAME, "demo-farm")
         if not user:
             raise HTTPException(status_code=500, detail="Demo account is not ready.")
         _set_session(response, user)
         return {"user": user, "needs_setup": False, "sample_data": True}
+
+    @app.post("/api/auth/password")
+    def update_password(payload: PasswordChangeRequest, user: dict[str, Any] = Depends(require_farmer)) -> dict[str, Any]:
+        try:
+            change_password(int(user["id"]), payload.current_password, payload.new_password)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"changed": True}
 
     @app.post("/api/auth/logout")
     def account_logout(request: Request, response: Response) -> dict[str, Any]:
@@ -221,6 +246,14 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    @app.get("/api/farm/samples")
+    def farm_samples(question: str, user: dict[str, Any] = Depends(require_farmer)) -> dict[str, Any]:
+        workload = QUESTION_WORKLOAD.get(question)
+        if workload not in {"W3", "W4", "W6"}:
+            return {"samples": []}
+        samples = list_samples(workload)[:8]
+        return {"samples": samples}
+
     @app.get("/api/farm/csv-template")
     def csv_template(_: dict[str, Any] = Depends(require_farmer)) -> PlainTextResponse:
         return PlainTextResponse(TEMPLATE_CSV, media_type="text/csv", headers={"Content-Disposition": "attachment; filename=farm-readings-template.csv"})
@@ -294,7 +327,9 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         upload_id = payload.upload_id
         if workload in {"W1", "W2", "W5"} and not upload_id and not payload.use_sample:
             try:
-                csv_bytes = farm_store.readings_as_csv(int(user["id"]), payload.field_id, workload)
+                csv_bytes = farm_store.readings_as_csv(
+                    int(user["id"]), payload.field_id, workload, latest_only=payload.latest_only
+                )
             except ValueError as exc:
                 raise HTTPException(status_code=400, detail=str(exc)) from exc
             record = save_upload(f"field-{payload.field_id}-{workload}.csv", csv_bytes, workload)
@@ -308,6 +343,7 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
             size_class="small" if workload in {"W1", "W2"} else "medium",
             urgency="high" if workload == "W2" else "medium",
             upload_id=None if payload.use_sample else upload_id,
+            sample_id=payload.sample_id if payload.use_sample or payload.sample_id else None,
             strategy="ml_based",
             confirm=False,
         )
@@ -329,7 +365,7 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
                 "decision_id": placed.get("decision_id"),
             }
         )
-        if advice["level"] in {"watch", "act"}:
+        if advice["level"] == "act" or advice["code"] in {"weather_alert", "disease_problem_suggestion"}:
             farm_store.add_alert(
                 int(user["id"]),
                 payload.field_id,

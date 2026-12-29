@@ -8,6 +8,7 @@ from typing import Any
 
 from backend.db import get_conn, utc_now
 from backend.passwords import hash_token
+from backend.units import public_reading, validate_reading
 
 DEFAULT_THRESHOLDS = {
     "moisture_min": 0.18,
@@ -200,6 +201,16 @@ def add_reading(
 ) -> dict[str, Any]:
     if not get_field(user_id, field_id):
         raise ValueError("Field not found.")
+    cleaned = validate_reading(
+        moisture=moisture,
+        temperature=temperature,
+        humidity=humidity,
+        rainfall=rainfall,
+    )
+    moisture = cleaned["moisture"]
+    temperature = cleaned["temperature"]
+    humidity = cleaned["humidity"]
+    rainfall = cleaned["rainfall"]
     if all(value is None for value in (moisture, temperature, humidity, rainfall)):
         raise ValueError("Enter at least one reading.")
     with get_conn() as conn:
@@ -212,7 +223,7 @@ def add_reading(
         )
         reading_id = int(cursor.lastrowid)
         row = conn.execute("SELECT * FROM readings WHERE id=?", (reading_id,)).fetchone()
-    reading = dict(row)
+    reading = public_reading(dict(row))
     evaluate_reading_alerts(user_id, reading)
     return reading
 
@@ -225,7 +236,7 @@ def list_readings(user_id: int, field_id: int, limit: int = 60) -> list[dict[str
             "SELECT * FROM readings WHERE user_id=? AND field_id=? ORDER BY ts DESC, id DESC LIMIT ?",
             (user_id, field_id, limit),
         ).fetchall()
-    return [dict(row) for row in rows]
+    return [public_reading(dict(row)) for row in rows]
 
 
 def latest_reading(user_id: int, field_id: int) -> dict[str, Any] | None:
@@ -233,8 +244,8 @@ def latest_reading(user_id: int, field_id: int) -> dict[str, Any] | None:
     return rows[0] if rows else None
 
 
-def readings_as_csv(user_id: int, field_id: int, kind: str) -> bytes:
-    rows = list(reversed(list_readings(user_id, field_id, 200)))
+def readings_as_csv(user_id: int, field_id: int, kind: str, latest_only: bool = False) -> bytes:
+    rows = list(reversed(list_readings(user_id, field_id, 1 if latest_only else 200)))
     if not rows:
         raise ValueError("Add a reading for this field first.")
     buffer = io.StringIO()
@@ -310,6 +321,12 @@ def evaluate_reading_alerts(user_id: int, reading: dict[str, Any]) -> None:
     thresholds = get_thresholds(user_id, int(reading["field_id"]))
     field = get_field(user_id, int(reading["field_id"]))
     field_name = field["name"] if field else "Field"
+    if reading.get("moisture") is not None and float(reading["moisture"]) >= float(thresholds["moisture_min"]):
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE farm_alerts SET handled=1 WHERE user_id=? AND field_id=? AND code='moisture_low' AND handled=0",
+                (user_id, int(reading["field_id"])),
+            )
     if reading.get("moisture") is not None and float(reading["moisture"]) < float(thresholds["moisture_min"]):
         add_alert(
             user_id,

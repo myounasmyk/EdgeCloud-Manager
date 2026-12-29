@@ -63,6 +63,17 @@ def create_user(username: str, password: str, display_name: str, role: str = "fa
     return user
 
 
+def change_password(user_id: int, current_password: str, new_password: str) -> None:
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+    if not row or not verify_password(current_password, row["password_hash"]):
+        raise ValueError("The current password is not correct.")
+    if len(new_password) < 8:
+        raise ValueError("Choose a password with at least 8 characters.")
+    with get_conn() as conn:
+        conn.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(new_password), user_id))
+
+
 def authenticate(username: str, password: str) -> dict[str, Any] | None:
     row = get_user_by_username(username)
     if not row or not verify_password(password, row["password_hash"]):

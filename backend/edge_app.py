@@ -229,7 +229,7 @@ def session_state(request: Request) -> dict[str, Any]:
 
 
 @app.post("/api/login")
-def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
+def login(payload: LoginRequest, request: Request, response: Response) -> dict[str, Any]:
     if payload.token:
         if not tokens_match(payload.token):
             raise HTTPException(status_code=401, detail="Invalid token")
@@ -239,6 +239,10 @@ def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
     if payload.username and payload.password:
         from backend.accounts import authenticate
 
+        from backend.auth import demo_accounts_allowed
+
+        if payload.username.strip().lower() == "operator" and not demo_accounts_allowed(request):
+            raise HTTPException(status_code=403, detail="The demo operator account is only available on this computer.")
         user = authenticate(payload.username, payload.password)
         if not user or user["role"] not in {"operator", "admin"}:
             raise HTTPException(status_code=401, detail="Operator username or password is not correct.")
@@ -246,6 +250,26 @@ def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
         response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="lax", max_age=12 * 60 * 60)
         return {"authenticated": True, "role": user["role"], "user": user}
     raise HTTPException(status_code=401, detail="Invalid token")
+
+
+class OperatorPasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+@app.post("/api/operator/password")
+def operator_password(payload: OperatorPasswordRequest, request: Request, _: None = Depends(require_dashboard_auth)) -> dict[str, Any]:
+    from backend.accounts import change_password
+    from backend.auth import current_session
+
+    session = current_session(request)
+    if not session or not session.get("user_id"):
+        raise HTTPException(status_code=400, detail="Sign in with the operator username to change the password.")
+    try:
+        change_password(int(session["user_id"]), payload.current_password, payload.new_password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"changed": True}
 
 
 @app.post("/api/logout")

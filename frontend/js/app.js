@@ -622,6 +622,22 @@ async function init() {
     }
   });
   $("refresh-btn").addEventListener("click", () => refresh().catch(console.error));
+  if ($("operator-password-btn")) {
+    $("operator-password-btn").addEventListener("click", async () => {
+      const current = window.prompt("Current operator password");
+      const next = window.prompt("New operator password, at least 8 characters");
+      if (!current || !next) return;
+      try {
+        await api("/api/operator/password", {
+          method: "POST",
+          body: JSON.stringify({ current_password: current, new_password: next }),
+        });
+        window.alert("Password changed.");
+      } catch (err) {
+        window.alert(err.message);
+      }
+    });
+  }
   $("strategy-cards").addEventListener("click", async (event) => {
     const card = event.target.closest(".strategy-card");
     if (!card) return;

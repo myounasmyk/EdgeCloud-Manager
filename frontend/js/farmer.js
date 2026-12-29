@@ -1,13 +1,27 @@
+const ICONS = {
+  home: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>',
+  fields: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V8l8-4 8 4v11"/><path d="M4 13h16M9 19v-6m6 6v-6"/></svg>',
+  check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg>',
+  history: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 5v4h4M12 8v5l3 2"/></svg>',
+  settings: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"/></svg>',
+  water: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>',
+  weather: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"/></svg>',
+  sick: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19c3-4 7-7 12-9"/></svg>',
+  above: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="m4 15 4-4 3 3 4-5 5 6"/></svg>',
+  farm: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 19V9l5-4 5 4v10"/></svg>',
+  moisture: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4s5 6 5 9a5 5 0 1 1-10 0c0-3 5-9 5-9z"/></svg>',
+};
+
 const I18N = {
   en: {
-    app_kicker: "Farm helper",
-    app_title: "My farm",
-    loading: "Loading…",
-    welcome: "Welcome",
-    welcome_help: "Sign in to your farm, create an account, or open the demo farm for a presentation.",
-    demo_btn: "Open demo farm",
+    app_kicker: "My Farm",
+    app_title: "Farm care",
+    loading: "Please wait…",
+    welcome: "Welcome to My Farm",
+    welcome_help: "Check water, weather and crop photos in plain language. Your farm records stay private to your account.",
+    demo_btn: "Open the demo farm",
     sign_in: "Sign in",
-    sign_up: "Create account",
+    sign_up: "Create an account",
     username: "Username",
     password: "Password",
     your_name: "Your name",
@@ -16,7 +30,7 @@ const I18N = {
     setup_title: "Set up your farm",
     setup_help: "Add the farm, then add at least one field and crop.",
     farm_name: "Farm name",
-    farm_location: "Location",
+    farm_location: "Place",
     field_name: "Field name",
     crop: "Crop",
     save_farm: "Save and continue",
@@ -25,95 +39,108 @@ const I18N = {
     nav_check: "Check",
     nav_history: "History",
     nav_settings: "Settings",
-    sample_note: "Sample data for demonstration. This is not your field.",
+    sample_note: "Sample data",
     demo_farm: "Demo farm",
-    demo_location: "Sample location, not a real farm",
+    demo_location: "Sample place, not a real farm",
     north_plot: "North plot",
     south_plot: "South plot",
-    fact_moisture: "Soil moisture",
-    fact_reason: "Why",
-    fact_temp: "Average temperature",
-    fact_humidity: "Average humidity",
-    fact_rain: "Rainfall",
-    fact_prediction: "Photo suggestion",
-    fact_confidence: "How sure the photo check was",
-    fact_coverage: "Vegetation in the photo",
-    fact_rows: "Rows checked",
-    fact_yield: "Average yield",
-    water_yes_title: "This field may need water",
-    water_no_title: "This field does not need water from this reading",
     crop_wheat: "wheat",
     crop_tomato: "tomato",
-    no_alerts: "No alerts need attention.",
+    no_alerts: "Nothing needs attention right now.",
     alerts: "Needs attention",
-    mark_handled: "Mark handled",
-    q_water: "Do I need to water my field?",
-    q_weather: "What's the weather on my farm?",
-    q_sick: "Is my crop sick?",
-    q_above: "How is my field from above?",
-    q_farm: "How is my farm doing?",
+    mark_handled: "Mark as done",
+    q_water: "Do I need to water?",
+    q_weather: "How is the weather?",
+    q_sick: "Does this leaf look sick?",
+    q_above: "How does the field look from above?",
+    q_farm: "How is the farm doing?",
     add_field: "Add field",
     save: "Save",
     remove: "Remove",
-    latest: "Latest reading",
     no_reading: "No reading yet",
-    type_reading: "Type a reading",
     moisture: "Soil moisture",
+    avg_moisture: "Soil moisture",
     temperature: "Temperature",
     humidity: "Humidity",
-    rainfall: "Rainfall",
-    import_csv: "Import CSV",
-    download_template: "Download CSV template",
+    rainfall: "Rain",
+    import_csv: "Use a spreadsheet file",
+    download_template: "Download a blank sheet",
     take_photo: "Take a photo",
     choose_photo: "Choose a photo",
-    use_sample: "Use sample data",
+    sample_photo: "Use a sample photo",
+    last_reading: "Use the last saved reading",
+    type_reading: "Type a new reading",
     get_answer: "Get the answer",
-    choose_field: "Choose a field",
+    choose_field: "Which field?",
     history_empty: "No checks yet.",
-    report: "Open printable report",
+    report: "Print or save a report",
     language: "Language",
     units: "Units",
-    metric: "Metric",
-    imperial: "Imperial",
+    metric: "Celsius and millimetres",
+    imperial: "Fahrenheit and inches",
     sign_out: "Sign out",
-    device_help: "A sensor can send readings to /api/sensor/readings with its device token.",
-    create_device: "Create sensor token",
-    disease_crops: "The leaf model covers pepper, potato and tomato only.",
-    ran_local: "This check ran on this device.",
-    ran_online: "This check ran online.",
-    good: "Good",
-    watch: "Watch",
-    act: "Act now",
-    water_yes: "The latest soil moisture is below the watering line used by this check.",
-    water_no: "The latest soil moisture is at or above the watering line used by this check.",
-    weather_alert: "The weather reading crossed a heat or humidity line used by this check.",
-    weather_ok: "The weather reading stayed inside the lines used by this check.",
-    photo_summary: "This is a photo summary of greenness and brown patches, not a diagnosis.",
+    device_help: "A sensor can send readings with the token created here.",
+    create_device: "Create a sensor token",
+    disease_crops: "The leaf check covers pepper, potato and tomato only. It is a suggestion, not a diagnosis.",
+    above_help: "Use a field photo from above. This is a picture summary, not a field visit.",
+    pick_sample: "Choose one sample photo first.",
+    need_reading: "Enter the reading first.",
+    ran_local: "Checked on this device.",
+    ran_online: "Checked online.",
+    good: "Looks fine",
+    watch: "Keep an eye on this",
+    act: "Needs attention",
+    water_yes: "The soil looks dry. This field may need water.",
+    water_no: "The soil does not look dry from this reading.",
+    weather_alert: "The weather reading is hotter or more humid than the limit set for this field.",
+    weather_ok: "The weather reading is within the limits set for this field.",
+    photo_summary: "This photo summary is not a diagnosis.",
     disease_healthy_suggestion: "The photo check suggests the leaf may be healthy. This is not a diagnosis.",
     disease_problem_suggestion: "The photo check suggests a possible leaf problem. This is not a diagnosis.",
-    farm_summary: "This is a summary of the farm readings or table that was checked.",
-    field_from_above: "This is a vegetation summary of the field photo, not a field inspection.",
-    no_result: "No result was returned.",
-    expert: "Please check with an agriculture expert.",
-    empty_fields: "Add a field to start.",
-    error_generic: "Something went wrong. Try again.",
+    farm_summary: "This is a summary of the readings that were checked.",
+    field_from_above: "This is a picture summary, not a field visit.",
+    no_result: "No answer came back.",
+    expert: "Please ask an agriculture expert before you act on a leaf result.",
+    empty_fields: "Add a field to get started.",
+    error_generic: "Something went wrong. Please try again.",
+    farm_status: "Farm status",
+    status_ok: "All clear",
+    status_attention: "Needs attention",
+    last_updated: "Last reading",
+    fields_count: "Fields",
+    alerts_count: "Alerts",
+    trend_title: "Soil moisture over time",
+    thresholds: "Alert limits",
+    moisture_min: "Water if moisture falls below",
+    temp_max: "Watch if hotter than",
+    humidity_max: "Watch if humidity rises above",
+    change_password: "Change password",
+    current_password: "Current password",
+    new_password: "New password",
+    moisture_low: "The soil is drier than the limit set for this field.",
+    temp_high: "The temperature is higher than the limit set for this field.",
+    humidity_high: "The humidity is higher than the limit set for this field.",
+    water_yes_code: "The soil looks dry. This field may need water.",
+    choose_method: "How do you want to check?",
+    saved: "Saved.",
+    imported: "Readings added.",
   },
   ur: {
-    app_kicker: "کھیت مددگار",
-    app_title: "میرا کھیت",
-    loading: "لوڈ ہو رہا ہے…",
-    welcome: "خوش آمدید",
-    welcome_help: "اپنے کھیت میں داخل ہوں، نیا کھاتہ بنائیں، یا پیشکش کے لیے نمونہ کھیت کھولیں۔",
+    app_kicker: "میرا کھیت",
+    app_title: "کھیت کی دیکھ بھال",
+    loading: "براہ کرم انتظار کریں…",
+    welcome: "میرا کھیت میں خوش آمدید",
+    welcome_help: "پانی، موسم اور فصل کی تصویر سادہ زبان میں دیکھیں۔ آپ کا ریکارڈ صرف آپ کے کھاتے میں رہتا ہے۔",
     demo_btn: "نمونہ کھیت کھولیں",
     sign_in: "داخل ہوں",
-    sign_up: "کھاتہ بنائیں",
+    sign_up: "نیا کھاتہ بنائیں",
     username: "صارف نام",
     password: "پاس ورڈ",
     your_name: "آپ کا نام",
     password_help: "کم از کم ۸ حروف لکھیں۔",
     operator_link: "آپریٹر صفحہ",
     setup_title: "اپنا کھیت سیٹ کریں",
-    setup_help: "پہلے کھیت کا نام لکھیں، پھر کم از کم ایک قطعہ اور فصل شامل کریں۔",
+    setup_help: "پہلے کھیت لکھیں، پھر کم از کم ایک قطعہ اور فصل شامل کریں۔",
     farm_name: "کھیت کا نام",
     farm_location: "جگہ",
     field_name: "قطعہ کا نام",
@@ -124,78 +151,109 @@ const I18N = {
     nav_check: "جانچ",
     nav_history: "ریکارڈ",
     nav_settings: "ترتیب",
-    sample_note: "یہ نمونہ ڈیٹا ہے۔ یہ آپ کا کھیت نہیں۔",
+    sample_note: "نمونہ ڈیٹا",
     demo_farm: "نمونہ کھیت",
     demo_location: "نمونہ جگہ، اصلی کھیت نہیں",
     north_plot: "شمالی قطعہ",
     south_plot: "جنوبی قطعہ",
-    fact_moisture: "مٹی کی نمی",
-    fact_reason: "وجہ",
-    fact_temp: "اوسط درجہ حرارت",
-    fact_humidity: "اوسط نمی",
-    fact_rain: "بارش",
-    fact_prediction: "تصویر کا مشورہ",
-    fact_confidence: "تصویر کی جانچ کتنی پر یقین تھی",
-    fact_coverage: "تصویر میں سبزہ",
-    fact_rows: "جانچی گئی قطاریں",
-    fact_yield: "اوسط پیداوار",
-    water_yes_title: "اس قطعے کو پانی چاہیے ہو سکتا ہے",
-    water_no_title: "اس ریڈنگ سے اس قطعے کو پانی نہیں چاہیے",
     crop_wheat: "گندم",
     crop_tomato: "ٹماٹر",
-    no_alerts: "ابھی کوئی الرٹ نہیں۔",
+    no_alerts: "ابھی کسی بات کی فکر نہیں۔",
     alerts: "توجہ درکار",
     mark_handled: "نمٹا دیا",
-    q_water: "کیا میرے کھیت کو پانی چاہیے؟",
-    q_weather: "میرے کھیت کا موسم کیا ہے؟",
-    q_sick: "کیا میری فصل بیمار ہے؟",
-    q_above: "اوپر سے میرا کھیت کیسا ہے؟",
-    q_farm: "میرا کھیت کیسا چل رہا ہے؟",
+    q_water: "کیا پانی دینا ہے؟",
+    q_weather: "موسم کیسا ہے؟",
+    q_sick: "کیا یہ پتہ بیمار لگتا ہے؟",
+    q_above: "اوپر سے کھیت کیسا لگتا ہے؟",
+    q_farm: "کھیت کیسا چل رہا ہے؟",
     add_field: "قطعہ شامل کریں",
     save: "محفوظ کریں",
     remove: "ہٹائیں",
-    latest: "تازہ ریڈنگ",
     no_reading: "ابھی کوئی ریڈنگ نہیں",
-    type_reading: "ریڈنگ لکھیں",
     moisture: "مٹی کی نمی",
+    avg_moisture: "مٹی کی نمی",
     temperature: "درجہ حرارت",
-    humidity: "نمی",
+    humidity: "ہوا میں نمی",
     rainfall: "بارش",
-    import_csv: "CSV درآمد کریں",
-    download_template: "CSV نمونہ اتاریں",
+    import_csv: "شیٹ فائل استعمال کریں",
+    download_template: "خالی شیٹ اتاریں",
     take_photo: "تصویر لیں",
     choose_photo: "تصویر چنیں",
-    use_sample: "نمونہ ڈیٹا استعمال کریں",
+    sample_photo: "نمونہ تصویر استعمال کریں",
+    last_reading: "آخری محفوظ ریڈنگ استعمال کریں",
+    type_reading: "نئی ریڈنگ لکھیں",
     get_answer: "جواب دیکھیں",
-    choose_field: "قطعہ چنیں",
+    choose_field: "کون سا قطعہ؟",
     history_empty: "ابھی کوئی جانچ نہیں۔",
-    report: "رپورٹ کھولیں",
+    report: "رپورٹ چھاپیں یا محفوظ کریں",
     language: "زبان",
     units: "اکائیاں",
-    metric: "میٹرک",
-    imperial: "امپیریل",
+    metric: "سینٹی گریڈ اور ملی میٹر",
+    imperial: "فارن ہائیٹ اور انچ",
     sign_out: "باہر نکلیں",
-    device_help: "سینسر /api/sensor/readings پر اپنے ٹوکن کے ساتھ ریڈنگ بھیج سکتا ہے۔",
+    device_help: "سینسر یہاں بنائے گئے ٹوکن سے ریڈنگ بھیج سکتا ہے۔",
     create_device: "سینسر ٹوکن بنائیں",
-    disease_crops: "پتے والا ماڈل صرف مرچ، آلو اور ٹماٹر کے لیے ہے۔",
-    ran_local: "یہ جانچ اسی آلے پر ہوئی۔",
-    ran_online: "یہ جانچ آن لائن ہوئی۔",
-    good: "ٹھیک",
-    watch: "دھیان دیں",
-    act: "ابھی کام کریں",
-    water_yes: "تازہ نمی اس جانچ کی پانی والی حد سے کم ہے۔",
-    water_no: "تازہ نمی اس جانچ کی پانی والی حد پر یا اس سے اوپر ہے۔",
-    weather_alert: "موسم کی ریڈنگ اس جانچ کی گرمی یا نمی کی حد سے گزر گئی۔",
-    weather_ok: "موسم کی ریڈنگ اس جانچ کی حد کے اندر رہی۔",
+    disease_crops: "پتے کی جانچ صرف مرچ، آلو اور ٹماٹر کے لیے ہے۔ یہ مشورہ ہے، تشخیص نہیں۔",
+    above_help: "اوپر سے کھیت کی تصویر استعمال کریں۔ یہ تصویر کا خلاصہ ہے، کھیت کا دورہ نہیں۔",
+    pick_sample: "پہلے ایک نمونہ تصویر چنیں۔",
+    need_reading: "پہلے ریڈنگ لکھیں۔",
+    ran_local: "جانچ اسی آلے پر ہوئی۔",
+    ran_online: "جانچ آن لائن ہوئی۔",
+    good: "ٹھیک لگتا ہے",
+    watch: "اس پر نظر رکھیں",
+    act: "توجہ درکار",
+    water_yes: "مٹی خشک لگتی ہے۔ اس قطعے کو پانی چاہیے ہو سکتا ہے۔",
+    water_no: "اس ریڈنگ سے مٹی خشک نہیں لگتی۔",
+    weather_alert: "موسم اس قطعے کی مقرر حد سے زیادہ گرم یا مرطوب ہے۔",
+    weather_ok: "موسم اس قطعے کی مقرر حد کے اندر ہے۔",
     photo_summary: "یہ تصویر کا خلاصہ ہے، تشخیص نہیں۔",
     disease_healthy_suggestion: "تصویر کی جانچ کہتی ہے پتہ صحت مند ہو سکتا ہے۔ یہ تشخیص نہیں۔",
     disease_problem_suggestion: "تصویر کی جانچ پتے میں ممکنہ مسئلہ بتاتی ہے۔ یہ تشخیص نہیں۔",
-    farm_summary: "یہ ان ریڈنگز یا جدول کا خلاصہ ہے جن کی جانچ ہوئی۔",
-    field_from_above: "یہ کھیت کی تصویر میں سبزے کا خلاصہ ہے، معائنہ نہیں۔",
-    no_result: "کوئی نتیجہ نہیں آیا۔",
-    expert: "براہ کرم زرعی ماہر سے پوچھیں۔",
+    farm_summary: "یہ ان ریڈنگز کا خلاصہ ہے جن کی جانچ ہوئی۔",
+    field_from_above: "یہ تصویر کا خلاصہ ہے، کھیت کا دورہ نہیں۔",
+    no_result: "کوئی جواب نہیں آیا۔",
+    expert: "پتے کے نتیجے پر عمل سے پہلے زرعی ماہر سے پوچھیں۔",
     empty_fields: "شروع کرنے کے لیے ایک قطعہ شامل کریں۔",
     error_generic: "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+    farm_status: "کھیت کی حالت",
+    status_ok: "سب ٹھیک",
+    status_attention: "توجہ درکار",
+    last_updated: "آخری ریڈنگ",
+    fields_count: "قطعات",
+    alerts_count: "الرٹ",
+    trend_title: "وقت کے ساتھ مٹی کی نمی",
+    thresholds: "الرٹ کی حدیں",
+    moisture_min: "نمی اس سے کم ہو تو پانی",
+    temp_max: "اس سے زیادہ گرم ہو تو نظر رکھیں",
+    humidity_max: "ہوا کی نمی اس سے زیادہ ہو تو نظر رکھیں",
+    change_password: "پاس ورڈ بدلیں",
+    current_password: "موجودہ پاس ورڈ",
+    new_password: "نیا پاس ورڈ",
+    moisture_low: "مٹی اس قطعے کی مقرر حد سے زیادہ خشک ہے۔",
+    temp_high: "درجہ حرارت اس قطعے کی مقرر حد سے زیادہ ہے۔",
+    humidity_high: "ہوا کی نمی اس قطعے کی مقرر حد سے زیادہ ہے۔",
+    choose_method: "جانچ کیسے کرنی ہے؟",
+    saved: "محفوظ ہو گیا۔",
+    imported: "ریڈنگز شامل ہو گئیں۔",
+  },
+};
+
+const ERRORS = {
+  en: {},
+  ur: {
+    "Username or password is not correct.": "صارف نام یا پاس ورڈ درست نہیں۔",
+    "That username is already taken.": "یہ صارف نام پہلے سے موجود ہے۔",
+    "Choose a username with at least 3 characters.": "کم از کم ۳ حروف کا صارف نام لکھیں۔",
+    "Choose a password with at least 8 characters.": "کم از کم ۸ حروف کا پاس ورڈ لکھیں۔",
+    "Soil moisture should be between 0 and 100%.": "مٹی کی نمی ۰ سے ۱۰۰٪ کے درمیان ہونی چاہیے۔",
+    "Humidity should be between 0 and 100%.": "ہوا کی نمی ۰ سے ۱۰۰٪ کے درمیان ہونی چاہیے۔",
+    "Temperature should be between -20 and 60 °C.": "درجہ حرارت ۲۰- سے ۶۰ سینٹی گریڈ کے درمیان ہونا چاہیے۔",
+    "Rainfall should be between 0 and 500 mm.": "بارش ۰ سے ۵۰۰ ملی میٹر کے درمیان ہونی چاہیے۔",
+    "Add a soil moisture reading for this field first.": "پہلے اس قطعے کی مٹی کی نمی لکھیں۔",
+    "Add a reading for this field first.": "پہلے اس قطعے کی ریڈنگ لکھیں۔",
+    "Take or choose a photo first, or use sample photos for a demonstration.": "پہلے تصویر لیں یا چنیں، یا نمونہ تصویر استعمال کریں۔",
+    "The demo farm is only available on this computer.": "نمونہ کھیت صرف اسی کمپیوٹر پر کھل سکتا ہے۔",
+    "Sign in required": "پہلے داخل ہوں۔",
   },
 };
 
@@ -205,19 +263,32 @@ const state = {
   home: null,
   view: "home",
   fieldId: null,
-  question: "water",
+  question: null,
+  method: null,
   photoUploadId: null,
+  sampleId: null,
   lastAnswer: null,
+  demoAvailable: false,
 };
 
+const $ = (id) => document.getElementById(id);
+const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+const icon = (name) => ICONS[name] || "";
+
+function translateError(message) {
+  return (ERRORS[state.lang] && ERRORS[state.lang][message]) || message || t("error_generic");
+}
+
 function displayName(name) {
-  if (name === "Demo farm") return t("demo_farm");
-  if (name === "Sample location, not a real farm") return t("demo_location");
-  if (name === "North plot") return t("north_plot");
-  if (name === "South plot") return t("south_plot");
-  if (name === "wheat") return t("crop_wheat");
-  if (name === "tomato") return t("crop_tomato");
-  return name;
+  const map = {
+    "Demo farm": "demo_farm",
+    "Sample location, not a real farm": "demo_location",
+    "North plot": "north_plot",
+    "South plot": "south_plot",
+    wheat: "crop_wheat",
+    tomato: "crop_tomato",
+  };
+  return map[name] ? t(map[name]) : name;
 }
 
 function friendlyTime(value) {
@@ -227,41 +298,80 @@ function friendlyTime(value) {
   return date.toLocaleString(state.lang === "ur" ? "ur-PK" : "en-GB");
 }
 
-function questionLabel(question) {
-  return t({
-    water: "q_water",
-    weather: "q_weather",
-    sick: "q_sick",
-    photo: "q_sick",
-    above: "q_above",
-    farm: "q_farm",
-  }[question] || "q_farm");
+function friendlyPrediction(value) {
+  const text = String(value || "").replaceAll("_", " ").replaceAll("  ", " ").trim();
+  if (state.lang !== "ur") return text;
+  return text
+    .replace(/Tomato/gi, "ٹماٹر")
+    .replace(/Potato/gi, "آلو")
+    .replace(/Pepper bell/gi, "شملہ مرچ")
+    .replace(/healthy/gi, "صحت مند")
+    .replace(/Late blight/gi, "پچھیتا جھلساؤ")
+    .replace(/Bacterial spot/gi, "بیکٹیریل دھبے");
 }
 
-const $ = (id) => document.getElementById(id);
-const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+function questionLabel(question) {
+  return t({ water: "q_water", weather: "q_weather", sick: "q_sick", photo: "q_sick", above: "q_above", farm: "q_farm" }[question] || "q_farm");
+}
+
+function units() {
+  return (state.user && state.user.units) || "metric";
+}
+
+function formatMoisture(reading) {
+  if (!reading || reading.moisture_percent == null && reading.moisture == null) return "";
+  const pct = reading.moisture_percent != null ? reading.moisture_percent : (reading.moisture <= 1 ? reading.moisture * 100 : reading.moisture);
+  return `${Number(pct).toFixed(0)}%`;
+}
+
+function formatTemp(value) {
+  if (value == null) return "";
+  if (units() === "imperial") return `${((Number(value) * 9) / 5 + 32).toFixed(1)} °F`;
+  return `${Number(value).toFixed(1)} °C`;
+}
+
+function formatRain(value) {
+  if (value == null) return "";
+  if (units() === "imperial") return `${(Number(value) / 25.4).toFixed(2)} in`;
+  return `${Number(value).toFixed(1)} mm`;
+}
+
+function latestText(reading) {
+  if (!reading) return t("no_reading");
+  const bits = [];
+  if (reading.moisture != null) bits.push(`${t("moisture")} ${formatMoisture(reading)}`);
+  if (reading.temperature != null) bits.push(`${t("temperature")} ${formatTemp(reading.temperature)}`);
+  if (reading.humidity != null) bits.push(`${t("humidity")} ${Number(reading.humidity).toFixed(0)}%`);
+  if (reading.rainfall != null) bits.push(`${t("rainfall")} ${formatRain(reading.rainfall)}`);
+  const text = bits.join(" · ") || t("no_reading");
+  if (state.lang !== "ur") return text;
+  return text.replaceAll("%", "٪").replaceAll(" mm", " ملی میٹر").replaceAll("°C", "سینٹی گریڈ");
+}
+
+function fieldStatus(field) {
+  const alerts = ((state.home && state.home.alerts) || []).filter((item) => !item.handled && item.field_id === field.id);
+  if (alerts.some((item) => item.level === "act")) return "act";
+  if (alerts.length) return "watch";
+  return "good";
+}
 
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.body.classList.toggle("urdu", state.lang === "ur");
   $("lang-en").classList.toggle("active", state.lang === "en");
   $("lang-ur").classList.toggle("active", state.lang === "ur");
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    node.textContent = t(node.dataset.i18n);
-  });
+  document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+  document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = icon(node.dataset.icon); });
   try { localStorage.setItem("farm_lang", state.lang); } catch (err) { /* ignore */ }
 }
 
 function showBanner(message, isError) {
-  const banner = $("banner");
-  banner.textContent = message || "";
-  banner.classList.toggle("hidden", !message);
-  banner.classList.toggle("alert-act", Boolean(isError));
+  $("banner").textContent = message || "";
+  $("banner").classList.toggle("hidden", !message);
+  $("banner").classList.toggle("alert-act", Boolean(isError));
 }
 
-function setLoading(on) {
-  $("loading").classList.toggle("hidden", !on);
-}
+function setLoading(on) { $("loading").classList.toggle("hidden", !on); }
 
 async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
@@ -270,52 +380,59 @@ async function api(path, options = {}) {
   const text = await response.text();
   let body = {};
   try { body = text ? JSON.parse(text) : {}; } catch (err) { body = { detail: text }; }
-  if (!response.ok) throw new Error(body.detail || t("error_generic"));
+  if (!response.ok) throw new Error(translateError(body.detail || t("error_generic")));
   return body;
 }
 
 function showOnly(id) {
   ["auth-screen", "setup-screen", "main-screen"].forEach((name) => $(name).classList.toggle("hidden", name !== id));
   $("tabbar").classList.toggle("hidden", id !== "main-screen");
+  $("sidebar").classList.toggle("hidden", id !== "main-screen");
 }
 
 function fieldOptions(selected) {
-  const fields = (state.home && state.home.fields) || [];
-  return fields.map((field) => `<option value="${field.id}" ${String(field.id) === String(selected) ? "selected" : ""}>${displayName(field.name)}</option>`).join("");
-}
-
-function latestText(reading) {
-  if (!reading) return t("no_reading");
-  const bits = [];
-  if (reading.moisture != null) bits.push(`${t("moisture")}: ${reading.moisture}`);
-  if (reading.temperature != null) bits.push(`${t("temperature")}: ${reading.temperature}`);
-  if (reading.humidity != null) bits.push(`${t("humidity")}: ${reading.humidity}`);
-  if (reading.rainfall != null) bits.push(`${t("rainfall")}: ${reading.rainfall}`);
-  return bits.join(" · ") || t("no_reading");
+  return ((state.home && state.home.fields) || []).map((field) => `<option value="${field.id}" ${String(field.id) === String(selected) ? "selected" : ""}>${displayName(field.name)}</option>`).join("");
 }
 
 function renderHome() {
   const home = state.home;
   const alerts = (home.alerts || []).filter((item) => !item.handled);
+  const questions = [["water", "q_water"], ["weather", "q_weather"], ["sick", "q_sick"], ["above", "q_above"], ["farm", "q_farm"]];
   $("view-home").innerHTML = `
     ${home.sample_data ? `<p class="sample-tag">${t("sample_note")}</p>` : ""}
     <div class="farm-card">
       <h2>${home.farm ? displayName(home.farm.name) : t("app_title")}</h2>
       <p class="farm-help">${home.farm ? displayName(home.farm.location || "") : ""}</p>
+      <div class="summary-grid">
+        <div><span class="farm-help">${t("fields_count")}</span><strong>${(home.fields || []).length}</strong></div>
+        <div><span class="farm-help">${t("alerts_count")}</span><strong>${alerts.length}</strong></div>
+        <div><span class="farm-help">${t("farm_status")}</span><strong>${alerts.length ? t("status_attention") : t("status_ok")}</strong></div>
+      </div>
+    </div>
+    <div class="question-grid">
+      ${questions.map(([id, key]) => `<button type="button" class="question-btn" data-question="${id}">${icon(id)}<span>${t(key)}</span></button>`).join("")}
     </div>
     <div class="farm-card">
       <h2>${t("alerts")}</h2>
       ${alerts.length ? alerts.map((alert) => `
         <div class="list-card alert-${alert.level}">
-          <p>${displayName((alert.message || "").split(":")[0])}: ${t(alert.code) !== alert.code ? t(alert.code) : (alert.message || "")}</p>
+          <p>${displayName((alert.message || "").split(":")[0])}: ${t(alert.code) !== alert.code ? t(alert.code) : t("status_attention")}</p>
           <button type="button" data-handle="${alert.id}">${t("mark_handled")}</button>
         </div>`).join("") : `<p class="farm-help">${t("no_alerts")}</p>`}
     </div>
     <div class="field-grid">
-      ${(home.fields || []).map((field) => `
-        <button type="button" class="field-card" data-open-field="${field.id}">
-          <span>${displayName(field.name)}<br><small>${displayName(field.crop || "")}</small><br><small>${latestText(field.latest)}</small></span>
-        </button>`).join("")}
+      ${(home.fields || []).map((field) => {
+        const status = fieldStatus(field);
+        return `<button type="button" class="field-card" data-open-field="${field.id}">
+          ${icon("fields")}
+          <span>
+            <strong>${displayName(field.name)}</strong> · ${displayName(field.crop || "")}<br>
+            <span class="status-pill status-${status}">${status === "good" ? t("status_ok") : t("status_attention")}</span><br>
+            <small>${latestText(field.latest)}</small><br>
+            <small>${field.latest ? `${t("last_updated")}: ${friendlyTime(field.latest.ts)}` : t("no_reading")}</small>
+          </span>
+        </button>`;
+      }).join("")}
     </div>`;
 }
 
@@ -328,56 +445,77 @@ function renderFields() {
       <label>${t("crop")}<input id="new-field-crop" /></label>
       <button type="button" id="add-field-btn" class="big-btn">${t("add_field")}</button>
     </div>
-    ${fields.length ? fields.map((field) => `
+    ${fields.map((field) => `
       <div class="farm-card stack">
         <label>${t("field_name")}<input data-edit-name="${field.id}" value="${field.name}" /></label>
         <label>${t("crop")}<input data-edit-crop="${field.id}" value="${field.crop || ""}" /></label>
+        <h3>${t("thresholds")}</h3>
+        <label>${t("moisture_min")} (%)<input data-th-moisture="${field.id}" type="number" min="0" max="100" value="${Math.round((field.thresholds && field.thresholds.moisture_min || 0.18) * 100)}" /></label>
+        <label>${t("temp_max")} (°C)<input data-th-temp="${field.id}" type="number" value="${field.thresholds && field.thresholds.temp_max || 35}" /></label>
+        <label>${t("humidity_max")} (%)<input data-th-humidity="${field.id}" type="number" min="0" max="100" value="${field.thresholds && field.thresholds.humidity_max || 90}" /></label>
         <div class="row">
           <button type="button" data-save-field="${field.id}">${t("save")}</button>
           <button type="button" class="secondary" data-delete-field="${field.id}">${t("remove")}</button>
         </div>
-      </div>`).join("") : `<p class="farm-help">${t("empty_fields")}</p>`}`;
+      </div>`).join("") || `<p class="farm-help">${t("empty_fields")}</p>`}`;
+}
+
+function neededInputs() {
+  if (state.question === "water") return ["moisture"];
+  if (state.question === "weather") return ["temperature", "humidity", "rainfall"];
+  if (state.question === "farm") return ["moisture", "temperature", "humidity", "rainfall"];
+  return [];
 }
 
 function renderCheck() {
-  const questions = [
-    ["water", "q_water"],
-    ["weather", "q_weather"],
-    ["sick", "q_sick"],
-    ["photo", "q_sick"],
-    ["above", "q_above"],
-    ["farm", "q_farm"],
-  ];
-  const photo = ["sick", "photo", "above"].includes(state.question);
+  if (!state.question) {
+    $("view-check").innerHTML = `<div class="question-grid">${[["water","q_water"],["weather","q_weather"],["sick","q_sick"],["above","q_above"],["farm","q_farm"]].map(([id, key]) => `<button type="button" class="question-btn" data-question="${id}">${icon(id)}<span>${t(key)}</span></button>`).join("")}</div>`;
+    return;
+  }
+  const photo = ["sick", "above"].includes(state.question);
+  const methods = photo
+    ? [["photo", "take_photo"], ["sample", "sample_photo"]]
+    : [["last", "last_reading"], ["type", "type_reading"], ["csv", "import_csv"]];
+  if (!state.method) state.method = methods[0][0];
   $("view-check").innerHTML = `
-    <div class="question-grid">
-      ${questions.filter((item, index) => item[0] !== "photo").map(([id, key]) => `
-        <button type="button" class="question-btn ${state.question === id || (id === "sick" && state.question === "photo") ? "primary" : ""}" data-question="${id}">${t(key)}</button>
-      `).join("")}
-    </div>
     <div class="farm-card stack">
+      <button type="button" class="secondary" id="back-question">${questionLabel(state.question)}</button>
       <label>${t("choose_field")}<select id="check-field">${fieldOptions(state.fieldId)}</select></label>
-      ${photo ? `
-        <p class="farm-help">${t("disease_crops")}</p>
-        <label class="big-btn">${t("take_photo")}<input id="camera-input" type="file" accept="image/*" capture="environment" hidden /></label>
-        <label class="big-btn secondary">${t("choose_photo")}<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden /></label>
+      <p class="farm-help">${t("choose_method")}</p>
+      <div class="method-grid">
+        ${methods.map(([id, key]) => `<button type="button" class="method-btn ${state.method === id ? "active" : ""}" data-method="${id}">${t(key)}</button>`).join("")}
+      </div>
+      ${photo && state.method === "photo" ? `
+        <p class="farm-help">${state.question === "sick" ? t("disease_crops") : t("above_help")}</p>
+        <label class="big-btn file-btn">${t("take_photo")}<input id="camera-input" type="file" accept="image/*" capture="environment" /></label>
+        <label class="big-btn secondary file-btn">${t("choose_photo")}<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" /></label>
         <img id="check-preview" class="preview hidden" alt="" />
-      ` : `
-        <p class="farm-help">${t("type_reading")}</p>
-        <div class="row">
-          <label>${t("moisture")}<input id="in-moisture" type="number" step="0.01" /></label>
-          <label>${t("temperature")}<input id="in-temp" type="number" step="0.1" /></label>
-          <label>${t("humidity")}<input id="in-humidity" type="number" step="0.1" /></label>
-          <label>${t("rainfall")}<input id="in-rain" type="number" step="0.1" /></label>
-        </div>
-        <button type="button" id="save-reading-btn" class="secondary">${t("save")}</button>
+      ` : ""}
+      ${photo && state.method === "sample" ? `<div id="sample-photos" class="method-grid"></div><p class="farm-help">${state.question === "sick" ? t("disease_crops") : t("above_help")}</p>` : ""}
+      ${!photo && state.method === "type" ? neededInputs().map((key) => {
+        const unit = key === "moisture" || key === "humidity" ? "%" : key === "temperature" ? (units() === "imperial" ? "°F" : "°C") : (units() === "imperial" ? "in" : "mm");
+        return `<label>${t(key === "rainfall" ? "rainfall" : key)} (${unit})<input id="in-${key}" type="number" step="0.1" /></label>`;
+      }).join("") : ""}
+      ${!photo && state.method === "csv" ? `
         <a href="/api/farm/csv-template">${t("download_template")}</a>
-        <label>${t("import_csv")}<input id="csv-input" type="file" accept=".csv,text/csv" /></label>
-      `}
-      <label class="check-option"><input id="use-sample" type="checkbox" /> ${t("use_sample")}</label>
+        <label class="big-btn secondary file-btn">${t("import_csv")}<input id="csv-input" type="file" accept=".csv,text/csv" /></label>
+      ` : ""}
       <button type="button" id="run-check-btn" class="big-btn">${t("get_answer")}</button>
       <div id="answer-box"></div>
     </div>`;
+  if (photo && state.method === "sample") loadSamplePhotos();
+  if (state.lastAnswer) showAnswer(state.lastAnswer);
+}
+
+async function loadSamplePhotos() {
+  const body = await api(`/api/farm/samples?question=${encodeURIComponent(state.question)}`);
+  const box = $("sample-photos");
+  if (!box) return;
+  box.innerHTML = (body.samples || []).map((sample) => `
+    <button type="button" class="method-btn" data-sample="${sample.id}">
+      ${sample.preview_url ? `<img class="preview" src="${sample.preview_url}" alt="" />` : ""}
+      <span>${friendlyPrediction(sample.label)}</span>
+    </button>`).join("");
 }
 
 function renderHistory() {
@@ -385,8 +523,11 @@ function renderHistory() {
   api("/api/farm/history").then((body) => {
     const checks = body.checks || [];
     $("view-history").innerHTML = `
-      <div class="farm-card">
+      <div class="farm-card stack">
         <label>${t("choose_field")}<select id="history-field">${fieldOptions(state.fieldId)}</select></label>
+        <h2>${t("trend_title")}</h2>
+        <div class="trend" id="trend-box"></div>
+        <p class="farm-help" id="trend-caption"></p>
         <button type="button" id="open-report-btn">${t("report")}</button>
       </div>
       ${checks.length ? checks.map((item) => `
@@ -394,8 +535,7 @@ function renderHistory() {
           <strong>${questionLabel(item.question)}</strong>
           <p class="farm-help">${friendlyTime(item.ts)} · ${item.ran_on === "CLOUD" ? t("ran_online") : t("ran_local")}</p>
           ${item.sample_data ? `<span class="sample-tag">${t("sample_note")}</span>` : ""}
-        </div>`).join("") : `<p class="farm-help">${t("history_empty")}</p>`}
-      <div class="farm-card"><div class="trend" id="trend-box"></div></div>`;
+        </div>`).join("") : `<p class="farm-help">${t("history_empty")}</p>`}`;
     drawTrend();
   }).catch((err) => showBanner(err.message, true));
 }
@@ -404,11 +544,16 @@ async function drawTrend() {
   const fieldId = $("history-field") ? $("history-field").value : state.fieldId;
   if (!fieldId) return;
   const detail = await api(`/api/farm/fields/${fieldId}`);
-  const values = (detail.readings || []).map((item) => item.moisture).filter((item) => item != null).reverse();
+  const readings = (detail.readings || []).filter((item) => item.moisture != null).slice().reverse();
   const box = $("trend-box");
   if (!box) return;
-  const max = Math.max(...values, 0.01);
-  box.innerHTML = values.map((value) => `<span style="height:${Math.max(8, (value / max) * 72)}px" title="${value}"></span>`).join("");
+  const values = readings.map((item) => item.moisture_percent != null ? item.moisture_percent : item.moisture * 100);
+  const max = Math.max(...values, 1);
+  box.innerHTML = values.map((value) => `<span style="height:${Math.max(8, (value / max) * 88)}px" title="${value}%"></span>`).join("");
+  if ($("trend-caption") && values.length) {
+    $("trend-caption").innerHTML = `<span>${friendlyTime(readings[0].ts)} · ${values[0].toFixed(0)}%</span><span>${friendlyTime(readings[readings.length - 1].ts)} · ${values[values.length - 1].toFixed(0)}%</span>`;
+    $("trend-caption").classList.add("trend-labels");
+  }
 }
 
 function renderSettings() {
@@ -416,13 +561,13 @@ function renderSettings() {
   $("view-settings").innerHTML = `
     <div class="farm-card stack">
       <label>${t("your_name")}<input id="profile-name" value="${user.display_name || ""}" /></label>
-      <label>${t("language")}
-        <select id="profile-lang"><option value="en">English</option><option value="ur">اردو</option></select>
-      </label>
-      <label>${t("units")}
-        <select id="profile-units"><option value="metric">${t("metric")}</option><option value="imperial">${t("imperial")}</option></select>
-      </label>
+      <label>${t("language")}<select id="profile-lang"><option value="en">English</option><option value="ur">اردو</option></select></label>
+      <label>${t("units")}<select id="profile-units"><option value="metric">${t("metric")}</option><option value="imperial">${t("imperial")}</option></select></label>
       <button type="button" id="save-profile-btn" class="big-btn">${t("save")}</button>
+      <h2>${t("change_password")}</h2>
+      <label>${t("current_password")}<input id="current-password" type="password" /></label>
+      <label>${t("new_password")}<input id="new-password" type="password" /></label>
+      <button type="button" id="change-password-btn">${t("change_password")}</button>
       <p class="farm-help">${t("device_help")}</p>
       <label>${t("choose_field")}<select id="device-field">${fieldOptions(state.fieldId)}</select></label>
       <button type="button" id="create-device-btn">${t("create_device")}</button>
@@ -435,12 +580,8 @@ function renderSettings() {
 
 function showView(name) {
   state.view = name;
-  ["home", "fields", "check", "history", "settings"].forEach((view) => {
-    $(`view-${view}`).classList.toggle("hidden", view !== name);
-  });
-  document.querySelectorAll("#tabbar button").forEach((button) => {
-    button.classList.toggle("active", button.dataset.view === name);
-  });
+  ["home", "fields", "check", "history", "settings"].forEach((view) => $(`view-${view}`).classList.toggle("hidden", view !== name));
+  document.querySelectorAll("#tabbar button, .side-nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === name));
   if (name === "home") renderHome();
   if (name === "fields") renderFields();
   if (name === "check") renderCheck();
@@ -463,10 +604,7 @@ async function enterApp(payload) {
     if (payload.user && payload.user.language) state.lang = payload.user.language;
   }
   applyLanguage();
-  if (payload.needs_setup) {
-    showOnly("setup-screen");
-    return;
-  }
+  if (payload.needs_setup) { showOnly("setup-screen"); return; }
   await refreshHome();
   showOnly("main-screen");
   showView("home");
@@ -475,55 +613,54 @@ async function enterApp(payload) {
 function showAnswer(result) {
   state.lastAnswer = result;
   const advice = result.advice || {};
-  const level = advice.level || "watch";
   const facts = advice.facts || {};
-  const factMap = {
-    mean_moisture_m3m3: "fact_moisture",
-    alert_reason: "fact_reason",
-    mean_c: "fact_temp",
-    mean_humidity_pct: "fact_humidity",
-    rain_mm_sum: "fact_rain",
-    prediction: "fact_prediction",
-    confidence: "fact_confidence",
-    vegetation_coverage_pct: "fact_coverage",
-    rows: "fact_rows",
-    mean_yield_kg: "fact_yield",
-  };
-  const factItems = Object.entries(facts)
-    .filter(([key, value]) => key !== "alert_reason" && value !== null && value !== undefined && value !== "")
-    .map(([key, value]) => `<li>${t(factMap[key] || key)}: ${value}</li>`)
-    .join("");
-  const title = advice.code === "water_yes" ? t("water_yes_title")
-    : advice.code === "water_no" ? t("water_no_title")
-    : t(level);
+  const items = [];
+  if (facts.mean_moisture_m3m3 != null) {
+    const moistureText = formatMoisture({ moisture: Number(facts.mean_moisture_m3m3) });
+    items.push(`${t("avg_moisture")}: ${state.lang === "ur" ? moistureText.replace("%", "٪") : moistureText}`);
+  }
+  if (facts.mean_c != null) items.push(`${t("temperature")}: ${formatTemp(facts.mean_c)}`);
+  if (facts.mean_humidity_pct != null) items.push(`${t("humidity")}: ${Number(facts.mean_humidity_pct).toFixed(0)}%`);
+  if (facts.rain_mm_sum != null) items.push(`${t("rainfall")}: ${formatRain(facts.rain_mm_sum)}`);
+  if (facts.prediction) items.push(friendlyPrediction(facts.prediction));
+  if (facts.vegetation_coverage_pct != null) items.push(`${facts.vegetation_coverage_pct}%`);
   const disease = (advice.code || "").startsWith("disease") || advice.code === "photo_summary";
   $("answer-box").innerHTML = `
-    <div class="answer-card ${level}">
-      <p class="level">${title}</p>
+    <div class="answer-card ${advice.level || "watch"}">
+      <p class="level">${t(advice.level || "watch")}</p>
       <p>${t(advice.code || "no_result")}</p>
       ${disease ? `<p>${t("expert")}</p>` : ""}
-      <ul>${factItems}</ul>
+      <ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>
       ${result.sample_data ? `<p class="sample-tag">${t("sample_note")}</p>` : ""}
       <p class="farm-help">${result.ran_on === "CLOUD" ? t("ran_online") : t("ran_local")}</p>
     </div>`;
 }
 
+function typedValue(key) {
+  const input = $(`in-${key}`);
+  if (!input || input.value === "") return null;
+  let value = Number(input.value);
+  if (key === "temperature" && units() === "imperial") value = ((value - 32) * 5) / 9;
+  if (key === "rainfall" && units() === "imperial") value = value * 25.4;
+  return value;
+}
+
 async function uploadPhoto(file) {
-  const fieldId = $("check-field").value;
   const form = new FormData();
-  form.append("field_id", fieldId);
-  form.append("question", state.question === "photo" ? "photo" : state.question);
+  form.append("field_id", $("check-field").value);
+  form.append("question", state.question);
   form.append("file", file);
   const uploaded = await api("/api/farm/photos", { method: "POST", body: form });
   state.photoUploadId = uploaded.upload_id;
+  state.sampleId = null;
   const preview = $("check-preview");
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
 }
 
 function bind() {
-  $("lang-en").addEventListener("click", () => { state.lang = "en"; applyLanguage(); if (state.user) { showView(state.view); if (state.lastAnswer && $("answer-box")) showAnswer(state.lastAnswer); } });
-  $("lang-ur").addEventListener("click", () => { state.lang = "ur"; applyLanguage(); if (state.user) { showView(state.view); if (state.lastAnswer && $("answer-box")) showAnswer(state.lastAnswer); } });
+  $("lang-en").addEventListener("click", () => { state.lang = "en"; applyLanguage(); if (state.user) showView(state.view); });
+  $("lang-ur").addEventListener("click", () => { state.lang = "ur"; applyLanguage(); if (state.user) showView(state.view); });
   $("show-login-btn").addEventListener("click", () => { $("login-form").classList.remove("hidden"); $("signup-form").classList.add("hidden"); });
   $("show-signup-btn").addEventListener("click", () => { $("signup-form").classList.remove("hidden"); $("login-form").classList.add("hidden"); });
   $("demo-btn").addEventListener("click", async () => {
@@ -534,17 +671,14 @@ function bind() {
   });
   $("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    try {
-      await enterApp(await api("/api/auth/login", { method: "POST", body: JSON.stringify({ username: $("login-username").value, password: $("login-password").value }) }));
-    } catch (err) { $("auth-message").textContent = err.message; }
+    try { await enterApp(await api("/api/auth/login", { method: "POST", body: JSON.stringify({ username: $("login-username").value, password: $("login-password").value }) })); }
+    catch (err) { $("auth-message").textContent = err.message; }
   });
   $("signup-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     try {
       await enterApp(await api("/api/auth/signup", { method: "POST", body: JSON.stringify({
-        username: $("signup-username").value,
-        password: $("signup-password").value,
-        display_name: $("signup-name").value,
+        username: $("signup-username").value, password: $("signup-password").value, display_name: $("signup-name").value,
       }) }));
     } catch (err) { $("auth-message").textContent = err.message; }
   });
@@ -556,85 +690,89 @@ function bind() {
       await enterApp({ user: state.user, needs_setup: false });
     } catch (err) { $("setup-message").textContent = err.message; }
   });
-  $("tabbar").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-view]");
-    if (button) showView(button.dataset.view);
-  });
   document.body.addEventListener("click", async (event) => {
-    const handle = event.target.closest("[data-handle]");
-    const openField = event.target.closest("[data-open-field]");
+    const viewBtn = event.target.closest("[data-view]");
     const question = event.target.closest("[data-question]");
-    const saveField = event.target.closest("[data-save-field]");
-    const deleteField = event.target.closest("[data-delete-field]");
+    const method = event.target.closest("[data-method]");
+    const sample = event.target.closest("[data-sample]");
     try {
-      if (handle) {
-        await api(`/api/farm/alerts/${handle.dataset.handle}/handled`, { method: "POST", body: "{}" });
-        await refreshHome();
-        renderHome();
+      if (viewBtn) {
+        if (viewBtn.dataset.view === "check") { state.question = null; state.method = null; state.lastAnswer = null; }
+        showView(viewBtn.dataset.view);
       }
-      if (openField) {
-        state.fieldId = openField.dataset.openField;
-        showView("check");
-      }
-      if (question) {
-        state.question = question.dataset.question;
+      if (question) { state.question = question.dataset.question; state.method = null; state.photoUploadId = null; state.sampleId = null; state.lastAnswer = null; showView("check"); }
+      if (method) { state.method = method.dataset.method; state.lastAnswer = null; renderCheck(); }
+      if (sample) {
+        state.sampleId = sample.dataset.sample;
         state.photoUploadId = null;
-        renderCheck();
+        document.querySelectorAll("[data-sample]").forEach((button) => button.classList.toggle("active", button.dataset.sample === state.sampleId));
       }
+      if (event.target.id === "back-question") { state.question = null; state.method = null; renderCheck(); }
+      if (event.target.closest("[data-handle]")) {
+        await api(`/api/farm/alerts/${event.target.closest("[data-handle]").dataset.handle}/handled`, { method: "POST", body: "{}" });
+        await refreshHome(); renderHome();
+      }
+      if (event.target.closest("[data-open-field]")) { state.fieldId = event.target.closest("[data-open-field]").dataset.openField; state.question = "water"; showView("check"); }
       if (event.target.id === "add-field-btn") {
         await api("/api/farm/fields", { method: "POST", body: JSON.stringify({ name: $("new-field-name").value, crop: $("new-field-crop").value }) });
-        await refreshHome();
-        renderFields();
+        await refreshHome(); renderFields();
       }
+      const saveField = event.target.closest("[data-save-field]");
       if (saveField) {
         const id = saveField.dataset.saveField;
         await api(`/api/farm/fields/${id}`, { method: "POST", body: JSON.stringify({
           name: document.querySelector(`[data-edit-name="${id}"]`).value,
           crop: document.querySelector(`[data-edit-crop="${id}"]`).value,
         }) });
-        await refreshHome();
-        renderFields();
-      }
-      if (deleteField) {
-        await api(`/api/farm/fields/${deleteField.dataset.deleteField}/delete`, { method: "POST", body: "{}" });
-        await refreshHome();
-        renderFields();
-      }
-      if (event.target.id === "save-reading-btn") {
-        await api("/api/farm/readings", { method: "POST", body: JSON.stringify({
-          field_id: Number($("check-field").value),
-          moisture: $("in-moisture").value ? Number($("in-moisture").value) : null,
-          temperature: $("in-temp").value ? Number($("in-temp").value) : null,
-          humidity: $("in-humidity").value ? Number($("in-humidity").value) : null,
-          rainfall: $("in-rain").value ? Number($("in-rain").value) : null,
+        await api(`/api/farm/fields/${id}/thresholds`, { method: "POST", body: JSON.stringify({
+          moisture_min: Number(document.querySelector(`[data-th-moisture="${id}"]`).value) / 100,
+          temp_max: Number(document.querySelector(`[data-th-temp="${id}"]`).value),
+          humidity_max: Number(document.querySelector(`[data-th-humidity="${id}"]`).value),
         }) });
-        showBanner(t("save"));
+        await refreshHome(); renderFields(); showBanner(t("saved"));
+      }
+      if (event.target.closest("[data-delete-field]")) {
+        await api(`/api/farm/fields/${event.target.closest("[data-delete-field]").dataset.deleteField}/delete`, { method: "POST", body: "{}" });
+        await refreshHome(); renderFields();
       }
       if (event.target.id === "run-check-btn") {
         setLoading(true);
+        if (state.method === "type") {
+          const payload = {
+            field_id: Number($("check-field").value),
+            moisture: typedValue("moisture"),
+            temperature: typedValue("temperature"),
+            humidity: typedValue("humidity"),
+            rainfall: typedValue("rainfall"),
+          };
+          if ([payload.moisture, payload.temperature, payload.humidity, payload.rainfall].every((value) => value == null)) {
+            throw new Error(t("need_reading"));
+          }
+          await api("/api/farm/readings", { method: "POST", body: JSON.stringify(payload) });
+        }
+        if (state.method === "sample" && !state.sampleId) throw new Error(t("pick_sample"));
         const result = await api("/api/farm/checks", { method: "POST", body: JSON.stringify({
           field_id: Number($("check-field").value),
-          question: state.question === "photo" ? "photo" : state.question,
+          question: state.question,
           upload_id: state.photoUploadId,
-          use_sample: $("use-sample").checked,
+          sample_id: state.sampleId,
+          use_sample: state.method === "sample",
+          latest_only: state.method === "last" || state.method === "type",
         }) });
         showAnswer(result);
         await refreshHome();
         setLoading(false);
       }
-      if (event.target.id === "open-report-btn") {
-        window.open(`/api/farm/fields/${$("history-field").value}/report`, "_blank");
-      }
+      if (event.target.id === "open-report-btn") window.open(`/api/farm/fields/${$("history-field").value}/report`, "_blank");
       if (event.target.id === "save-profile-btn") {
         const saved = await api("/api/farm/profile", { method: "POST", body: JSON.stringify({
-          display_name: $("profile-name").value,
-          language: $("profile-lang").value,
-          units: $("profile-units").value,
+          display_name: $("profile-name").value, language: $("profile-lang").value, units: $("profile-units").value,
         }) });
-        state.user = saved.user;
-        state.lang = saved.user.language;
-        applyLanguage();
-        renderSettings();
+        state.user = saved.user; state.lang = saved.user.language; applyLanguage(); renderSettings();
+      }
+      if (event.target.id === "change-password-btn") {
+        await api("/api/auth/password", { method: "POST", body: JSON.stringify({ current_password: $("current-password").value, new_password: $("new-password").value }) });
+        showBanner(t("saved"));
       }
       if (event.target.id === "create-device-btn") {
         const device = await api("/api/farm/devices", { method: "POST", body: JSON.stringify({ field_id: Number($("device-field").value), name: "Sensor" }) });
@@ -642,8 +780,7 @@ function bind() {
       }
       if (event.target.id === "logout-btn") {
         await api("/api/auth/logout", { method: "POST", body: "{}" });
-        state.user = null;
-        showOnly("auth-screen");
+        state.user = null; showOnly("auth-screen");
       }
     } catch (err) {
       setLoading(false);
@@ -652,24 +789,17 @@ function bind() {
   });
   document.body.addEventListener("change", async (event) => {
     try {
-      if (event.target.id === "camera-input" || event.target.id === "photo-input") {
-        if (event.target.files[0]) await uploadPhoto(event.target.files[0]);
-      }
+      if ((event.target.id === "camera-input" || event.target.id === "photo-input") && event.target.files[0]) await uploadPhoto(event.target.files[0]);
       if (event.target.id === "csv-input" && event.target.files[0]) {
         const form = new FormData();
         form.append("field_id", $("check-field").value);
         form.append("file", event.target.files[0]);
-        const imported = await api("/api/farm/readings/import", { method: "POST", body: form });
-        showBanner(`${imported.saved} saved${imported.errors.length ? ". " + imported.errors[0] : ""}`);
+        await api("/api/farm/readings/import", { method: "POST", body: form });
+        showBanner(t("imported"));
       }
-      if (event.target.id === "history-field") {
-        state.fieldId = event.target.value;
-        drawTrend();
-      }
+      if (event.target.id === "history-field") { state.fieldId = event.target.value; drawTrend(); }
       if (event.target.id === "check-field") state.fieldId = event.target.value;
-    } catch (err) {
-      showBanner(err.message, true);
-    }
+    } catch (err) { showBanner(err.message, true); }
   });
 }
 
@@ -681,11 +811,12 @@ async function boot() {
   applyLanguage();
   bind();
   try {
-    const me = await api("/api/auth/me");
-    await enterApp(me);
-  } catch (err) {
-    showOnly("auth-screen");
-  }
+    const options = await fetch("/api/auth/options").then((response) => response.json());
+    state.demoAvailable = Boolean(options.demo_available);
+  } catch (err) { state.demoAvailable = false; }
+  $("demo-btn").classList.toggle("hidden", !state.demoAvailable);
+  try { await enterApp(await api("/api/auth/me")); }
+  catch (err) { showOnly("auth-screen"); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 

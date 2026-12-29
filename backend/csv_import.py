@@ -18,7 +18,7 @@ COLUMN_ALIASES = {
     "rainfall": {"rainfall", "rain", "rain_mm", "precipitation"},
 }
 
-TEMPLATE_CSV = "time,field,moisture,temperature,humidity,rainfall\n2026-04-01T08:00:00,North plot,0.16,29.5,61,0\n"
+TEMPLATE_CSV = "time,field,moisture,temperature,humidity,rainfall\n2026-04-01T08:00:00,North plot,16,29.5,61,0\n"
 
 
 def _normalise(name: str) -> str:
