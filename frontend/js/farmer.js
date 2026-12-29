@@ -48,6 +48,7 @@ const I18N = {
     crop_tomato: "tomato",
     no_alerts: "Nothing needs attention right now.",
     alerts: "Needs attention",
+    nav_alert: "Open alerts",
     mark_handled: "Mark as done",
     q_water: "Do I need to water?",
     q_weather: "How is the weather?",
@@ -163,6 +164,7 @@ const I18N = {
     crop_tomato: "ٹماٹر",
     no_alerts: "ابھی کسی بات کی فکر نہیں۔",
     alerts: "توجہ درکار",
+    nav_alert: "کھلے الرٹ",
     mark_handled: "نمٹا دیا",
     q_water: "کیا پانی دینا ہے؟",
     q_weather: "موسم کیسا ہے؟",
@@ -392,6 +394,31 @@ function fieldStatus(field) {
   return "good";
 }
 
+function openAlertCount() {
+  return ((state.home && state.home.alerts) || []).filter((item) => !item.handled).length;
+}
+
+function setHidden(node, hide) {
+  if (!node) return;
+  node.classList.toggle("hidden", hide);
+  node.hidden = hide;
+}
+
+function updateNavAlert() {
+  const count = openAlertCount();
+  document.querySelectorAll("[data-alert-dot]").forEach((dot) => {
+    const show = count > 0;
+    setHidden(dot, !show);
+    if (show) {
+      dot.setAttribute("aria-label", t("nav_alert"));
+      dot.removeAttribute("aria-hidden");
+    } else {
+      dot.setAttribute("aria-hidden", "true");
+      dot.removeAttribute("aria-label");
+    }
+  });
+}
+
 function applyLanguage() {
   document.documentElement.lang = state.lang;
   document.body.classList.toggle("urdu", state.lang === "ur");
@@ -399,16 +426,17 @@ function applyLanguage() {
   $("lang-ur").classList.toggle("active", state.lang === "ur");
   document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
   document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = icon(node.dataset.icon); });
+  updateNavAlert();
   try { localStorage.setItem("farm_lang", state.lang); } catch (err) { /* ignore */ }
 }
 
 function showBanner(message, isError) {
   $("banner").textContent = message || "";
-  $("banner").classList.toggle("hidden", !message);
+  setHidden($("banner"), !message);
   $("banner").classList.toggle("alert-act", Boolean(isError));
 }
 
-function setLoading(on) { $("loading").classList.toggle("hidden", !on); }
+function setLoading(on) { setHidden($("loading"), !on); }
 
 async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
@@ -422,9 +450,10 @@ async function api(path, options = {}) {
 }
 
 function showOnly(id) {
-  ["auth-screen", "setup-screen", "main-screen"].forEach((name) => $(name).classList.toggle("hidden", name !== id));
-  $("tabbar").classList.toggle("hidden", id !== "main-screen");
-  $("sidebar").classList.toggle("hidden", id !== "main-screen");
+  ["auth-screen", "setup-screen", "main-screen"].forEach((name) => setHidden($(name), name !== id));
+  setHidden($("tabbar"), id !== "main-screen");
+  setHidden($("sidebar"), id !== "main-screen");
+  if (id !== "main-screen") updateNavAlert();
 }
 
 function fieldOptions(selected) {
@@ -626,8 +655,9 @@ function renderSettings() {
 
 function showView(name) {
   state.view = name;
-  ["home", "fields", "check", "history", "settings"].forEach((view) => $(`view-${view}`).classList.toggle("hidden", view !== name));
+  ["home", "fields", "check", "history", "settings"].forEach((view) => setHidden($(`view-${view}`), view !== name));
   document.querySelectorAll("#tabbar button, .side-nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === name));
+  updateNavAlert();
   if (name === "home") renderHome();
   if (name === "fields") renderFields();
   if (name === "check") renderCheck();
@@ -638,6 +668,7 @@ function showView(name) {
 async function refreshHome() {
   state.home = await api("/api/farm/home");
   if (!state.fieldId && state.home.fields && state.home.fields[0]) state.fieldId = state.home.fields[0].id;
+  updateNavAlert();
 }
 
 async function enterApp(payload) {
@@ -701,14 +732,14 @@ async function uploadPhoto(file) {
   state.sampleId = null;
   const preview = $("check-preview");
   preview.src = URL.createObjectURL(file);
-  preview.classList.remove("hidden");
+  setHidden(preview, false);
 }
 
 function bind() {
   $("lang-en").addEventListener("click", () => { state.lang = "en"; applyLanguage(); if (state.user) showView(state.view); });
   $("lang-ur").addEventListener("click", () => { state.lang = "ur"; applyLanguage(); if (state.user) showView(state.view); });
-  $("show-login-btn").addEventListener("click", () => { $("login-form").classList.remove("hidden"); $("signup-form").classList.add("hidden"); });
-  $("show-signup-btn").addEventListener("click", () => { $("signup-form").classList.remove("hidden"); $("login-form").classList.add("hidden"); });
+  $("show-login-btn").addEventListener("click", () => { setHidden($("login-form"), false); setHidden($("signup-form"), true); });
+  $("show-signup-btn").addEventListener("click", () => { setHidden($("signup-form"), false); setHidden($("login-form"), true); });
   $("demo-btn").addEventListener("click", async () => {
     setLoading(true);
     try { await enterApp(await api("/api/auth/demo", { method: "POST", body: "{}" })); }
@@ -835,7 +866,7 @@ function bind() {
       }
       if (event.target.id === "logout-btn") {
         await api("/api/auth/logout", { method: "POST", body: "{}" });
-        state.user = null; showOnly("auth-screen");
+        state.user = null; state.home = null; updateNavAlert(); showOnly("auth-screen");
       }
     } catch (err) {
       setLoading(false);
@@ -869,7 +900,8 @@ async function boot() {
     const options = await fetch("/api/auth/options").then((response) => response.json());
     state.demoAvailable = Boolean(options.demo_available);
   } catch (err) { state.demoAvailable = false; }
-  $("demo-btn").classList.toggle("hidden", !state.demoAvailable);
+  setHidden($("demo-btn"), !state.demoAvailable);
+  updateNavAlert();
   try { await enterApp(await api("/api/auth/me")); }
   catch (err) { showOnly("auth-screen"); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
