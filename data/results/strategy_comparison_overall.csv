@@ -1,0 +1,5 @@
+strategy,runs,avg_completion_ms,avg_processing_ms,avg_transfer_bytes,deadline_rate,avg_edge_cpu,avg_cloud_cpu,avg_edge_ram,avg_cloud_ram,decision_accuracy
+ml_based,75,437.091,396.076,136149.04,1.0,62.025,17.843,38.47,7.863,0.8
+rule_based,75,620.47,230.451,206907.64,1.0,65.172,18.249,38.445,7.848,0.707
+cloud_only,75,875.139,146.375,253694.613,0.96,64.255,18.074,38.439,7.844,0.44
+edge_only,75,770.59,770.59,0.0,1.0,65.073,18.877,38.441,7.882,0.68

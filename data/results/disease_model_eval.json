@@ -1,0 +1,1719 @@
+{
+  "model": "imaflower/plantvillage-mobilenetv3",
+  "plantvillage_overlap_warning": "PlantVillage listing slice, files 13-20 of each of the 15 class listings. The reused model was trained on PlantVillage, so this score can overlap the training distribution. It is not a field-photo result and it is not the accuracy printed on the model card.",
+  "plantvillage": {
+    "model": "imaflower/plantvillage-mobilenetv3",
+    "sample": "data/samples/plantvillage_eval",
+    "images": 120,
+    "correct": 120,
+    "accuracy": 1.0,
+    "note": "PlantVillage listing slice, files 13-20 of each of the 15 class listings. The reused model was trained on PlantVillage, so this score can overlap the training distribution. It is not a field-photo result and it is not the accuracy printed on the model card.",
+    "per_class": {
+      "Pepper__bell___Bacterial_spot": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Pepper__bell___healthy": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Potato___Early_blight": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Potato___Late_blight": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Potato___healthy": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Bacterial_spot": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Early_blight": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Late_blight": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Leaf_Mold": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Septoria_leaf_spot": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_Spider_mites_Two_spotted_spider_mite": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato__Target_Spot": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato__Tomato_mosaic_virus": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "Tomato_healthy": {
+        "images": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "plantdoc": {
+    "model": "imaflower/plantvillage-mobilenetv3",
+    "sample": "data/samples/plantdoc_eval",
+    "images": 102,
+    "correct": 29,
+    "accuracy": 0.2843,
+    "note": "PlantDoc official test images whose class names map onto the 15 model labels. PlantDoc photographs were collected in field conditions and are not the PlantVillage training set. Classes with no PlantDoc test folder, including potato healthy, spider mites and target spot, are omitted.",
+    "per_class": {
+      "Pepper__bell___Bacterial_spot": {
+        "images": 9,
+        "correct": 3,
+        "accuracy": 0.3333
+      },
+      "Pepper__bell___healthy": {
+        "images": 8,
+        "correct": 5,
+        "accuracy": 0.625
+      },
+      "Potato___Early_blight": {
+        "images": 8,
+        "correct": 1,
+        "accuracy": 0.125
+      },
+      "Potato___Late_blight": {
+        "images": 8,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Tomato_Bacterial_spot": {
+        "images": 9,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Tomato_Early_blight": {
+        "images": 9,
+        "correct": 8,
+        "accuracy": 0.8889
+      },
+      "Tomato_Late_blight": {
+        "images": 10,
+        "correct": 6,
+        "accuracy": 0.6
+      },
+      "Tomato_Leaf_Mold": {
+        "images": 6,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Tomato_Septoria_leaf_spot": {
+        "images": 11,
+        "correct": 4,
+        "accuracy": 0.3636
+      },
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+        "images": 6,
+        "correct": 2,
+        "accuracy": 0.3333
+      },
+      "Tomato__Tomato_mosaic_virus": {
+        "images": 10,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Tomato_healthy": {
+        "images": 8,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "primary_accuracy": 0.2843,
+  "primary_sample": "data/samples/plantdoc_eval",
+  "plantvillage_rows": [
+    {
+      "file": "Pepper_bell___Bacterial_spot__03bb7042-3fd5-42e1-aa2c-d51d6843704c___JR_B.Spot 8925.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9375,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__0448a226-3d3a-494d-a026-a92b048689c7___JR_B.Spot 8897.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.947,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__0495b4d4-66a4-438c-862d-c483f08e4a95___JR_B.Spot 3288.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9554,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__04d46cfb-9cc8-4083-82af-ca2bb57c8182___NREC_B.Spot 1814.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9279,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__05287bcb-610b-440f-9337-c4ce98bc3bbe___JR_B.Spot 3327.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9325,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__0558ff5a-45c7-4ea0-9479-3f71f0048208___JR_B.Spot 3183.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9159,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__055a84c4-8286-4b44-816a-66b82d3bd4bc___NREC_B.Spot 9105.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9456,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___Bacterial_spot__0576dd21-3958-46a5-ab99-f9865371bd1a___NREC_B.Spot 1957.JPG",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.9434,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__01fbd010-0cc1-4c48-98bc-49e328bf9bbc___JR_HL 8584.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.9213,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__023563f1-a71a-433d-aefc-d6c7aef8e9eb___JR_HL 8067.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.8512,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__023f9133-6194-41d5-b4b0-e82821bda698___JR_HL 5884.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.9401,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__02a7d2e5-9169-4856-9683-d4fa9894e012___JR_HL 8002.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.89,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__030eee8e-5db2-4596-8ebc-6ab9b2fec504___JR_HL 5993.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.8731,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__03138bf7-1441-4df8-88a2-7e71b84f6bf0___JR_HL 5823.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.9074,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__031f6e91-afc0-48c2-8989-a2ce770549d5___JR_HL 7911.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.8922,
+      "correct": true
+    },
+    {
+      "file": "Pepper_bell___healthy__03396fd1-be05-40a7-81b2-67000e77d479___JR_HL 8721.JPG",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.9259,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__048d18ae-98b1-484d-97da-5a0e69b9ebc1___RS_Early.B 6845.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.9234,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__04c8e6b9-7710-4cdd-b259-2d78b15d1036___RS_Early.B 7066.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.9061,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__04ee51b6-07e2-4182-84f8-46b22c8938a2___RS_Early.B 8091.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8982,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__04fd2a46-ddd4-4b0b-8f19-5ecca482a7d5___RS_Early.B 7273.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8736,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__05c35093-11b8-4cd0-b67a-148859754440___RS_Early.B 8939.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8818,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__0604174e-3018-4faa-9975-0be32d2c0789___RS_Early.B 7123.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8848,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__060fd5a7-1606-4a59-895b-604c90d6b414___RS_Early.B 7205.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8872,
+      "correct": true
+    },
+    {
+      "file": "Potato___Early_blight__065fc68f-88c9-4fc3-b0a6-a6f5e1072eaa___RS_Early.B 7174.JPG",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.8739,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__025f3c76-6d6c-4dad-ba22-e3e72d084ef1___RS_LB 3105.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9317,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__02c8ff21-4e0a-4326-ba8f-089e5cb45b74___RS_LB 4089.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9213,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__030e8945-d3ce-4ad3-8a91-a14c18285249___RS_LB 2532.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9082,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__031672c9-bf0a-46bf-8b52-d7cdc067612e___RS_LB 5019.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9168,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__031c39d3-9a91-4e81-85ac-b36512133b0a___RS_LB 5220.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9208,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__034a54f1-e3e9-4524-a318-9d253d9f1394___RS_LB 2893.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9254,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__0396e413-e165-427a-ba72-04cbae7b8ab0___RS_LB 4751.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9282,
+      "correct": true
+    },
+    {
+      "file": "Potato___Late_blight__03bab48b-962b-4c08-bc98-da95237d20ac___RS_LB 3190.JPG",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.9351,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__144d2475-21ab-4bdc-a67c-9672a9b711e6___RS_HL 5376.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9385,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__163ada72-4288-4f85-a3c1-feed23c8d1de___RS_HL 1940.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9256,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__170f1f57-0fd4-421f-9c82-3b1804be63ad___RS_HL 1771.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.8072,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__1a1184f8-c414-4ead-a4c4-41ae78e29a82___RS_HL 1971.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9411,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__1ae826e2-5148-47bd-a44c-711ec9cc9c75___RS_HL 1954.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9432,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__1b434c52-7be4-40c4-90d5-13220f1a3eba___RS_HL 5418.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9046,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__1dcfeaa9-006d-470c-b3e5-d67609d07d4e___RS_HL 1808.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.9448,
+      "correct": true
+    },
+    {
+      "file": "Potato___healthy__1f9870b3-899e-46fb-98c9-cfc2ce92895b___RS_HL 1816.JPG",
+      "expected": "Potato___healthy",
+      "prediction": "Potato___healthy",
+      "confidence": 0.8892,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__01e079ba-939a-4681-8983-db663f4a859b___GCREC_Bact.Sp 3029.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9102,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__01f13167-f508-4ef2-8720-4e973438f8fc___GCREC_Bact.Sp 5892.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.8993,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__022e8a4a-9297-4de3-88a5-ee7aa46dd526___UF.GRC_BS_Lab Leaf 8682.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9164,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__02626a44-a613-4402-a6b0-243858736e32___GCREC_Bact.Sp 3191.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9225,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__0296e043-c805-47e4-bce5-b2326048ac67___GCREC_Bact.Sp 5680.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9048,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__02a0f70a-9e27-420e-93ff-6ed8105f41c1___GCREC_Bact.Sp 3570.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9245,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__02dfe58f-0ad1-4bf6-838a-e145978b1eed___GCREC_Bact.Sp 5841.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9074,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Bacterial_spot__02fd4e60-db82-441c-87f6-08de768a4462___GCREC_Bact.Sp 5547.JPG",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Bacterial_spot",
+      "confidence": 0.9265,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__03b4571c-b1eb-4e2a-b372-307046913f50___RS_Erly.B 7548.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.8883,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__03b7a13c-f5c0-44c4-beed-443841670e9a___RS_Erly.B 8225.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.9578,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__0401adc0-0998-4d8e-90de-4eae8caf4248___RS_Erly.B 8446.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.9211,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__04747279-48b2-4ce1-932b-e511424beb6b___RS_Erly.B 8240.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.9319,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__04ddbde3-d33c-42bf-b849-dad24d64fd6f___RS_Erly.B 7664.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.9199,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__04e38351-80bc-4260-8a4d-187f7817c3e5___RS_Erly.B 7439.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.9427,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__055ae8d8-09e1-4b27-b385-9ff8a3e0eaae___RS_Erly.B 8247.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.945,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Early_blight__05fab431-cc13-4d6d-b4e1-912e0059c7c1___RS_Erly.B 8349.JPG",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.8976,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__017a9839-6097-45aa-85b0-3051db151484___RS_Late.B 5125.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9234,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01a68044-9c5b-4658-a944-6108c6862ce7___GHLB Leaf 2.1 Day 16.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9263,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01c391d2-1b3a-4b58-b205-a75674bba6e9___GHLB2 Leaf 8824.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9319,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01cd2d73-c741-45a5-9610-a2cea2266b80___GHLB2 Leaf 121.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9136,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01d9be0b-c5e7-49db-8cdf-46bd0ef2c6e7___RS_Late.B 7066.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.8142,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01ebf21e-ef94-4c92-b007-0b26741c2fc8___GHLB2 Leaf 9075.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.8381,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__01ece5a1-8398-4e68-a9e3-198c57b51b01___GHLB2 Leaf 8757.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9384,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Late_blight__021a9808-21f7-464a-8df2-2eda5ed98eda___RS_Late.B 5356.JPG",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9076,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__0443d006-9d75-4d46-9312-941f21e3791d___Crnl_L.Mold 9139.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9204,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__0462054e-f0aa-41a7-a9cc-95d0784b9767___Crnl_L.Mold 6547.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9253,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__05138150-866c-460e-a252-19d269a81d4d___Crnl_L.Mold 6745.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9499,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__05205449-e0d0-4d2f-a2fb-6f1fc0e2e9c5___Crnl_L.Mold 8717.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9377,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__053f0efc-038f-471b-9e7b-5b605d45fda4___Crnl_L.Mold 8982.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9144,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__0595201b-049b-47ff-9e56-7e042932c0fe___Crnl_L.Mold 9179.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.921,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__05bbff69-adad-4e16-8fad-c265be82e25a___Crnl_L.Mold 6929.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.8803,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Leaf_Mold__062842d6-a49e-4aec-94fb-d6868db0e53d___Crnl_L.Mold 8805.JPG",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.9065,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__029c0186-56f1-41de-bb6b-3743bdfb10ee___JR_Sept.L.S 8562.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.8761,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__02ab6821-757a-401b-ac04-919fdceee1f0___Matt.S_CG 1653.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.9244,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__02b079eb-8c74-42bf-b956-d3aecdb9d4ad___JR_Sept.L.S 8522.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.8307,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__02d2c484-8bdb-4ef2-8d07-0bdb3ac330cc___Matt.S_CG 0975.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.8888,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__03611d8a-1664-4d1a-8d9b-7dc3e1a302cc___Keller.St_CG 1945.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.9004,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__037d8289-4297-4462-95aa-3cecf4cf5a62___Matt.S_CG 7764.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.928,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__03b3e88f-63ad-49e1-88c2-b8bfffd6aaf6___Matt.S_CG 1226.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.584,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Septoria_leaf_spot__041684a2-1a2c-430f-ab09-b17293f015bc___JR_Sept.L.S 8400.JPG",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.8887,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__0211efc9-5409-43a7-a46b-a87d46f23fc3___Com.G_SpM_FL 9646.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9392,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__0247236f-c1ae-4b3f-92b3-9077fe5cb3c3___Com.G_SpM_FL 8505.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.8916,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__02c791ab-ffc3-40d4-9b42-db946eee2413___Com.G_SpM_FL 1640.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9234,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__0315776d-6d0d-4ae2-b102-4fd0feebaa51___Com.G_SpM_FL 9375.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9113,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__03882a7e-b80a-4c12-b4bb-5d03c88a8c4b___Com.G_SpM_FL 8730.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9294,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__03dc4d71-45b6-4845-9f66-3b7aae5375e1___Com.G_SpM_FL 1193.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9098,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__03e18a00-ffbd-4863-a0c5-7c597c09b025___Com.G_SpM_FL 8798.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.926,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Spider_mites_Two-spotted_spider_mite__03fa54ef-d6cc-40f3-8ae2-469d1ab5b541___Com.G_SpM_FL 9653.JPG",
+      "expected": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "prediction": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": 0.9336,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__025510ac-15db-4861-b02b-21da82161100___Com.G_TgS_FL 0952.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.9388,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__0288164e-d6cf-4215-b593-7b581308a4cf___Com.G_TgS_FL 9777.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.927,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__02b891ad-b252-4f46-8618-89a0c36193c2___Com.G_TgS_FL 0038.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.9293,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__02da8ab6-7510-4bf7-a0e3-457f14b6adad___Com.G_TgS_FL 1022.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.8966,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__03002b91-afe3-4c72-86b8-31028913434e___Com.G_TgS_FL 0682.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.9376,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__0352b802-bcae-4ced-b483-e9a14292fa3b___Com.G_TgS_FL 7872.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.9159,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__03e19a2b-91f1-4404-a803-9a713c2ee618___Com.G_TgS_FL 9940.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.8637,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Target_Spot__03e3b044-d81f-49ca-a4d3-c6f7173b55a9___Com.G_TgS_FL 9921.JPG",
+      "expected": "Tomato__Target_Spot",
+      "prediction": "Tomato__Target_Spot",
+      "confidence": 0.9367,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__00e8f0db-abfd-4991-b51f-b87ab7e24612___YLCV_GCREC 2519.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.895,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__0112d4b1-6cf3-4a5b-a87c-792eef80637a___YLCV_NREC 2744.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.8995,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__011e0c03-244b-4a90-b087-dececd2828fa___YLCV_NREC 2785.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.9206,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__0120b8af-1482-4af9-85d1-a2bfe24c6985___UF.GRC_YLCV_Lab 02748.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.9256,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__012ee431-b6ec-4dd5-8646-008bd2f554fe___YLCV_NREC 0064.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.9217,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__013864a9-fc42-4357-8bfe-0d638ce2fc7f___YLCV_GCREC 2023.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.923,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__014d1604-dbbb-4b24-b167-37ec77cccfc6___UF.GRC_YLCV_Lab 01441.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.9066,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__01512b8e-6589-41ce-82f1-e16a24da38e7___YLCV_GCREC 2099.JPG",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.9374,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0a7cc59f-b2b0-4201-9c4a-d91eca5c03a3___PSU_CG 2230.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.9221,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0a91f50b-1263-4b2c-a8c1-f2a6025b82f3___PSU_CG 2136.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.9118,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0b5e2269-7b37-43ac-9a96-c62b9bba2383___PSU_CG 2243.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.8836,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0befa341-0db3-49f4-b4fc-beeb05854bff___PSU_CG 2338.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.8606,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0bf3eb4c-e2cd-4e72-8834-4fc045bd67ae___PSU_CG 2414.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.9004,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0c05f5bb-e38d-422f-8b1c-632d8c0d730c___PSU_CG 2133.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.9042,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0c676b36-7985-42e8-b550-83e2b1c55535___PSU_CG 2177.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.8975,
+      "correct": true
+    },
+    {
+      "file": "Tomato___Tomato_mosaic_virus__0c779116-043c-4715-b080-16be2e8d2552___PSU_CG 2285.JPG",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_mosaic_virus",
+      "confidence": 0.909,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__025bc454-a051-42d2-b547-316f8cc3dc55___GH_HL Leaf 297.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9102,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__02b4afdf-e1de-4c0e-a38d-3f19afeb9ea9___RS_HL 0493.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9516,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__02d94768-da6d-4c1a-b8b3-fa2e5a2fcd4d___RS_HL 0449.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9296,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__0326b4b6-0f25-47af-bfd9-d8fec314a4f5___RS_HL 0621.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9269,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__0372686b-04b2-4a25-98da-5801747fa1af___RS_HL 0391.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9214,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__03bc8804-bc25-4930-b9bf-35c35920dc3f___RS_HL 9940.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.911,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__04141939-3a8c-47b2-a582-e8371ccc120f___RS_HL 0275.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.8774,
+      "correct": true
+    },
+    {
+      "file": "Tomato___healthy__042d59c2-2fd8-45c2-91bb-c0a05dd07f30___RS_HL 0257.JPG",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.9148,
+      "correct": true
+    }
+  ],
+  "plantdoc_rows": [
+    {
+      "file": "Bell_pepper_leaf__10148582-green-leaf-of-pepper.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.6563,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf__4825902504_5fa80b65b8_z.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.4726,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf__GREEN%20BELL%20PLANT%20YELLOW%20LEAF.JPG.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4683,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf__IMG_1629.JPG?1507122477.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.713,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf__RnGnC.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.4367,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf__e33155.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.7387,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf__pepper_leaf.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.6957,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf__why-are-my-pepper-plants-yellow-yellow-pepper-plants-yellow-leaves-green-veins-pepper-plants-yellow-veins.jpg",
+      "expected": "Pepper__bell___healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.2676,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__00.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.4746,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__000.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5179,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__01.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3835,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__Bacterial-spot-pepper2.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.2923,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__CMVpepperLeafShock-copy-50QUALITY-1ge8umw.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5978,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__H5w92.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.7961,
+      "correct": false
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__bacterial_leaf_spot_pepper_l.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.6526,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__pepper-spot.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.5212,
+      "correct": true
+    },
+    {
+      "file": "Bell_pepper_leaf_spot__pepper_bacterial-spot_03_zoom.jpg",
+      "expected": "Pepper__bell___Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.2858,
+      "correct": true
+    },
+    {
+      "file": "Potato_leaf_early_blight__3023.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4496,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__backus-056-potato-blight.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5759,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-X91XJE.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.7506,
+      "correct": true
+    },
+    {
+      "file": "Potato_leaf_early_blight__early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.6705,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__earlyblightpotato.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.2706,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Potato___Late_blight",
+      "confidence": 0.4446,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-a1w1em.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.4529,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_early_blight__potatobd001.jpg",
+      "expected": "Potato___Early_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3645,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__1421_0.jpeg?itok=FMtmgePj.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.7053,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__20090710-lateblight.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5957,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__2540_600.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4765,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__5816740026_d42ef24413_Phytophthora-Infestans.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.8253,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__B2750109-Late_blight_on_a_potato_plant-SPL.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Potato___Early_blight",
+      "confidence": 0.4909,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__LateBlight04.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.5142,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__irish-blight-symptoms-on-potato-leaves-atmf8b.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4877,
+      "correct": false
+    },
+    {
+      "file": "Potato_leaf_late_blight__potato-late-blight.jpg",
+      "expected": "Potato___Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.656,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__039b47d574bc4bb8a14259a1cd96a741.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4499,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__100983448.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4968,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__1234080-Early-Blight.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.5519,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__Shoemaker_7068.JPG.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.3797,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__bugs-and-blight-061.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.1379,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__dscn3175.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4818,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__early_blight1-150x150.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.7181,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__earlyblight21_.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.9289,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Early_blight_leaf__tomato_early-blight_01_zoom.jpg",
+      "expected": "Tomato_Early_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.8087,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__0.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.6438,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__2STEM.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.335,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__2septoria-tomato.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.5017,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__55830b60a7cf2.image.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4602,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__6134794031202304.jpeg.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3334,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__636227737977191231-septoria-leaf-spot-VT.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5874,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__6447731_orig.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.6176,
+      "correct": true
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__7-17-Photo3_Septoria-MARY.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.7177,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__RARZ4.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.8109,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__early-blight-septoria-ls-fig-3.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.2899,
+      "correct": false
+    },
+    {
+      "file": "Tomato_Septoria_leaf_spot__sept4disease-019.jpg",
+      "expected": "Tomato_Septoria_leaf_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.7188,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf__1684.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.6512,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__2013-08-20-06.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.5979,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__90e2c0.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.8384,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__DSCN1015.JPG.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3786,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__IMG_1246.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.8172,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__Tomato59.JPG.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.7367,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__Tomato_leaf.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4579,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf__main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+      "expected": "Tomato_healthy",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4234,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__%2320+Bacterial+Spot+and+Speck.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4742,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4678,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__Bacterial_spots563.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.6388,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__Tom_Bact3.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3093,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__Tom_Bact7.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.7364,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.4791,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__bact-spot-fig-1.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.842,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__tomato_V8.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.3911,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_bacterial_spot__tomato_bacterial-speck_01_zoom.jpg",
+      "expected": "Tomato_Bacterial_spot",
+      "prediction": "Tomato_Septoria_leaf_spot",
+      "confidence": 0.8994,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_late_blight__110822-206-Tomato-blight.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.8139,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__18c.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.52,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__636368370164094909-late-blight-15-.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.7808,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__70.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.7226,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_late_blight__E%29Tomato-late-blight-foliar.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.8604,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__IMG_5808.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.3826,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_late_blight__LateBlt09_06.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.6178,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_late_blight__dsc_8148cs.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.7263,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__image.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.5359,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_late_blight__late_blight_tomato_leaf_spore1x1200.jpg",
+      "expected": "Tomato_Late_blight",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.6546,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__9511.img.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3927,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__D%29AlfMov.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_healthy",
+      "confidence": 0.2054,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__Tomato-Mosaic-1wdr2jx-300x225.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.7415,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__everystockphoto-21099455-l.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_Leaf_Mold",
+      "confidence": 0.254,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__ill-tomato-of-tomato-mosaic-virus-DBE17N.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4289,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__page_2.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Pepper__bell___Bacterial_spot",
+      "confidence": 0.1866,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__tmv-tomato-34.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.231,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__tmv-tomato-9.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.2508,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__toma_TMV.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.5224,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_mosaic_virus__tomato_virus_04_zoom.jpg",
+      "expected": "Tomato__Tomato_mosaic_virus",
+      "prediction": "Pepper__bell___healthy",
+      "confidence": 0.6284,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__11-40580_5.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.1661,
+      "correct": true
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__17fc47.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.3527,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__8226402877_9abf151b5b_b.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.2369,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__fwa2013313115151.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.2435,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__glyphosate.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.6543,
+      "correct": false
+    },
+    {
+      "file": "Tomato_leaf_yellow_virus__tylcv-seminar-1-638.jpg",
+      "expected": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "prediction": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": 0.4658,
+      "correct": true
+    },
+    {
+      "file": "Tomato_mold_leaf__49%20Leafmold%20Bottom.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.4922,
+      "correct": false
+    },
+    {
+      "file": "Tomato_mold_leaf__50%20Leafmold%20Top.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Late_blight",
+      "confidence": 0.3254,
+      "correct": false
+    },
+    {
+      "file": "Tomato_mold_leaf__BIGSD.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.6304,
+      "correct": false
+    },
+    {
+      "file": "Tomato_mold_leaf__black_leaf_mold_in_zina_tina.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.7767,
+      "correct": false
+    },
+    {
+      "file": "Tomato_mold_leaf__dscn6689.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.595,
+      "correct": false
+    },
+    {
+      "file": "Tomato_mold_leaf__fungus-univ-of-minnesoeta.jpg",
+      "expected": "Tomato_Leaf_Mold",
+      "prediction": "Tomato_Early_blight",
+      "confidence": 0.465,
+      "correct": false
+    }
+  ]
+}

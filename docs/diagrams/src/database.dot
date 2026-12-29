@@ -1,0 +1,15 @@
+digraph database {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", labelloc="t", label="SQLite schema"];
+  node [shape=record, fontname="DejaVu Sans", style=filled, fillcolor="#fffdf8"];
+
+  measurements [label="{measurements|id\lts\lnode\lcpu\lram\llatency_ms\lbandwidth_mbps\lconnectivity\l}"];
+  workloads [label="{workloads|id\lts\lworkload_type\lsize_class\lsize_kb\lurgency\ldeadline_ms\lpayload_seed\l}"];
+  decisions [label="{decisions|id\lworkload_id\lstrategy\lrecommended\lexecuted\lexplanation\lconfidence\lstatus\l}"];
+  executions [label="{executions|id\lworkload_id\llocation\lstrategy\lprocessing_ms\lcompletion_ms\ldata_transfer_bytes\l}"];
+  experiments [label="{experiments|id\lscenario\lstrategy\llocation\lcompletion_ms\ldecision_correct\ledge_cpu\lcloud_cpu\l}"];
+  settings [label="{settings|key\lvalue\l}"];
+
+  workloads -> decisions [label="workload_id"];
+  workloads -> executions [label="workload_id"];
+}

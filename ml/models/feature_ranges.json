@@ -1,0 +1,62 @@
+{
+  "edge_cpu": {
+    "min": 0.0,
+    "max": 100.0
+  },
+  "edge_ram": {
+    "min": 21.21,
+    "max": 44.94
+  },
+  "edge_cpu_avg": {
+    "min": 12.25,
+    "max": 99.82
+  },
+  "edge_ram_avg": {
+    "min": 23.75,
+    "max": 44.94
+  },
+  "cloud_cpu": {
+    "min": 0.0,
+    "max": 89.82
+  },
+  "cloud_ram": {
+    "min": 3.24,
+    "max": 12.36
+  },
+  "cloud_cpu_avg": {
+    "min": 1.03,
+    "max": 79.24
+  },
+  "cloud_ram_avg": {
+    "min": 4.13,
+    "max": 10.27
+  },
+  "latency_ms": {
+    "min": 21.3,
+    "max": 9999.0
+  },
+  "bandwidth_mbps": {
+    "min": 0.0,
+    "max": 22.6
+  },
+  "connectivity": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "workload_size_kb": {
+    "min": 5.45,
+    "max": 1168.54
+  },
+  "workload_type_code": {
+    "min": 1.0,
+    "max": 6.0
+  },
+  "urgency": {
+    "min": 1.0,
+    "max": 3.0
+  },
+  "deadline_ms": {
+    "min": 250.0,
+    "max": 15000.0
+  }
+}

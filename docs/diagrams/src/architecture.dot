@@ -1,0 +1,24 @@
+digraph architecture {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", labelloc="t", label="EdgeCloud Manager layered architecture"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fillcolor="#f7f4ea", color="#2f6f4e"];
+  edge [fontname="DejaVu Sans", color="#1d4a33"];
+
+  dashboard [label="Presentation\nHTML / CSS / JS + Chart.js\nDashboard"];
+  controller [label="Placement controller\nML, rule-based, Cloud-only, Edge-only\nHuman confirmation"];
+  engine [label="ML decision engine\nDecision Tree, Random Forest,\nLogistic Regression"];
+  collector [label="Feature collector\nCPU, RAM, latency,\nbandwidth, connectivity, workload"];
+  edgeNode [label="Edge service\nFastAPI :8000\nExecute local workloads"];
+  cloud [label="Cloud worker\nFastAPI :8001\nExecute received payloads"];
+  db [label="Data layer\nSQLite + CSV\nmeasurements, decisions, experiments"];
+
+  dashboard -> controller [label="REST + session"];
+  controller -> engine;
+  controller -> collector;
+  controller -> edgeNode [label="local execution"];
+  controller -> cloud [label="HTTP payload + token"];
+  collector -> edgeNode;
+  collector -> cloud [label="metrics + probe"];
+  controller -> db;
+  collector -> db;
+}

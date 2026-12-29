@@ -1,0 +1,21 @@
+digraph flow {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", labelloc="t", label="Operational flow"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fillcolor="#fffdf8", color="#2d5f8a"];
+  edge [fontname="DejaVu Sans"];
+
+  arrive [label="Workload arrives"];
+  features [label="Collect live features"];
+  strategy [label="Operator-selected strategy"];
+  recommend [label="Recommend EDGE or CLOUD\nwith explanation"];
+  confirm [label="Confirmation required?", shape=diamond, fillcolor="#f7edd8"];
+  execute [label="Execute on chosen node\nCloud failure falls back to Edge"];
+  log [label="Log decision and timings"];
+  dash [label="Update dashboard"];
+
+  arrive -> features -> strategy -> recommend -> confirm;
+  confirm -> execute [label="no / confirmed"];
+  confirm -> dash [label="wait"];
+  execute -> log -> dash;
+  dash -> arrive [label="next workload", style=dashed];
+}

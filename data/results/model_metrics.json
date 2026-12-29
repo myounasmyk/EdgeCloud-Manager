@@ -1,0 +1,212 @@
+{
+  "rows": 324,
+  "train_rows": 259,
+  "test_rows": 65,
+  "class_balance": {
+    "EDGE": 233,
+    "CLOUD": 91
+  },
+  "feature_ranges": {
+    "edge_cpu": {
+      "min": 0.0,
+      "max": 100.0
+    },
+    "edge_ram": {
+      "min": 21.21,
+      "max": 44.94
+    },
+    "edge_cpu_avg": {
+      "min": 12.25,
+      "max": 99.82
+    },
+    "edge_ram_avg": {
+      "min": 23.75,
+      "max": 44.94
+    },
+    "cloud_cpu": {
+      "min": 0.0,
+      "max": 89.82
+    },
+    "cloud_ram": {
+      "min": 3.24,
+      "max": 12.36
+    },
+    "cloud_cpu_avg": {
+      "min": 1.03,
+      "max": 79.24
+    },
+    "cloud_ram_avg": {
+      "min": 4.13,
+      "max": 10.27
+    },
+    "latency_ms": {
+      "min": 21.3,
+      "max": 9999.0
+    },
+    "bandwidth_mbps": {
+      "min": 0.0,
+      "max": 22.6
+    },
+    "connectivity": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "workload_size_kb": {
+      "min": 5.45,
+      "max": 1168.54
+    },
+    "workload_type_code": {
+      "min": 1.0,
+      "max": 6.0
+    },
+    "urgency": {
+      "min": 1.0,
+      "max": 3.0
+    },
+    "deadline_ms": {
+      "min": 250.0,
+      "max": 15000.0
+    }
+  },
+  "positive_class": "CLOUD",
+  "models": {
+    "decision_tree": {
+      "accuracy": 0.9385,
+      "precision": 0.8889,
+      "recall": 0.8889,
+      "f1": 0.8889,
+      "precision_edge": 0.9574,
+      "recall_edge": 0.9574,
+      "f1_edge": 0.9574,
+      "confusion_matrix": [
+        [
+          45,
+          2
+        ],
+        [
+          2,
+          16
+        ]
+      ],
+      "trained": true,
+      "cv_f1_mean": 0.8202,
+      "cv_f1_std": 0.0595,
+      "cv_accuracy_mean": null,
+      "cv_accuracy_std": null,
+      "train_ms": 17.62,
+      "predict_ms_per_sample": 0.0124,
+      "feature_importance": {
+        "latency_ms": 0.405,
+        "deadline_ms": 0.34824,
+        "workload_type_code": 0.13693,
+        "workload_size_kb": 0.10982,
+        "edge_cpu": 0.0,
+        "edge_ram": 0.0,
+        "edge_cpu_avg": 0.0,
+        "edge_ram_avg": 0.0,
+        "cloud_cpu": 0.0,
+        "cloud_ram": 0.0,
+        "cloud_cpu_avg": 0.0,
+        "cloud_ram_avg": 0.0,
+        "bandwidth_mbps": 0.0,
+        "connectivity": 0.0,
+        "urgency": 0.0
+      },
+      "model_path": "ml/models/decision_tree.joblib",
+      "selection_score": "cv_f1"
+    },
+    "random_forest": {
+      "accuracy": 0.9231,
+      "precision": 0.8421,
+      "recall": 0.8889,
+      "f1": 0.8649,
+      "precision_edge": 0.9565,
+      "recall_edge": 0.9362,
+      "f1_edge": 0.9462,
+      "confusion_matrix": [
+        [
+          44,
+          3
+        ],
+        [
+          2,
+          16
+        ]
+      ],
+      "trained": true,
+      "cv_f1_mean": 0.8353,
+      "cv_f1_std": 0.0534,
+      "cv_accuracy_mean": null,
+      "cv_accuracy_std": null,
+      "train_ms": 106.98,
+      "predict_ms_per_sample": 0.0921,
+      "feature_importance": {
+        "latency_ms": 0.18252,
+        "workload_type_code": 0.18239,
+        "deadline_ms": 0.16728,
+        "bandwidth_mbps": 0.08945,
+        "workload_size_kb": 0.08159,
+        "urgency": 0.05821,
+        "cloud_cpu_avg": 0.03851,
+        "edge_cpu_avg": 0.03743,
+        "connectivity": 0.03593,
+        "edge_cpu": 0.03075,
+        "cloud_cpu": 0.02698,
+        "cloud_ram_avg": 0.02255,
+        "cloud_ram": 0.01935,
+        "edge_ram_avg": 0.01786,
+        "edge_ram": 0.00921
+      },
+      "model_path": "ml/models/random_forest.joblib",
+      "selection_score": "cv_f1"
+    },
+    "logistic_regression": {
+      "accuracy": 0.7846,
+      "precision": 0.5833,
+      "recall": 0.7778,
+      "f1": 0.6667,
+      "precision_edge": 0.9024,
+      "recall_edge": 0.7872,
+      "f1_edge": 0.8409,
+      "confusion_matrix": [
+        [
+          37,
+          10
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "trained": true,
+      "cv_f1_mean": 0.6041,
+      "cv_f1_std": 0.0786,
+      "cv_accuracy_mean": null,
+      "cv_accuracy_std": null,
+      "train_ms": 6.09,
+      "predict_ms_per_sample": 0.0153,
+      "feature_importance": {
+        "workload_type_code": 0.16854,
+        "bandwidth_mbps": 0.14314,
+        "latency_ms": 0.09175,
+        "deadline_ms": 0.08166,
+        "cloud_cpu_avg": 0.06695,
+        "cloud_cpu": 0.06077,
+        "cloud_ram": 0.0601,
+        "edge_ram": 0.05922,
+        "edge_cpu": 0.05592,
+        "edge_cpu_avg": 0.05474,
+        "connectivity": 0.05008,
+        "cloud_ram_avg": 0.04175,
+        "urgency": 0.02688,
+        "workload_size_kb": 0.02534,
+        "edge_ram_avg": 0.01315
+      },
+      "model_path": "ml/models/logistic_regression.joblib",
+      "selection_score": "cv_f1"
+    }
+  },
+  "split": "stratified 80/20 hold-out; model selection uses 5-fold CV F1 on the full labelled set",
+  "selected_model": "random_forest",
+  "selected_by": "highest mean 5-fold CV F1 for the CLOUD class"
+}

@@ -1,0 +1,618 @@
+[
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__000146ff-92a4-4db6-90ad-8fce2ae4fddd___GH_HL Leaf 259.1.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/000146ff-92a4-4db6-90ad-8fce2ae4fddd___GH_HL%20Leaf%20259.1.JPG",
+    "bytes": 15646,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__000bf685-b305-408b-91f4-37030f8e62db___GH_HL Leaf 308.1.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/000bf685-b305-408b-91f4-37030f8e62db___GH_HL%20Leaf%20308.1.JPG",
+    "bytes": 18557,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__0031da2a-8edd-468f-a8b1-106657717a32___RS_HL 0105.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/0031da2a-8edd-468f-a8b1-106657717a32___RS_HL%200105.JPG",
+    "bytes": 26372,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__003944fc-3b99-4a0f-9ed4-0e07352fd8b3___RS_HL 9844.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/003944fc-3b99-4a0f-9ed4-0e07352fd8b3___RS_HL%209844.JPG",
+    "bytes": 23195,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__00bce074-967b-4d50-967a-31fdaa35e688___RS_HL 0223.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/00bce074-967b-4d50-967a-31fdaa35e688___RS_HL%200223.JPG",
+    "bytes": 26669,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__014b5e19-7917-4d76-b632-b5dd31d999ec___RS_HL 9640.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/014b5e19-7917-4d76-b632-b5dd31d999ec___RS_HL%209640.JPG",
+    "bytes": 24525,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__01700b46-3800-46c6-ab81-09a5f50af525___RS_HL 0108.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/01700b46-3800-46c6-ab81-09a5f50af525___RS_HL%200108.JPG",
+    "bytes": 25465,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___healthy",
+    "file": "Tomato___healthy__0172e56c-8bb8-4e75-8ac7-509df81393e8___RS_HL 0580.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/0172e56c-8bb8-4e75-8ac7-509df81393e8___RS_HL%200580.JPG",
+    "bytes": 25321,
+    "model_label": "Tomato_healthy"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__0003faa8-4b27-4c65-bf42-6d9e352ca1a5___RS_Late.B 4946.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/0003faa8-4b27-4c65-bf42-6d9e352ca1a5___RS_Late.B%204946.JPG",
+    "bytes": 11714,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__00355ec2-f12c-4015-b8f9-94354f69ce22___RS_Late.B 5311.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/00355ec2-f12c-4015-b8f9-94354f69ce22___RS_Late.B%205311.JPG",
+    "bytes": 17918,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__005a2c1f-4e15-49e4-9e5c-61dc3ecf9708___RS_Late.B 5096.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/005a2c1f-4e15-49e4-9e5c-61dc3ecf9708___RS_Late.B%205096.JPG",
+    "bytes": 20364,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__005e3b43-9050-47da-9498-f9ecdcc703b3___RS_Late.B 5104.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/005e3b43-9050-47da-9498-f9ecdcc703b3___RS_Late.B%205104.JPG",
+    "bytes": 19294,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__008ebb44-eb77-4843-b621-4b88b5df7d43___RS_Late.B 5188.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/008ebb44-eb77-4843-b621-4b88b5df7d43___RS_Late.B%205188.JPG",
+    "bytes": 17659,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__00ce4c63-9913-4b16-898c-29f99acf0dc3___RS_Late.B 4982.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/00ce4c63-9913-4b16-898c-29f99acf0dc3___RS_Late.B%204982.JPG",
+    "bytes": 14129,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__013f987a-9371-4763-a104-ea6f326e584b___GHLB2 Leaf 8556.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/013f987a-9371-4763-a104-ea6f326e584b___GHLB2%20Leaf%208556.JPG",
+    "bytes": 7282,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Late_blight",
+    "file": "Tomato___Late_blight__01425d17-4c97-46e3-b395-c1453b78ab78___GHLB2 Leaf 9100.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Late_blight/01425d17-4c97-46e3-b395-c1453b78ab78___GHLB2%20Leaf%209100.JPG",
+    "bytes": 11101,
+    "model_label": "Tomato_Late_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B 8389.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B%208389.JPG",
+    "bytes": 18261,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__0034a551-9512-44e5-ba6c-827f85ecc688___RS_Erly.B 9432.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/0034a551-9512-44e5-ba6c-827f85ecc688___RS_Erly.B%209432.JPG",
+    "bytes": 13734,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__004cbe60-8ff9-4965-92df-e86694d5e9ba___RS_Erly.B 8253.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/004cbe60-8ff9-4965-92df-e86694d5e9ba___RS_Erly.B%208253.JPG",
+    "bytes": 20250,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__00c5c908-fc25-4710-a109-db143da23112___RS_Erly.B 7778.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/00c5c908-fc25-4710-a109-db143da23112___RS_Erly.B%207778.JPG",
+    "bytes": 22691,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__00e7c4b2-3005-4558-9cfa-235e356cb7a8___RS_Erly.B 7844.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/00e7c4b2-3005-4558-9cfa-235e356cb7a8___RS_Erly.B%207844.JPG",
+    "bytes": 17866,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__0114f7b3-7f56-4bef-aa47-7a82da142d4b___RS_Erly.B 7437.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/0114f7b3-7f56-4bef-aa47-7a82da142d4b___RS_Erly.B%207437.JPG",
+    "bytes": 13727,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__011aa278-a39e-40b0-b6e4-2e2f835889f0___RS_Erly.B 8251.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/011aa278-a39e-40b0-b6e4-2e2f835889f0___RS_Erly.B%208251.JPG",
+    "bytes": 17493,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Tomato___Early_blight",
+    "file": "Tomato___Early_blight__01861c93-ea8b-4820-aaa8-cc6003b3e75b___RS_Erly.B 7855.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Early_blight/01861c93-ea8b-4820-aaa8-cc6003b3e75b___RS_Erly.B%207855.JPG",
+    "bytes": 17718,
+    "model_label": "Tomato_Early_blight"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__00fc2ee5-729f-4757-8aeb-65c3355874f2___RS_HL 1864.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/00fc2ee5-729f-4757-8aeb-65c3355874f2___RS_HL%201864.JPG",
+    "bytes": 21345,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__03da9931-e514-4cc7-b04a-8f474a133ce5___RS_HL 1830.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/03da9931-e514-4cc7-b04a-8f474a133ce5___RS_HL%201830.JPG",
+    "bytes": 20229,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__04481ca2-f94c-457e-b785-1ac05800b7ec___RS_HL 1930.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/04481ca2-f94c-457e-b785-1ac05800b7ec___RS_HL%201930.JPG",
+    "bytes": 21257,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__046641c1-f837-49eb-b5f2-4109910a027c___RS_HL 1878.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/046641c1-f837-49eb-b5f2-4109910a027c___RS_HL%201878.JPG",
+    "bytes": 24030,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__07dfb451-4378-49d1-b699-33a5fc49ff07___RS_HL 5399.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/07dfb451-4378-49d1-b699-33a5fc49ff07___RS_HL%205399.JPG",
+    "bytes": 20048,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__0b3e5032-8ae8-49ac-8157-a1cac3df01dd___RS_HL 1817.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/0b3e5032-8ae8-49ac-8157-a1cac3df01dd___RS_HL%201817.JPG",
+    "bytes": 16148,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__0be9d721-82f5-42c3-b535-7494afe01dbe___RS_HL 1814.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/0be9d721-82f5-42c3-b535-7494afe01dbe___RS_HL%201814.JPG",
+    "bytes": 19453,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___healthy",
+    "file": "Potato___healthy__0f4ebc5a-d646-436a-919d-961342997cde___RS_HL 4183.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___healthy/0f4ebc5a-d646-436a-919d-961342997cde___RS_HL%204183.JPG",
+    "bytes": 18420,
+    "model_label": "Potato___healthy"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__001187a0-57ab-4329-baff-e7246a9edeb0___RS_Early.B 8178.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/001187a0-57ab-4329-baff-e7246a9edeb0___RS_Early.B%208178.JPG",
+    "bytes": 20183,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__002a55fb-7a3d-4a3a-aca8-ce2d5ebc6925___RS_Early.B 8170.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/002a55fb-7a3d-4a3a-aca8-ce2d5ebc6925___RS_Early.B%208170.JPG",
+    "bytes": 17224,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__009c8c31-f22d-4ffd-8f16-189c6f06c577___RS_Early.B 7885.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/009c8c31-f22d-4ffd-8f16-189c6f06c577___RS_Early.B%207885.JPG",
+    "bytes": 21507,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__00d8f10f-5038-4e0f-bb58-0b885ddc0cc5___RS_Early.B 8722.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/00d8f10f-5038-4e0f-bb58-0b885ddc0cc5___RS_Early.B%208722.JPG",
+    "bytes": 17949,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__0182e991-97f0-4805-a1f7-6e1b4306d518___RS_Early.B 7015.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/0182e991-97f0-4805-a1f7-6e1b4306d518___RS_Early.B%207015.JPG",
+    "bytes": 19165,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__02578b86-b234-4ac0-9bc3-691b5610e2bf___RS_Early.B 7562.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/02578b86-b234-4ac0-9bc3-691b5610e2bf___RS_Early.B%207562.JPG",
+    "bytes": 18469,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__0267d4ca-522e-4ca0-b1a2-ce925e5b54a2___RS_Early.B 7020.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/0267d4ca-522e-4ca0-b1a2-ce925e5b54a2___RS_Early.B%207020.JPG",
+    "bytes": 19289,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Potato___Early_blight",
+    "file": "Potato___Early_blight__028f9b73-142f-499a-9c7b-d7c1ed5e5506___RS_Early.B 8546.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/028f9b73-142f-499a-9c7b-d7c1ed5e5506___RS_Early.B%208546.JPG",
+    "bytes": 19673,
+    "model_label": "Potato___Early_blight"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__00100ffa-095e-4881-aebf-61fe5af7226e___JR_HL 7886.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/00100ffa-095e-4881-aebf-61fe5af7226e___JR_HL%207886.JPG",
+    "bytes": 19068,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__00208a93-7687-4e8c-b79e-3138687e0f38___JR_HL 7955.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/00208a93-7687-4e8c-b79e-3138687e0f38___JR_HL%207955.JPG",
+    "bytes": 12363,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__002f87b7-e1a5-49e5-a422-bb423630ded5___JR_HL 8068.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/002f87b7-e1a5-49e5-a422-bb423630ded5___JR_HL%208068.JPG",
+    "bytes": 15807,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__00726ad4-2569-46ce-9d4e-dbf82b14bd94___JR_HL 8686.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/00726ad4-2569-46ce-9d4e-dbf82b14bd94___JR_HL%208686.JPG",
+    "bytes": 12975,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__0119205b-cfac-4322-be37-dcc401fcfa11___JR_HL 8527.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/0119205b-cfac-4322-be37-dcc401fcfa11___JR_HL%208527.JPG",
+    "bytes": 16581,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__0137d804-551d-4f78-88b4-d603056dd7e7___JR_HL 7719.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/0137d804-551d-4f78-88b4-d603056dd7e7___JR_HL%207719.JPG",
+    "bytes": 13273,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__01468dda-44f3-4de8-8aed-948bcc29b719___JR_HL 8704.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/01468dda-44f3-4de8-8aed-948bcc29b719___JR_HL%208704.JPG",
+    "bytes": 17000,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___healthy",
+    "file": "Pepper_bell___healthy__01482fdd-5dfd-4190-bbc0-6189a3161fae___JR_HL 7983.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___healthy/01482fdd-5dfd-4190-bbc0-6189a3161fae___JR_HL%207983.JPG",
+    "bytes": 19603,
+    "model_label": "Pepper__bell___healthy"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__0022d6b7-d47c-4ee2-ae9a-392a53f48647___JR_B.Spot 8964.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/0022d6b7-d47c-4ee2-ae9a-392a53f48647___JR_B.Spot%208964.JPG",
+    "bytes": 18052,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__006adb74-934f-448f-a14f-62181742127b___JR_B.Spot 3395.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/006adb74-934f-448f-a14f-62181742127b___JR_B.Spot%203395.JPG",
+    "bytes": 21211,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__00f2e69a-1e56-412d-8a79-fdce794a17e4___JR_B.Spot 3132.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/00f2e69a-1e56-412d-8a79-fdce794a17e4___JR_B.Spot%203132.JPG",
+    "bytes": 18554,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__01613cd0-d3cd-4e96-945c-a312002037bf___JR_B.Spot 3262.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/01613cd0-d3cd-4e96-945c-a312002037bf___JR_B.Spot%203262.JPG",
+    "bytes": 26496,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__0169b9ac-07b9-4be1-8b85-da94481f05a4___NREC_B.Spot 9169.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/0169b9ac-07b9-4be1-8b85-da94481f05a4___NREC_B.Spot%209169.JPG",
+    "bytes": 19517,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__018e494e-d2eb-468b-9d02-40219d9f4921___JR_B.Spot 9045.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/018e494e-d2eb-468b-9d02-40219d9f4921___JR_B.Spot%209045.JPG",
+    "bytes": 16723,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__01940b6d-7dea-4889-a7b8-a35f4e9bba34___NREC_B.Spot 9120.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/01940b6d-7dea-4889-a7b8-a35f4e9bba34___NREC_B.Spot%209120.JPG",
+    "bytes": 18403,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Pepper,_bell___Bacterial_spot",
+    "file": "Pepper_bell___Bacterial_spot__01dfb88b-cd5a-420c-b163-51f5fe07b74d___JR_B.Spot 9091.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Pepper%2C_bell___Bacterial_spot/01dfb88b-cd5a-420c-b163-51f5fe07b74d___JR_B.Spot%209091.JPG",
+    "bytes": 17252,
+    "model_label": "Pepper__bell___Bacterial_spot"
+  },
+  {
+    "class": "Potato___Late_blight",
+    "model_label": "Potato___Late_blight",
+    "file": "Potato___Late_blight__0051e5e8-d1c4-4a84-bf3a-a426cdad6285___RS_LB 4640.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Late_blight/0051e5e8-d1c4-4a84-bf3a-a426cdad6285___RS_LB%204640.JPG",
+    "bytes": 12780
+  },
+  {
+    "class": "Potato___Late_blight",
+    "model_label": "Potato___Late_blight",
+    "file": "Potato___Late_blight__00695906-210d-4a9d-822e-986a17384115___RS_LB 4026.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Late_blight/00695906-210d-4a9d-822e-986a17384115___RS_LB%204026.JPG",
+    "bytes": 14284
+  },
+  {
+    "class": "Potato___Late_blight",
+    "model_label": "Potato___Late_blight",
+    "file": "Potato___Late_blight__006cc01a-1888-4326-9b62-a65cb55a6377___RS_LB 5207.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Late_blight/006cc01a-1888-4326-9b62-a65cb55a6377___RS_LB%205207.JPG",
+    "bytes": 14157
+  },
+  {
+    "class": "Potato___Late_blight",
+    "model_label": "Potato___Late_blight",
+    "file": "Potato___Late_blight__0085ef03-aec3-431a-99a1-de286e10c0cf___RS_LB 2949.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Late_blight/0085ef03-aec3-431a-99a1-de286e10c0cf___RS_LB%202949.JPG",
+    "bytes": 15988
+  },
+  {
+    "class": "Tomato___Bacterial_spot",
+    "model_label": "Tomato_Bacterial_spot",
+    "file": "Tomato___Bacterial_spot__00416648-be6e-4bd4-bc8d-82f43f8a7240___GCREC_Bact.Sp 3110.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Bacterial_spot/00416648-be6e-4bd4-bc8d-82f43f8a7240___GCREC_Bact.Sp%203110.JPG",
+    "bytes": 11797
+  },
+  {
+    "class": "Tomato___Bacterial_spot",
+    "model_label": "Tomato_Bacterial_spot",
+    "file": "Tomato___Bacterial_spot__0045ba29-ed1b-43b4-afde-719cc7adefdb___GCREC_Bact.Sp 6254.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Bacterial_spot/0045ba29-ed1b-43b4-afde-719cc7adefdb___GCREC_Bact.Sp%206254.JPG",
+    "bytes": 14427
+  },
+  {
+    "class": "Tomato___Bacterial_spot",
+    "model_label": "Tomato_Bacterial_spot",
+    "file": "Tomato___Bacterial_spot__00639d29-2d1a-4fcf-9bd3-a2b3109c74c4___UF.GRC_BS_Lab Leaf 1054.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Bacterial_spot/00639d29-2d1a-4fcf-9bd3-a2b3109c74c4___UF.GRC_BS_Lab%20Leaf%201054.JPG",
+    "bytes": 12564
+  },
+  {
+    "class": "Tomato___Bacterial_spot",
+    "model_label": "Tomato_Bacterial_spot",
+    "file": "Tomato___Bacterial_spot__00728f4d-83a0-49f1-87f8-374646fcda05___GCREC_Bact.Sp 6326.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Bacterial_spot/00728f4d-83a0-49f1-87f8-374646fcda05___GCREC_Bact.Sp%206326.JPG",
+    "bytes": 15202
+  },
+  {
+    "class": "Tomato___Leaf_Mold",
+    "model_label": "Tomato_Leaf_Mold",
+    "file": "Tomato___Leaf_Mold__00694db7-3327-45e0-b4da-a8bb7ab6a4b7___Crnl_L.Mold 6923.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Leaf_Mold/00694db7-3327-45e0-b4da-a8bb7ab6a4b7___Crnl_L.Mold%206923.JPG",
+    "bytes": 15201
+  },
+  {
+    "class": "Tomato___Leaf_Mold",
+    "model_label": "Tomato_Leaf_Mold",
+    "file": "Tomato___Leaf_Mold__0160c3b5-d89e-40e5-a313-49ae1524040a___Crnl_L.Mold 6823.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Leaf_Mold/0160c3b5-d89e-40e5-a313-49ae1524040a___Crnl_L.Mold%206823.JPG",
+    "bytes": 17761
+  },
+  {
+    "class": "Tomato___Leaf_Mold",
+    "model_label": "Tomato_Leaf_Mold",
+    "file": "Tomato___Leaf_Mold__0185befe-f0b5-4848-9677-f33c2237f4e9___Crnl_L.Mold 8729.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Leaf_Mold/0185befe-f0b5-4848-9677-f33c2237f4e9___Crnl_L.Mold%208729.JPG",
+    "bytes": 18645
+  },
+  {
+    "class": "Tomato___Leaf_Mold",
+    "model_label": "Tomato_Leaf_Mold",
+    "file": "Tomato___Leaf_Mold__022a4dfb-84cc-45cb-81c5-a620817e31cb___Crnl_L.Mold 6926.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Leaf_Mold/022a4dfb-84cc-45cb-81c5-a620817e31cb___Crnl_L.Mold%206926.JPG",
+    "bytes": 10682
+  },
+  {
+    "class": "Tomato___Septoria_leaf_spot",
+    "model_label": "Tomato_Septoria_leaf_spot",
+    "file": "Tomato___Septoria_leaf_spot__002533c1-722b-44e5-9d2e-91f7747b2543___Keller.St_CG 1831.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Septoria_leaf_spot/002533c1-722b-44e5-9d2e-91f7747b2543___Keller.St_CG%201831.JPG",
+    "bytes": 14494
+  },
+  {
+    "class": "Tomato___Septoria_leaf_spot",
+    "model_label": "Tomato_Septoria_leaf_spot",
+    "file": "Tomato___Septoria_leaf_spot__0025c401-7785-49c5-8bef-780a8a0d3652___Matt.S_CG 2694.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Septoria_leaf_spot/0025c401-7785-49c5-8bef-780a8a0d3652___Matt.S_CG%202694.JPG",
+    "bytes": 16630
+  },
+  {
+    "class": "Tomato___Septoria_leaf_spot",
+    "model_label": "Tomato_Septoria_leaf_spot",
+    "file": "Tomato___Septoria_leaf_spot__006c018a-bb21-4a24-b1ff-d8b2864a7354___Matt.S_CG 6192.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Septoria_leaf_spot/006c018a-bb21-4a24-b1ff-d8b2864a7354___Matt.S_CG%206192.JPG",
+    "bytes": 12769
+  },
+  {
+    "class": "Tomato___Septoria_leaf_spot",
+    "model_label": "Tomato_Septoria_leaf_spot",
+    "file": "Tomato___Septoria_leaf_spot__009bb542-f0c0-40f2-98a7-f547c5adec45___Matt.S_CG 1355.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Septoria_leaf_spot/009bb542-f0c0-40f2-98a7-f547c5adec45___Matt.S_CG%201355.JPG",
+    "bytes": 14147
+  },
+  {
+    "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "model_label": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "file": "Tomato___Spider_mites_Two-spotted_spider_mite__002835d1-c18e-4471-aa6e-8d8c29585e9b___Com.G_SpM_FL 8584.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/002835d1-c18e-4471-aa6e-8d8c29585e9b___Com.G_SpM_FL%208584.JPG",
+    "bytes": 17822
+  },
+  {
+    "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "model_label": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "file": "Tomato___Spider_mites_Two-spotted_spider_mite__003b7929-a364-4e74-be1c-37c4c0a6ec63___Com.G_SpM_FL 1414.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/003b7929-a364-4e74-be1c-37c4c0a6ec63___Com.G_SpM_FL%201414.JPG",
+    "bytes": 18285
+  },
+  {
+    "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "model_label": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "file": "Tomato___Spider_mites_Two-spotted_spider_mite__00bc7858-1dca-4bfb-a828-225f03bd72a5___Com.G_SpM_FL 9455.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/00bc7858-1dca-4bfb-a828-225f03bd72a5___Com.G_SpM_FL%209455.JPG",
+    "bytes": 15197
+  },
+  {
+    "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "model_label": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "file": "Tomato___Spider_mites_Two-spotted_spider_mite__00c8e9a0-1fb8-434b-8981-25511358ddc9___Com.G_SpM_FL 8717.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/00c8e9a0-1fb8-434b-8981-25511358ddc9___Com.G_SpM_FL%208717.JPG",
+    "bytes": 20298
+  },
+  {
+    "class": "Tomato___Target_Spot",
+    "model_label": "Tomato__Target_Spot",
+    "file": "Tomato___Target_Spot__002213fb-b620-4593-b9ac-6a6cc119b100___Com.G_TgS_FL 8360.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Target_Spot/002213fb-b620-4593-b9ac-6a6cc119b100___Com.G_TgS_FL%208360.JPG",
+    "bytes": 19152
+  },
+  {
+    "class": "Tomato___Target_Spot",
+    "model_label": "Tomato__Target_Spot",
+    "file": "Tomato___Target_Spot__003a5321-0430-42dd-a38d-30ac4563f4ba___Com.G_TgS_FL 8121.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Target_Spot/003a5321-0430-42dd-a38d-30ac4563f4ba___Com.G_TgS_FL%208121.JPG",
+    "bytes": 22119
+  },
+  {
+    "class": "Tomato___Target_Spot",
+    "model_label": "Tomato__Target_Spot",
+    "file": "Tomato___Target_Spot__0044d10f-7062-4655-8abd-9fffc5b2f152___Com.G_TgS_FL 7908.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Target_Spot/0044d10f-7062-4655-8abd-9fffc5b2f152___Com.G_TgS_FL%207908.JPG",
+    "bytes": 20294
+  },
+  {
+    "class": "Tomato___Target_Spot",
+    "model_label": "Tomato__Target_Spot",
+    "file": "Tomato___Target_Spot__007ec913-8cfe-43ed-b458-f041a17266ae___Com.G_TgS_FL 9844.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Target_Spot/007ec913-8cfe-43ed-b458-f041a17266ae___Com.G_TgS_FL%209844.JPG",
+    "bytes": 15075
+  },
+  {
+    "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "model_label": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__00139ae8-d881-4edb-925f-46584b0bd68c___YLCV_NREC 2944.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/00139ae8-d881-4edb-925f-46584b0bd68c___YLCV_NREC%202944.JPG",
+    "bytes": 14851
+  },
+  {
+    "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "model_label": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__0036c89d-7743-4895-9fcf-b8d2c1fc8455___YLCV_NREC 0313.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/0036c89d-7743-4895-9fcf-b8d2c1fc8455___YLCV_NREC%200313.JPG",
+    "bytes": 17279
+  },
+  {
+    "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "model_label": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__003bce78-28c9-4612-b148-f621e9a23bd4___YLCV_GCREC 5154.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/003bce78-28c9-4612-b148-f621e9a23bd4___YLCV_GCREC%205154.JPG",
+    "bytes": 17783
+  },
+  {
+    "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "model_label": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "file": "Tomato___Tomato_Yellow_Leaf_Curl_Virus__004273e3-e283-4ec6-b597-d0de1bfbc590___YLCV_GCREC 2434.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/004273e3-e283-4ec6-b597-d0de1bfbc590___YLCV_GCREC%202434.JPG",
+    "bytes": 16243
+  },
+  {
+    "class": "Tomato___Tomato_mosaic_virus",
+    "model_label": "Tomato__Tomato_mosaic_virus",
+    "file": "Tomato___Tomato_mosaic_virus__000ec6ea-9063-4c33-8abe-d58ca8a88878___PSU_CG 2169.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_mosaic_virus/000ec6ea-9063-4c33-8abe-d58ca8a88878___PSU_CG%202169.JPG",
+    "bytes": 15676
+  },
+  {
+    "class": "Tomato___Tomato_mosaic_virus",
+    "model_label": "Tomato__Tomato_mosaic_virus",
+    "file": "Tomato___Tomato_mosaic_virus__006e354b-c054-4b72-a83c-e3feb038942e___PSU_CG 2330.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_mosaic_virus/006e354b-c054-4b72-a83c-e3feb038942e___PSU_CG%202330.JPG",
+    "bytes": 18017
+  },
+  {
+    "class": "Tomato___Tomato_mosaic_virus",
+    "model_label": "Tomato__Tomato_mosaic_virus",
+    "file": "Tomato___Tomato_mosaic_virus__00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG 2052.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_mosaic_virus/00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG%202052.JPG",
+    "bytes": 17385
+  },
+  {
+    "class": "Tomato___Tomato_mosaic_virus",
+    "model_label": "Tomato__Tomato_mosaic_virus",
+    "file": "Tomato___Tomato_mosaic_virus__01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG",
+    "source": "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___Tomato_mosaic_virus/01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG%202417.JPG",
+    "bytes": 24229
+  }
+]

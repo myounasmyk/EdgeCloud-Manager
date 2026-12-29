@@ -1,0 +1,44 @@
+@startuml sequence_recommend_and_run
+title Recommend and run a farm workload
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 180
+hide footbox
+
+actor Operator
+participant "Dashboard" as Dashboard
+participant "Edge API" as Edge
+participant "Decision engine" as Engine
+participant "Cloud worker" as Cloud
+database "SQLite" as DB
+
+Operator -> Dashboard : Choose sample or upload,\nthen submit workload
+Dashboard -> Edge : POST /api/workloads
+Edge -> Edge : Build payload from\nthe real sample
+Edge -> Cloud : GET /metrics and probe
+Cloud --> Edge : CPU, RAM, RTT, bandwidth
+Edge -> Engine : Recommend EDGE or CLOUD
+Engine --> Edge : Location, confidence,\nexplanation
+Edge -> DB : Store pending decision
+Edge --> Dashboard : Show recommendation
+Dashboard --> Operator : Explanation and preview
+
+alt confirmation required
+  Operator -> Dashboard : Confirm or override
+  Dashboard -> Edge : POST /api/decisions/{id}/confirm
+end
+
+alt chosen location is CLOUD
+  Edge -> Cloud : POST payload bytes
+  Cloud --> Edge : Result and processing time
+else chosen location is EDGE
+  Edge -> Edge : Execute the same payload
+end
+
+Edge -> DB : Store execution
+Edge --> Dashboard : Workload output
+Dashboard --> Operator : Sensor summary, prediction\nor analytics
+@enduml
