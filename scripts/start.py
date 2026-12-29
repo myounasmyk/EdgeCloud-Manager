@@ -24,6 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_PYTHON = (3, 11)
+# onnxruntime currently publishes wheels for CPython 3.11 through 3.14 only.
+MAX_PYTHON = (3, 14)
 DEFAULT_EDGE_PORT = 8000
 DEFAULT_CLOUD_PORT = 8001
 VENV_DIR = ROOT / ".venv"
@@ -59,7 +61,7 @@ def banner() -> None:
 
 def python_ok(version: tuple[int, int] | None = None) -> bool:
     current = version or sys.version_info[:2]
-    return current >= MIN_PYTHON
+    return MIN_PYTHON <= current <= MAX_PYTHON
 
 
 def venv_python(root: Path | None = None, platform: str | None = None) -> Path:
@@ -175,7 +177,7 @@ def find_system_python() -> str:
         return sys.executable
     candidates = []
     if sys.platform == "win32":
-        candidates.extend(["py -3", "python", "python3"])
+        candidates.extend(["py -3.12", "py -3.14", "py -3.13", "py -3.11", "python", "python3"])
     else:
         candidates.extend(["python3", "python"])
     for name in candidates:
@@ -192,27 +194,37 @@ def find_system_python() -> str:
             major, minor = (int(part) for part in output.split(".", 1))
         except (subprocess.CalledProcessError, ValueError, OSError):
             continue
-        if (major, minor) >= MIN_PYTHON:
+        if python_ok((major, minor)):
             return executable if len(parts) == 1 else name
-    raise StartError(
-        "Python 3.11 or newer was not found.",
-        "Install Python from https://www.python.org/downloads/ and tick "
-        '"Add python.exe to PATH" on Windows. Then double-click the start file again.',
-    )
+    raise missing_python_message()
 
 
 def missing_python_message() -> StartError:
     return StartError(
-        "Python 3.11 or newer was not found.",
-        "Install Python from https://www.python.org/downloads/ and tick "
-        '"Add python.exe to PATH" on Windows. Then double-click the start file again.',
+        "Python 3.11, 3.12, 3.13 or 3.14 was not found.",
+        "Install Python 3.12 or 3.14 from https://www.python.org/downloads/ and tick "
+        '"Add python.exe to PATH" on Windows. Python 3.15 is too new for one required package. '
+        "Then double-click the start file again.",
     )
 
 
 def ensure_venv(python: str) -> Path:
     target = venv_python()
     if target.exists():
-        return target
+        try:
+            output = subprocess.check_output(
+                [str(target), "-c", "import sys; print('%d.%d' % sys.version_info[:2])"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+            major, minor = (int(part) for part in output.split(".", 1))
+        except (subprocess.CalledProcessError, ValueError, OSError):
+            major, minor = (0, 0)
+        if python_ok((major, minor)):
+            return target
+        say("The private Python environment uses a Python version this app cannot install.")
+        say("Creating it again with a supported Python.")
+        shutil.rmtree(VENV_DIR, ignore_errors=True)
     say("First start: creating a private Python environment in the .venv folder.")
     say("This only happens once.")
     try:
@@ -501,6 +513,9 @@ def main(argv: list[str] | None = None) -> int:
     install_windows_close_handler()
     try:
         if not python_ok():
+            if sys.version_info[:2] > MAX_PYTHON:
+                say(missing_python_message().title)
+                say(missing_python_message().detail)
             found = find_system_python()
             if found and Path(found).exists() and Path(found).resolve() != Path(sys.executable).resolve():
                 completed = subprocess.call([found, str(Path(__file__).resolve()), *sys.argv[1:]], cwd=ROOT)

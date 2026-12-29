@@ -24,6 +24,7 @@ def test_python_version_gate():
     assert python_ok((3, 11))
     assert python_ok((3, 14))
     assert not python_ok((3, 10))
+    assert not python_ok((3, 15))
 
 
 def test_venv_python_paths_for_windows_and_unix():

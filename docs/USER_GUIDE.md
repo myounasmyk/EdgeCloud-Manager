@@ -4,7 +4,7 @@ This guide covers the farmer app and the operator dashboard.
 
 ## Start
 
-1. Install Python 3.11 or newer.
+1. Install Python 3.12 or 3.14. Python 3.11 and 3.13 also work. Python 3.15 is too new for one required package.
 2. Windows: double-click `start.bat`. macOS: double-click `start.command`. Linux: run `./start.sh`.
 3. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 4. Keep the start window open. Close it or press Ctrl+C to stop both services.

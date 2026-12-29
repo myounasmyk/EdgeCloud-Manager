@@ -10,7 +10,7 @@ EdgeCloud Manager monitors one Edge node and one Cloud worker, then recommends w
 
 You do not need to create a virtual environment, install packages by hand, or edit `.env` for a first laptop demo.
 
-1. Install **Python 3.11 or newer**. On Windows, tick **Add python.exe to PATH**.
+1. Install **Python 3.12 or 3.14**. Python 3.11 and 3.13 also work. Python 3.15 is too new for one required package. On Windows, tick **Add python.exe to PATH**.
 2. Start the project:
    - **Windows:** double-click `start.bat`
    - **macOS:** double-click `start.command`
