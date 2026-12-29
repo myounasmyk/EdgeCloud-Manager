@@ -122,6 +122,110 @@ def init_db() -> None:
                 key TEXT PRIMARY KEY,
                 value TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                display_name TEXT NOT NULL,
+                role TEXT NOT NULL,
+                language TEXT NOT NULL DEFAULT 'en',
+                units TEXT NOT NULL DEFAULT 'metric',
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS sessions (
+                id TEXT PRIMARY KEY,
+                user_id INTEGER,
+                role TEXT NOT NULL,
+                expires_at REAL NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS farms (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                location TEXT NOT NULL DEFAULT '',
+                is_sample INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS fields (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                farm_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                crop TEXT NOT NULL DEFAULT '',
+                area_note TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (farm_id) REFERENCES farms(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS field_thresholds (
+                field_id INTEGER PRIMARY KEY,
+                moisture_min REAL NOT NULL DEFAULT 0.18,
+                temp_max REAL NOT NULL DEFAULT 35.0,
+                humidity_max REAL NOT NULL DEFAULT 90.0,
+                rain_watch_mm REAL,
+                FOREIGN KEY (field_id) REFERENCES fields(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS readings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                field_id INTEGER NOT NULL,
+                ts TEXT NOT NULL,
+                moisture REAL,
+                temperature REAL,
+                humidity REAL,
+                rainfall REAL,
+                source TEXT NOT NULL,
+                is_sample INTEGER NOT NULL DEFAULT 0,
+                FOREIGN KEY (user_id) REFERENCES users(id),
+                FOREIGN KEY (field_id) REFERENCES fields(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS farm_checks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                field_id INTEGER,
+                ts TEXT NOT NULL,
+                question TEXT NOT NULL,
+                workload_type TEXT NOT NULL,
+                sample_data INTEGER NOT NULL DEFAULT 0,
+                ran_on TEXT,
+                completion_ms REAL,
+                advice_json TEXT,
+                result_json TEXT,
+                decision_id INTEGER,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS farm_alerts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                field_id INTEGER,
+                ts TEXT NOT NULL,
+                level TEXT NOT NULL,
+                code TEXT NOT NULL,
+                message TEXT NOT NULL,
+                handled INTEGER NOT NULL DEFAULT 0,
+                check_id INTEGER,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS devices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                field_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                token_hash TEXT NOT NULL UNIQUE,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id),
+                FOREIGN KEY (field_id) REFERENCES fields(id)
+            );
             """
         )
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(experiments)").fetchall()}
@@ -129,6 +233,9 @@ def init_db() -> None:
             conn.execute("ALTER TABLE experiments ADD COLUMN edge_ram REAL")
         if "cloud_ram" not in columns:
             conn.execute("ALTER TABLE experiments ADD COLUMN cloud_ram REAL")
+    from backend.accounts import ensure_demo_users
+
+    ensure_demo_users()
 
 
 def set_setting(key: str, value: str) -> None:

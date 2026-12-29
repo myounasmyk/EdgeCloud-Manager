@@ -78,7 +78,10 @@ def main() -> None:
     finally:
         for proc in (edge, cloud):
             if proc and proc.poll() is None:
-                proc.send_signal(signal.SIGTERM)
+                if sys.platform == "win32":
+                    proc.terminate()
+                else:
+                    proc.send_signal(signal.SIGTERM)
                 try:
                     proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:

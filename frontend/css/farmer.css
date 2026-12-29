@@ -1,0 +1,121 @@
+:root {
+  --bg: #f3f6ee;
+  --ink: #1b271f;
+  --muted: #3f4d45;
+  --card: #fffdf8;
+  --line: #cfd8c8;
+  --green: #245c3d;
+  --green-soft: #e5f3e8;
+  --watch: #7a4e10;
+  --watch-bg: #f8efd8;
+  --act: #8d2f28;
+  --act-bg: #f8e4e1;
+  --focus: #1d4a33;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+body.urdu { direction: rtl; }
+#app-shell { width: min(760px, 100%); margin: 0 auto; padding: 16px 14px 96px; }
+.farm-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.farm-kicker { margin: 0; color: var(--green); font-weight: 700; }
+h1 { margin: 4px 0 12px; font-size: clamp(1.7rem, 6vw, 2.2rem); }
+h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.farm-help, .farm-status, .muted { color: var(--muted); line-height: 1.45; }
+.farm-card, .banner, .list-card, .answer-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 0 0 12px;
+}
+.banner { background: #eef4ea; }
+.stack { display: grid; gap: 10px; }
+.lang-toggle { display: flex; gap: 6px; }
+button, .big-btn, input, select, textarea { font: inherit; }
+button, .big-btn, .tabbar button, .chip {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.big-btn, button.primary {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  font-weight: 700;
+}
+.big-btn.secondary, button.secondary { background: var(--green-soft); color: var(--green); }
+.lang-toggle button.active, .tabbar button.active { background: var(--green); color: white; border-color: var(--green); }
+label { display: grid; gap: 6px; font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+}
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.question-grid, .field-grid { display: grid; gap: 10px; }
+.question-btn, .field-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  min-height: 72px;
+  font-weight: 700;
+  background: var(--card);
+}
+.alert-act { background: var(--act-bg); border-color: #e2b7b2; }
+.alert-watch { background: var(--watch-bg); border-color: #e2d0a4; }
+.alert-good, .answer-card.good { background: var(--green-soft); }
+.answer-card.watch { background: var(--watch-bg); }
+.answer-card.act { background: var(--act-bg); }
+.level { font-weight: 800; margin: 0 0 6px; }
+.hidden { display: none !important; }
+.tabbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 100%);
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background: #fffdf8;
+  border-top: 1px solid var(--line);
+}
+.check-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.check-option input { width: 22px; min-height: 22px; }
+.farm-help, .muted, small { font-size: 1rem; }
+.tabbar button { min-height: 52px; font-size: 0.82rem; padding: 6px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row > * { flex: 1 1 140px; }
+.trend { display: flex; align-items: end; gap: 4px; height: 72px; margin: 8px 0; }
+.trend span { flex: 1; background: var(--green); border-radius: 4px 4px 0 0; min-height: 4px; }
+.preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; background: #eef3ea; }
+.sample-tag { display: inline-block; background: #efe7c8; color: #5c4a16; border-radius: 999px; padding: 4px 8px; font-size: 0.85rem; font-weight: 700; }
+a { color: var(--green); }
+@media (min-width: 720px) {
+  .question-grid, .field-grid { grid-template-columns: 1fr 1fr; }
+}
