@@ -262,6 +262,7 @@ const ERRORS = {
     "Take or choose a photo first, or use sample photos for a demonstration.": "پہلے تصویر لیں یا چنیں، یا نمونہ تصویر استعمال کریں۔",
     "The demo farm is only available on this computer.": "نمونہ کھیت صرف اسی کمپیوٹر پر کھل سکتا ہے۔",
     "The leaf check is only available for pepper, potato and tomato.": "پتے کی جانچ صرف مرچ، آلو اور ٹماٹر کے لیے دستیاب ہے۔",
+    "Please take a clear photo of a single leaf. This photo does not look like a leaf.": "براہ کرم ایک پتے کی صاف تصویر لیں۔ یہ تصویر پتا نہیں لگتی۔",
     "Sign in required": "پہلے داخل ہوں۔",
   },
 };
@@ -278,6 +279,8 @@ const state = {
   sampleId: null,
   lastAnswer: null,
   demoAvailable: false,
+  bannerRaw: "",
+  bannerIsError: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -427,10 +430,13 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
   document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = icon(node.dataset.icon); });
   updateNavAlert();
+  if (state.bannerRaw) showBanner(translateError(state.bannerRaw), state.bannerIsError, state.bannerRaw);
   try { localStorage.setItem("farm_lang", state.lang); } catch (err) { /* ignore */ }
 }
 
-function showBanner(message, isError) {
+function showBanner(message, isError, raw) {
+  state.bannerRaw = raw || message || "";
+  state.bannerIsError = Boolean(isError);
   $("banner").textContent = message || "";
   setHidden($("banner"), !message);
   $("banner").classList.toggle("alert-act", Boolean(isError));
@@ -445,7 +451,12 @@ async function api(path, options = {}) {
   const text = await response.text();
   let body = {};
   try { body = text ? JSON.parse(text) : {}; } catch (err) { body = { detail: text }; }
-  if (!response.ok) throw new Error(translateError(body.detail || t("error_generic")));
+  if (!response.ok) {
+    const detail = body.detail || t("error_generic");
+    const error = new Error(translateError(detail));
+    error.raw = detail;
+    throw error;
+  }
   return body;
 }
 
@@ -612,7 +623,7 @@ function renderHistory() {
           ${item.sample_data ? `<span class="sample-tag">${t("sample_note")}</span>` : ""}
         </div>`).join("") : `<p class="farm-help">${t("history_empty")}</p>`}`;
     drawTrend();
-  }).catch((err) => showBanner(err.message, true));
+  }).catch((err) => showBanner(err.message, true, err.raw));
 }
 
 async function drawTrend() {
@@ -787,7 +798,7 @@ function bind() {
         showView(viewBtn.dataset.view);
       }
       if (question) { state.question = question.dataset.question; state.method = null; state.photoUploadId = null; state.sampleId = null; state.lastAnswer = null; showView("check"); }
-      if (method) { state.method = method.dataset.method; state.lastAnswer = null; renderCheck(); }
+      if (method) { state.method = method.dataset.method; state.lastAnswer = null; showBanner(""); renderCheck(); }
       if (sample) {
         state.sampleId = sample.dataset.sample;
         state.photoUploadId = null;
@@ -870,7 +881,7 @@ function bind() {
       }
     } catch (err) {
       setLoading(false);
-      showBanner(err.message, true);
+      showBanner(err.message, true, err.raw);
     }
   });
   document.body.addEventListener("change", async (event) => {
@@ -885,7 +896,7 @@ function bind() {
       }
       if (event.target.id === "history-field") { state.fieldId = event.target.value; drawTrend(); }
       if (event.target.id === "check-field") state.fieldId = event.target.value;
-    } catch (err) { showBanner(err.message, true); }
+    } catch (err) { showBanner(err.message, true, err.raw); }
   });
 }
 

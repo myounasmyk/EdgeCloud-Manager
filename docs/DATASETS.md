@@ -55,6 +55,24 @@ The irrigation flag uses a demo threshold of 0.18 m³/m³ on the 7.5 cm readings
 - PlantDoc official test images, `data/samples/plantdoc_eval/`, 102 images whose classes map onto the model: 29 correct, accuracy 0.2843. This is the primary disease-model figure for the continuum revision.
 - No new deep model is trained. Placement still uses the scikit-learn Decision Tree, Random Forest and Logistic Regression models required by the proposal.
 
+### Leaf-photo gate
+
+Before a W3 or W4 photo is accepted, the app checks that the picture looks like a single leaf. The checker uses frozen ImageNet MobileNetV2 embeddings and a linear probe in `ml/models/leaf_gate/`. It does not retrain the disease model. A blank image is rejected before the probe runs.
+
+The threshold `0.50` was chosen from a calibration split only. The rates below are the held-out report from `python scripts/evaluate_leaf_gate.py`, also stored in `data/results/leaf_gate_eval.json`.
+
+| Hold-out set | Images | Result |
+| --- | --- | --- |
+| PlantVillage lab leaves, including diseased leaves | 61 | 60 accepted, 98.4% |
+| PlantDoc field leaf photographs | 236 | 235 accepted, 99.6% |
+| ImageNet sample photographs, non-leaf hold-out | 150 | 148 rejected, 98.7% |
+| Extra real non-leaf photographs, including green objects | 31 | 26 rejected, 83.9% |
+| MaizeMask UAV field tiles, not a single-leaf photo | 4 | 4 rejected, 100% |
+
+Calibration, not used for the reported rates: 60/60 PlantVillage leaves accepted, 350/352 PlantDoc training leaves accepted, 146/150 ImageNet non-leaf images rejected.
+
+Limitations: one diseased PlantVillage spider-mite leaf in the hold-out was rejected. The one rejected PlantDoc file, `Tomato mold leaf/BIGSD.jpg`, is a presentation slide rather than a leaf photograph. Some non-leaf pictures still pass, including a brick wall, a plain blue wall, peas, a red apple and watermelon slices. The gate is a photo check, not a diagnosis, and it can still make mistakes on unusual pictures.
+
 ### PlantDoc
 
 - Dataset: https://github.com/pratikkayal/PlantDoc-Dataset

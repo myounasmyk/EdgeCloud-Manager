@@ -263,6 +263,10 @@ def build_payload(
         }
         if workload_type in {"W3", "W4", "W6"}:
             image = Image.open(io.BytesIO(raw)).convert("RGB")
+            if workload_type in {"W3", "W4"}:
+                from backend.leaf_gate import require_leaf_image
+
+                require_leaf_image(image)
             return _jpeg_bytes(image), sample
         records = parse_uploaded_csv(raw)
         if not records:
@@ -466,6 +470,10 @@ def _leaf_metrics(image: Image.Image) -> dict[str, Any]:
 
 def execute_w3(payload: bytes) -> dict[str, Any]:
     images = unpack_images(payload)
+    from backend.leaf_gate import require_leaf_image
+
+    for image in images:
+        require_leaf_image(image)
     leaves = [_leaf_metrics(image) for image in images]
     return {
         "task": WORKLOAD_LABELS["W3"],
@@ -481,6 +489,10 @@ def execute_w3(payload: bytes) -> dict[str, Any]:
 
 def execute_w4(payload: bytes) -> dict[str, Any]:
     images = unpack_images(payload)
+    from backend.leaf_gate import require_leaf_image
+
+    for image in images:
+        require_leaf_image(image)
     predictions = [predict_image(image) for image in images]
     counts: dict[str, int] = {}
     for item in predictions:

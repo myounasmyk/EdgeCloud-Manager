@@ -19,11 +19,12 @@ from backend.accounts import (
     update_profile,
 )
 from backend.auth import SESSION_COOKIE, demo_accounts_allowed, drop_session, require_farmer
-from backend.datasets import list_samples
+from backend.datasets import list_samples, load_upload
 from backend.csv_import import TEMPLATE_CSV, parse_readings_csv
 from backend.datasets import save_upload
 from backend.farmer_advice import advice_from_result
 from backend import farm_store
+from backend.leaf_gate import LEAF_PHOTO_REQUIRED, require_leaf_workload
 from backend.uploads import validate_csv_bytes, validate_image
 
 QUESTION_WORKLOAD = {
@@ -325,6 +326,7 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
         content = await file.read()
         try:
             validate_image(content)
+            require_leaf_workload(workload, content)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         record = save_upload(file.filename or "photo.jpg", content, workload)
@@ -361,6 +363,14 @@ def register_farm_routes(app: FastAPI, place_workload: Callable, workload_reques
             sample_data = bool(readings and all(item.get("is_sample") for item in readings))
         if workload in {"W3", "W4", "W6"} and not upload_id and not payload.use_sample:
             raise HTTPException(status_code=400, detail="Take or choose a photo first, or use sample photos for a demonstration.")
+        if workload in {"W3", "W4"} and upload_id and not payload.use_sample:
+            try:
+                _record, raw = load_upload(upload_id)
+                require_leaf_workload(workload, raw)
+            except FileNotFoundError as exc:
+                raise HTTPException(status_code=400, detail="Photo upload not found.") from exc
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc) or LEAF_PHOTO_REQUIRED) from exc
         request = workload_request_cls(
             workload_type=workload,
             size_class="small" if workload in {"W1", "W2"} else "medium",

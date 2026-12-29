@@ -1,0 +1,53 @@
+{
+  "method": "Frozen ImageNet MobileNetV2 embeddings with a linear probe. Threshold 0.50 chosen on the calibration split.",
+  "threshold": 0.5,
+  "calibration": {
+    "plantvillage_leaf": {
+      "n": 60,
+      "correct": 60,
+      "rate": 1.0
+    },
+    "plantdoc_train_leaf": {
+      "n": 352,
+      "correct": 350,
+      "rate": 0.9943
+    },
+    "imagenet_nonleaf": {
+      "n": 150,
+      "correct": 146,
+      "rate": 0.9733
+    }
+  },
+  "report": {
+    "plantvillage_leaf_holdout": {
+      "n": 61,
+      "correct": 60,
+      "rate": 0.9836
+    },
+    "plantdoc_test_leaf": {
+      "n": 236,
+      "correct": 235,
+      "rate": 0.9958
+    },
+    "imagenet_nonleaf_holdout": {
+      "n": 150,
+      "correct": 148,
+      "rate": 0.9867
+    },
+    "commons_nonleaf_holdout": {
+      "n": 31,
+      "correct": 26,
+      "rate": 0.8387
+    },
+    "uav_field_holdout": {
+      "n": 4,
+      "correct": 4,
+      "rate": 1.0
+    }
+  },
+  "notes": [
+    "PlantDoc test folder Tomato mold leaf/BIGSD.jpg is a presentation slide, not a leaf photograph.",
+    "Commons files Spinach, Cabbage and Green apple were excluded from the non-leaf hold-out because they show leaves.",
+    "The gate asks for one clear leaf. UAV field tiles are treated as non-leaf for this check."
+  ]
+}

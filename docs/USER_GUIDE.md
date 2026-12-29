@@ -47,6 +47,8 @@ Every check still goes through the existing Edge/Cloud placement engine. The far
 
 Sample photos are labelled as sample data. The leaf check is only available for pepper, potato and tomato. For any other crop, the app explains that the leaf check is not available.
 
+Use a clear photo of a single leaf. If the photo is a person, vehicle, document, wall, screenshot, blank image or another object, the app rejects it and asks for a leaf photo. It does not give a disease result for that photo.
+
 ### History and report
 
 History lists past checks. Open the printable report for a field to print it or save it as a PDF from the browser.

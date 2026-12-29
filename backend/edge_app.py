@@ -550,6 +550,15 @@ async def upload_sample(
         raise HTTPException(status_code=400, detail="Uploaded file is empty")
     if len(content) > 8 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="Upload is larger than 8 MB")
+    if workload_type in {"W3", "W4"}:
+        from backend.leaf_gate import require_leaf_workload
+        from backend.uploads import validate_image
+
+        try:
+            validate_image(content)
+            require_leaf_workload(workload_type, content)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
     record = save_upload(file.filename or "upload.bin", content, workload_type)
     preview = None
     if workload_type in {"W3", "W4", "W6"}:
